@@ -1,0 +1,7 @@
+# Tickers the nightly data pipeline refreshes, one per line.
+# Every ticker with a report in data/reports/ is refreshed automatically too.
+LLY
+NVDA
+MSFT
+AMZN
+AVGO
