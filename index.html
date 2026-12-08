@@ -167,7 +167,7 @@
         var g=group(v); if(!g) return;
         var note = v==='REJECT' ? (g.n-g.beat)+' of '+g.n+' lagged the S&P 500 (good for REJECT)'
                                 : g.beat+' of '+g.n+' beat the S&P 500';
-        out.push('<div class="stat"><span class="pill '+v+'">'+v+' calls</span><div class="v '+cls(g.r-g.m)+'">'+pct(g.r-g.m)+'</div>'+
+        out.push('<div class="stat"><span class="pill '+v+'">'+v+' calls</span><div class="v '+(v==='REJECT'?cls(g.m-g.r):cls(g.r-g.m))+'">'+pct(g.r-g.m)+'</div>'+
           '<div class="l">Average return '+pct(g.r)+' vs S&amp;P 500 '+pct(g.m)+' over the same periods. '+note+'.</div></div>');
       });
       out.push('<div class="stat"><div class="v">'+data.length+'</div><div class="l">Calls logged · '+scored.length+' with returns measured</div></div>');
