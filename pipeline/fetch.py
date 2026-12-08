@@ -98,7 +98,10 @@ def _fmp(ticker: str) -> list[tuple[str, float]]:
         raise RuntimeError("FMP_API_KEY not set")
     url = f"https://financialmodelingprep.com/stable/historical-price-eod/light?symbol={ticker.upper()}&apikey={key}"
     data = json.loads(http_get(url))
-    rows = sorted((r["date"][:10], float(r["price"])) for r in data if r.get("price") is not None)
+    if isinstance(data, dict):  # error message instead of a list
+        raise RuntimeError(str(data)[:120])
+    rows = sorted((r["date"][:10], float(r.get("price", r.get("close")))) for r in data
+                  if r.get("price", r.get("close")) is not None)
     return rows[-260:]
 
 
