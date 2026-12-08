@@ -2,7 +2,7 @@
   "ticker": "LLY",
   "cik": 59478,
   "name": "ELI LILLY & Co",
-  "updated_at": "2026-12-08T22:45:36Z",
+  "updated_at": "2026-12-08T22:46:17Z",
   "latest_filing": "2026-10-29",
   "metrics": {
     "price": {
@@ -299,7 +299,7 @@
     "capex: 3 of 4 quarters derived from year-to-date or annual figures",
     "dna: 3 of 4 quarters derived from year-to-date or annual figures",
     "interest: 1 of 4 quarters derived from year-to-date or annual figures",
-    "price: no closing price available (Financial Modeling Prep: GET failed for https://financialmodelingprep.com/stable/historical-price-eod/light?symbol=LLY&; stooq.com: no rows returned ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name='))",
+    "price: no closing price available (Financial Modeling Prep: HTTP 402: Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscriptio; stooq.com: no rows returned ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name='))",
     "operating_income: not reported; using pre-tax income + interest expense as EBIT"
   ],
   "diagnostics": {
