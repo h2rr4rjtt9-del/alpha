@@ -1,0 +1,9 @@
+date,ticker,verdict,score,price,main_reason,trigger,return_since_call,sp500_return_since_call,returns_updated
+2026-09-01,NWND,WATCH,89,128.40,"P/E 41.2x above 35x limit",daily,10.8,4.1,2026-12-01
+2026-09-01,CTSO,BUY,82,54.10,"All hard rules pass; ROIC 22%",daily,7.2,4.1,2026-12-01
+2026-09-01,FBKM,REJECT,31,22.75,"Negative free cash flow",daily,-12.3,4.1,2026-12-01
+2026-10-01,NWND,WATCH,87,135.00,"P/E still above limit",daily,5.4,2.9,2026-12-01
+2026-10-01,CTSO,BUY,84,57.30,"Growth accelerating",daily,1.2,2.9,2026-12-01
+2026-11-03,FBKM,REJECT,28,20.10,"Cash burn continues",text,-0.7,1.8,2026-12-01
+2026-12-01,NWND,WATCH,89,142.30,"P/E 41.2x above 35x limit",daily,,,
+2026-12-01,CTSO,BUY,85,58.00,"All hard rules pass",daily,,,

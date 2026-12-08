@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALPHA – AI investment research agent</title>
+<meta name="description" content="ALPHA: an AI-assisted stock research agent that scores companies against a transparent rulebook and logs every call.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#F6F7F9;--card:#FFFFFF;--line:#E3E6EB;--ink:#111827;--muted:#4B5563;--accent:#2459D6;
+    --buy:#0F7B45;--buyBg:#E6F4EC;--watch:#8A5A00;--watchBg:#FFF4DB;--rej:#B42318;--rejBg:#FDECEA}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  header{background:#0F172A;color:#fff;padding:16px 24px}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between;padding:0}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand b{font-family:'Space Grotesk',Inter,sans-serif;font-size:22px;letter-spacing:2px}
+  .brand span{color:#A9B4C8;font-size:13px}
+  header a{color:#B9CCFF;font-size:14px}
+  main{padding:24px 0 48px}
+  h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:28px;margin:0 0 6px}
+  h2{font-size:18px;margin:0 0 12px}
+  p.lead{margin:0 0 20px;color:var(--muted);line-height:1.6;max-width:760px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .tick{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+  .tick .t{font-weight:700;font-size:17px}
+  .tick .meta{font-size:12.5px;color:var(--muted);line-height:1.4}
+  .pill{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;width:fit-content}
+  .BUY{color:var(--buy);background:var(--buyBg)} .WATCH{color:var(--watch);background:var(--watchBg)} .REJECT{color:var(--rej);background:var(--rejBg)}
+  .hist{display:flex;gap:4px;flex-wrap:wrap}
+  .hist i{width:14px;height:14px;border-radius:3px;display:inline-block}
+  .hist i.BUY{background:var(--buy)} .hist i.WATCH{background:#E9B949} .hist i.REJECT{background:var(--rej)}
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .stat{border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat .v{font-size:26px;font-weight:700}
+  .stat .l{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
+  .scroll{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
+  th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:10px 8px;border-bottom:1px solid var(--line)}
+  td{padding:10px 8px;border-bottom:1px solid #F0F2F5;vertical-align:top}
+  td.num{text-align:right} th.num{text-align:right}
+  .pos{color:var(--buy)} .neg{color:var(--rej)}
+  .banner{background:#FFF4DB;border:1px solid #E9B949;color:#5C3D00;border-radius:10px;padding:10px 14px;font-size:13.5px;margin-bottom:20px}
+  .empty{color:var(--muted);font-size:14px;line-height:1.6}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .controls label{font-size:13px;color:var(--muted)}
+  select{height:36px;border:1px solid #C9CFD8;border-radius:8px;padding:0 8px;font:inherit;background:#fff}
+  footer{color:var(--muted);font-size:12.5px;line-height:1.6;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><b>ALPHA</b><span>AI investment research agent</span></div>
+  <a href="https://github.com/h2rr4rjtt9-del/alpha">View the project on GitHub</a>
+</div></header>
+<main class="wrap">
+  <h1>Investment journal and track record</h1>
+  <p class="lead">Every verdict ALPHA gives is logged here automatically: BUY, WATCH or REJECT against a fixed, published rulebook. Returns are filled in later and compared with the S&amp;P 500, so the system is judged on its record, not its claims.</p>
+  <div id="banner"></div>
+
+  <section class="card">
+    <h2>Watchlist: latest verdicts</h2>
+    <div id="latest" class="grid"></div>
+  </section>
+
+  <section class="card">
+    <h2>Track record</h2>
+    <div id="stats" class="stats"></div>
+  </section>
+
+  <section class="card">
+    <h2>Journal</h2>
+    <div class="controls">
+      <label for="f-ticker">Ticker</label>
+      <select id="f-ticker"><option value="">All</option></select>
+      <label for="f-verdict">Verdict</label>
+      <select id="f-verdict"><option value="">All</option><option>BUY</option><option>WATCH</option><option>REJECT</option></select>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Date</th><th>Ticker</th><th>Verdict</th><th class="num">Score</th><th class="num">Price</th><th>Main reason</th><th class="num">Return since</th><th class="num">S&amp;P 500 since</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </section>
+
+  <footer>
+    ALPHA is a personal research and decision-support project. Nothing here is financial advice; it never executes trades.
+    Figures are gathered by an AI agent from public sources and can be wrong or out of date. Past results do not predict future results.
+    <span id="updated"></span>
+  </footer>
+</main>
+<script>
+(function(){
+  var demo = /[?&]demo=1/.test(location.search);
+  var file = demo ? 'data/sample.csv' : 'data/journal.csv';
+
+  function parseCSV(text){
+    var rows=[], row=[], field='', q=false;
+    for (var i=0;i<text.length;i++){
+      var c=text[i];
+      if (q){ if (c==='"'){ if (text[i+1]==='"'){field+='"';i++;} else q=false; } else field+=c; }
+      else if (c==='"') q=true;
+      else if (c===','){ row.push(field); field=''; }
+      else if (c==='\n'||c==='\r'){ if (c==='\r'&&text[i+1]==='\n') i++; row.push(field); field=''; if (row.some(function(x){return x!=='';})) rows.push(row); row=[]; }
+      else field+=c;
+    }
+    if (field!==''||row.length){ row.push(field); if (row.some(function(x){return x!=='';})) rows.push(row); }
+    var head=rows.shift()||[];
+    return rows.map(function(r){ var o={}; head.forEach(function(h,j){ o[h.trim()]=(r[j]||'').trim(); }); return o; });
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function num(s){ var n=parseFloat(s); return isNaN(n)?null:n; }
+  function pct(n){ return n===null?'–':(n>0?'+':'')+n.toFixed(1)+'%'; }
+  function cls(n){ return n===null?'':(n>0?'pos':(n<0?'neg':'')); }
+  function verdictOK(v){ return v==='BUY'||v==='WATCH'||v==='REJECT'; }
+
+  if (demo) document.getElementById('banner').innerHTML='<div class="banner">Demo mode: fictional companies and sample numbers, shown so you can see how the page works. <a href="./">See the real journal</a>.</div>';
+
+  fetch(file,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); }).then(function(text){
+    var data=parseCSV(text).filter(function(d){ return d.ticker && verdictOK(d.verdict); });
+    data.sort(function(a,b){ return a.date<b.date?-1:a.date>b.date?1:0; });
+    render(data);
+  }).catch(function(){
+    document.getElementById('latest').innerHTML='<p class="empty">The journal could not be loaded right now. Try refreshing the page.</p>';
+  });
+
+  function render(data){
+    var latest=document.getElementById('latest'), stats=document.getElementById('stats');
+    if (!data.length){
+      latest.innerHTML='<p class="empty">No verdicts logged yet. The first entries arrive with the next daily watchlist run (weekdays, 7:34 am New York time). <a href="?demo=1">Preview the page with sample data</a>.</p>';
+      stats.innerHTML='<p class="empty">The track record starts once logged calls are at least a month old.</p>';
+      document.getElementById('rows').innerHTML='<tr><td colspan="8" class="empty">Nothing logged yet.</td></tr>';
+      return;
+    }
+    // latest per ticker + history
+    var by={};
+    data.forEach(function(d){ (by[d.ticker]=by[d.ticker]||[]).push(d); });
+    var tickers=Object.keys(by).sort();
+    latest.innerHTML=tickers.map(function(t){
+      var h=by[t], l=h[h.length-1];
+      var prev=h.length>1?h[h.length-2].verdict:null;
+      var changed=prev&&prev!==l.verdict?' · changed from '+esc(prev):'';
+      return '<div class="tick"><span class="t">'+esc(t)+'</span>'+
+        '<span class="pill '+l.verdict+'">'+l.verdict+(l.score?' · '+esc(l.score)+'/100':'')+'</span>'+
+        '<span class="meta">'+esc(l.main_reason||'')+'</span>'+
+        '<span class="meta">'+esc(l.date)+(l.price?' · $'+esc(l.price):'')+changed+'</span>'+
+        '<span class="hist" aria-label="Verdict history">'+h.slice(-20).map(function(x){return '<i class="'+x.verdict+'" title="'+esc(x.date)+': '+x.verdict+'"></i>';}).join('')+'</span></div>';
+    }).join('');
+
+    // track record
+    var scored=data.filter(function(d){ return num(d.return_since_call)!==null && num(d.sp500_return_since_call)!==null; });
+    if (!scored.length){
+      stats.innerHTML='<p class="empty">Returns are filled in monthly, so the track record appears once logged calls are at least a month old. '+data.length+' call'+(data.length===1?'':'s')+' logged so far.</p>';
+    } else {
+      function group(v){
+        var g=scored.filter(function(d){return d.verdict===v;});
+        if(!g.length) return null;
+        var r=g.reduce(function(s,d){return s+num(d.return_since_call);},0)/g.length;
+        var m=g.reduce(function(s,d){return s+num(d.sp500_return_since_call);},0)/g.length;
+        var beat=g.filter(function(d){return num(d.return_since_call)>num(d.sp500_return_since_call);}).length;
+        return {n:g.length,r:r,m:m,beat:beat};
+      }
+      var out=[];
+      ['BUY','WATCH','REJECT'].forEach(function(v){
+        var g=group(v); if(!g) return;
+        var note = v==='REJECT' ? (g.n-g.beat)+' of '+g.n+' lagged the S&P 500 (good for REJECT)'
+                                : g.beat+' of '+g.n+' beat the S&P 500';
+        out.push('<div class="stat"><span class="pill '+v+'">'+v+' calls</span><div class="v '+cls(g.r-g.m)+'">'+pct(g.r-g.m)+'</div>'+
+          '<div class="l">Average return '+pct(g.r)+' vs S&amp;P 500 '+pct(g.m)+' over the same periods. '+note+'.</div></div>');
+      });
+      out.push('<div class="stat"><div class="v">'+data.length+'</div><div class="l">Calls logged · '+scored.length+' with returns measured</div></div>');
+      stats.innerHTML=out.join('');
+    }
+
+    // journal table with filters
+    var ft=document.getElementById('f-ticker'), fv=document.getElementById('f-verdict');
+    ft.innerHTML='<option value="">All</option>'+tickers.map(function(t){return '<option>'+esc(t)+'</option>';}).join('');
+    function draw(){
+      var rows=data.slice().reverse().filter(function(d){ return (!ft.value||d.ticker===ft.value)&&(!fv.value||d.verdict===fv.value); });
+      document.getElementById('rows').innerHTML=rows.map(function(d){
+        var r=num(d.return_since_call), m=num(d.sp500_return_since_call);
+        return '<tr><td>'+esc(d.date)+'</td><td><b>'+esc(d.ticker)+'</b></td><td><span class="pill '+d.verdict+'">'+d.verdict+'</span></td>'+
+          '<td class="num">'+esc(d.score)+'</td><td class="num">'+(d.price?'$'+esc(d.price):'–')+'</td><td>'+esc(d.main_reason)+'</td>'+
+          '<td class="num '+cls(r)+'">'+pct(r)+'</td><td class="num">'+pct(m)+'</td></tr>';
+      }).join('')||'<tr><td colspan="8" class="empty">No rows match.</td></tr>';
+    }
+    ft.onchange=draw; fv.onchange=draw; draw();
+    document.getElementById('updated').textContent=' Last entry: '+data[data.length-1].date+'.';
+  }
+})();
+</script>
+</body>
+</html>
