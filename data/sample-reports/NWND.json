@@ -1,0 +1,32 @@
+{
+  "ticker": "NWND",
+  "name": "Northwind Systems (fictional sample)",
+  "type": "stock",
+  "sector": "Technology · Industrial software",
+  "analyzed_at": "2026-12-08",
+  "price": 142.30,
+  "price_date": "2026-12-07",
+  "verdict": "WATCH",
+  "score": 89,
+  "coverage": 90,
+  "summary": "Northwind fits a growth philosophy: revenue grew 24.5% and EPS 31.0% in the last year, with an 18.4% ROIC and $1.12B of free cash flow. The obstacle is price: at 41.2x earnings it trades above both the 35x limit and its own 5-year average of 34.5x.",
+  "strengths": ["Revenue growth 24.5%", "ROIC 18.4%", "Low debt: 0.6x net debt/EBITDA"],
+  "weaknesses": ["P/E 41.2x above 35x limit", "Priced above its own 5-year average", "Peer comparison unavailable"],
+  "rules": [
+    {"id":"H1","name":"P/E ratio (TTM)","type":"hard","operator":"<","actual":"41.2x","threshold":"35x","actual_value":41.2,"threshold_value":35,"result":"FAIL","effect":"Blocks BUY; verdict becomes WATCH","why":"Caps what you pay per dollar of earnings.","source":"Derived · 10-Q Q3 2026"},
+    {"id":"H2","name":"GAAP net income, latest qtr and TTM","type":"hard","operator":">","actual":"$0.29B / $1.02B","threshold":"0","actual_value":null,"threshold_value":null,"result":"PASS","effect":"Viability test met","why":"Profitable now, not just promising.","source":"Reported · 10-Q Q3 2026"},
+    {"id":"H3","name":"Free cash flow (TTM)","type":"hard","operator":">","actual":"$1.12B","threshold":"0","actual_value":1.12,"threshold_value":0,"result":"PASS","effect":"Dealbreaker cleared","why":"Earnings are backed by cash.","source":"Derived · 10-Q Q3 2026"},
+    {"id":"S1","name":"Revenue growth (YoY)","type":"soft","weight":20,"operator":">","actual":"24.5%","threshold":"15%","actual_value":24.5,"threshold_value":15,"result":"PASS","effect":"+20 points","why":"The business is expanding fast.","source":"Derived · TTM vs prior TTM"},
+    {"id":"S2","name":"EPS growth (YoY)","type":"soft","weight":15,"operator":">","actual":"31.0%","threshold":"15%","actual_value":31.0,"threshold_value":15,"result":"PASS","effect":"+15 points","why":"Profits growing faster than sales.","source":"Derived · TTM"},
+    {"id":"S3","name":"ROIC","type":"soft","weight":20,"operator":">","actual":"18.4%","threshold":"15%","actual_value":18.4,"threshold_value":15,"result":"PASS","effect":"+20 points","why":"Earns well on the capital it invests.","source":"Derived · FY2025"},
+    {"id":"S4","name":"Operating margin","type":"soft","weight":15,"operator":">","actual":"22.8%","threshold":"20%","actual_value":22.8,"threshold_value":20,"result":"PASS","effect":"+15 points","why":"Pricing power and cost control.","source":"Derived · TTM"},
+    {"id":"S5","name":"Net debt / EBITDA","type":"soft","weight":10,"operator":"<","actual":"0.6x","threshold":"2.0x","actual_value":0.6,"threshold_value":2.0,"result":"PASS","effect":"+10 points","why":"Low debt risk.","source":"Derived · Q3 2026"},
+    {"id":"S6","name":"P/E vs own 5-year average","type":"soft","weight":10,"operator":"<","actual":"41.2x","threshold":"34.5x","actual_value":41.2,"threshold_value":34.5,"result":"FAIL","effect":"+0 points","why":"Pricier than its own history.","source":"Derived · 5-year monthly"},
+    {"id":"S7","name":"P/E vs peer median","type":"soft","weight":10,"operator":"<","actual":"—","threshold":"peer median","actual_value":null,"threshold_value":null,"result":"UNAVAILABLE","effect":"Excluded from score","why":"No peer set found; never counted as a pass.","source":"Missing data"}
+  ],
+  "buy_conditions": ["Price falls to $120.89 or below (P/E 35x at current earnings)", "Or TTM EPS grows 17.7%, from $3.45 to $4.07, at today's price"],
+  "next_review": "Next earnings report (date not yet announced)",
+  "allocation": null,
+  "risks": ["Growth already priced in: a slowdown at 41.2x could compress the multiple", "ROIC is one year's figure; check it holds across a cycle"],
+  "sources": [{"title":"Sample source (fictional)","url":"https://example.com"}]
+}

@@ -2,7 +2,9 @@
 
 ALPHA takes a stock or ETF ticker, gathers its financial data, scores it against a written rulebook and returns **BUY**, **WATCH** or **REJECT**, showing exactly which rules passed and failed. Every verdict is logged to a public journal, and returns are measured against the S&P 500, so the system is judged on its record.
 
-**Live dashboard:** https://h2rr4rjtt9-del.github.io/alpha/ ([demo with sample data](https://h2rr4rjtt9-del.github.io/alpha/?demo=1))
+**Live dashboard:** https://h2rr4rjtt9-del.github.io/alpha/ ([demo with sample data](https://h2rr4rjtt9-del.github.io/alpha/?demo=1#NWND))
+
+Type any analyzed ticker into the dashboard to see its full report: verdict, score, every rule against its limit, what would change the verdict, and the agent's own counter-arguments.
 
 ## How it works
 
@@ -13,6 +15,7 @@ ALPHA takes a stock or ETF ticker, gathers its financial data, scores it against
 | Data | Figures come from primary sources (SEC filings, company investor relations) with their period and date. Missing or conflicting data is marked UNAVAILABLE and never counts as a pass. |
 | AI | Claude gathers sources, writes the explanation and runs a "challenge mode" that argues against its own conclusion. |
 | Delivery | A weekday watchlist report and on-demand ticker checks by iMessage (via Inkbox), plus this dashboard. |
+| Reports | `data/reports/<TICKER>.json` holds the latest full report for each analyzed ticker, rendered by the dashboard. |
 | Journal | `data/journal.csv` records every call: date, ticker, verdict, score, price and main reason. A monthly job fills in the return since the call and the S&P 500's return over the same period. |
 
 ## Design principles
