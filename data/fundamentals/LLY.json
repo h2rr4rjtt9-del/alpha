@@ -2,7 +2,7 @@
   "ticker": "LLY",
   "cik": 59478,
   "name": "ELI LILLY & Co",
-  "updated_at": "2026-12-08T22:31:45Z",
+  "updated_at": "2026-12-08T22:33:37Z",
   "latest_filing": "2026-10-29",
   "metrics": {
     "price": {
@@ -109,12 +109,19 @@
       "reason": null
     },
     "operating_margin": {
-      "value": null,
+      "value": 41.248063,
       "unit": "%",
       "period": "TTM to 2026-09-30",
-      "formula": "Operating income TTM / revenue TTM",
-      "source": null,
-      "reason": "not available"
+      "formula": "EBIT proxy: pre-tax income + interest expense (no operating-income line reported) TTM / revenue TTM",
+      "source": {
+        "type": "derived",
+        "tag": null,
+        "form": "10-Q",
+        "filed": "2026-10-29",
+        "accn": "0000059478-26-000108",
+        "period_end": "2026-09-30"
+      },
+      "reason": null
     },
     "gross_margin": {
       "value": null,
@@ -185,7 +192,7 @@
       "reason": null
     },
     "ebitda_ttm": {
-      "value": null,
+      "value": 37837900000,
       "unit": "USD",
       "period": "TTM to 2026-09-30",
       "formula": "Operating income TTM + depreciation & amortization TTM",
@@ -197,7 +204,7 @@
         "accn": "0000059478-26-000108",
         "period_end": "2026-09-30"
       },
-      "reason": "not available"
+      "reason": null
     },
     "net_debt": {
       "value": 37496400000,
@@ -215,17 +222,17 @@
       "reason": null
     },
     "net_debt_to_ebitda": {
-      "value": null,
+      "value": 0.990975,
       "unit": "x",
       "period": "TTM to 2026-09-30",
       "formula": "Net debt / EBITDA TTM",
       "source": {
         "type": "derived"
       },
-      "reason": "EBITDA not positive or missing"
+      "reason": null
     },
     "interest_coverage": {
-      "value": null,
+      "value": 39.852386,
       "unit": "x",
       "period": "TTM to 2026-09-30",
       "formula": "Operating income TTM / interest expense TTM",
@@ -237,17 +244,17 @@
         "accn": "0000059478-26-000013",
         "period_end": "2025-12-31"
       },
-      "reason": "not available"
+      "reason": null
     },
     "roic": {
-      "value": null,
+      "value": 36.229167,
       "unit": "%",
       "period": "TTM to 2026-09-30",
       "formula": "Operating income TTM x (1 - 21% assumed tax) / (debt + equity - cash)",
       "source": {
         "type": "derived"
       },
-      "reason": "invested capital not positive or missing"
+      "reason": null
     },
     "shares_outstanding": {
       "value": 940745031,
@@ -278,15 +285,61 @@
   "price_history_monthly": [],
   "warnings": [
     "revenue: 1 of 4 quarters derived from year-to-date or annual figures",
+    "pretax_income: 1 of 4 quarters derived from year-to-date or annual figures",
     "net_income: 1 of 4 quarters derived from year-to-date or annual figures",
     "cfo: 3 of 4 quarters derived from year-to-date or annual figures",
     "dna: 3 of 4 quarters derived from year-to-date or annual figures",
     "interest: 1 of 4 quarters derived from year-to-date or annual figures",
-    "price: no closing price available"
+    "price: no closing price available (Financial Modeling Prep: FMP_API_KEY not set; stooq.com: no rows returned ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name='))",
+    "operating_income: not reported; using pre-tax income + interest expense as EBIT"
   ],
+  "diagnostics": {
+    "gross_profit": {
+      "tried": [
+        "GrossProfit"
+      ],
+      "chosen": null,
+      "quarters_found": [],
+      "similar_tags_in_filing": [
+        "CostOfGoodsAndServicesSold",
+        "CostOfGoodsSold"
+      ]
+    },
+    "capex": {
+      "tried": [
+        "PaymentsToAcquirePropertyPlantAndEquipment",
+        "PaymentsToAcquireProductiveAssets"
+      ],
+      "chosen": "PaymentsToAcquireProductiveAssets",
+      "quarters_found": [
+        "2021-03-31",
+        "2021-06-30",
+        "2021-09-30",
+        "2022-03-31",
+        "2022-06-30",
+        "2022-09-30"
+      ],
+      "similar_tags_in_filing": [
+        "AccumulatedDepreciationDepletionAndAmortizationPropertyPlantAndEquipment",
+        "DeferredTaxLiabilitiesPropertyPlantAndEquipment",
+        "OtherPaymentsToAcquireBusinesses",
+        "PaymentsToAcquireBusinessesNetOfCashAcquired",
+        "PaymentsToAcquireInProcessResearchAndDevelopment",
+        "PaymentsToAcquireIntangibleAssets",
+        "PaymentsToAcquireLongtermInvestments",
+        "PaymentsToAcquireOtherInvestments",
+        "PaymentsToAcquireOtherPropertyPlantAndEquipment",
+        "PaymentsToAcquireProductiveAssets",
+        "PaymentsToAcquireShortTermInvestments",
+        "ProceedsFromSaleOfOtherPropertyPlantAndEquipment",
+        "PropertyPlantAndEquipmentGross",
+        "PropertyPlantAndEquipmentNet"
+      ]
+    }
+  },
   "sources": {
     "fundamentals": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000059478.json",
     "filings": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=59478&type=10-&dateb=&owner=include&count=40",
-    "prices": "https://stooq.com"
+    "prices": null
   }
 }

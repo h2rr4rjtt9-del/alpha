@@ -2,7 +2,7 @@
   "ticker": "NVDA",
   "cik": 1045810,
   "name": "NVIDIA CORP",
-  "updated_at": "2026-12-08T22:31:47Z",
+  "updated_at": "2026-12-08T22:33:39Z",
   "latest_filing": "2026-08-26",
   "metrics": {
     "price": {
@@ -294,16 +294,18 @@
     "revenue: 1 of 4 quarters derived from year-to-date or annual figures",
     "gross_profit: 1 of 4 quarters derived from year-to-date or annual figures",
     "operating_income: 1 of 4 quarters derived from year-to-date or annual figures",
+    "pretax_income: 1 of 4 quarters derived from year-to-date or annual figures",
     "net_income: 1 of 4 quarters derived from year-to-date or annual figures",
     "cfo: 3 of 4 quarters derived from year-to-date or annual figures",
     "capex: 3 of 4 quarters derived from year-to-date or annual figures",
     "dna: 3 of 4 quarters derived from year-to-date or annual figures",
     "interest: 1 of 4 quarters derived from year-to-date or annual figures",
-    "price: no closing price available"
+    "price: no closing price available (Financial Modeling Prep: FMP_API_KEY not set; stooq.com: no rows returned ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name='))"
   ],
+  "diagnostics": {},
   "sources": {
     "fundamentals": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
     "filings": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1045810&type=10-&dateb=&owner=include&count=40",
-    "prices": "https://stooq.com"
+    "prices": null
   }
 }
