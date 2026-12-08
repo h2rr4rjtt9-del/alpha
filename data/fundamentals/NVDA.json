@@ -2,8 +2,10 @@
   "ticker": "NVDA",
   "cik": 1045810,
   "name": "NVIDIA CORP",
-  "updated_at": "2026-12-08T22:46:19Z",
+  "updated_at": "2026-12-08T22:47:14Z",
   "latest_filing": "2026-08-26",
+  "latest_quarter_end": "2026-07-26",
+  "possibly_behind": true,
   "metrics": {
     "price": {
       "value": 129.86,
@@ -357,7 +359,8 @@
     "cfo: 3 of 4 quarters derived from year-to-date or annual figures",
     "capex: 3 of 4 quarters derived from year-to-date or annual figures",
     "dna: 3 of 4 quarters derived from year-to-date or annual figures",
-    "interest: 1 of 4 quarters derived from year-to-date or annual figures"
+    "interest: 1 of 4 quarters derived from year-to-date or annual figures",
+    "possibly_behind: latest quarter in SEC data ended 2026-07-26 (135 days ago); a newer quarter may already be announced but not yet filed"
   ],
   "diagnostics": {},
   "sources": {

@@ -2,8 +2,10 @@
   "ticker": "LLY",
   "cik": 59478,
   "name": "ELI LILLY & Co",
-  "updated_at": "2026-12-08T22:46:17Z",
+  "updated_at": "2026-12-08T22:47:13Z",
   "latest_filing": "2026-10-29",
+  "latest_quarter_end": "2026-09-30",
+  "possibly_behind": false,
   "metrics": {
     "price": {
       "value": null,
