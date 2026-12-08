@@ -39,6 +39,8 @@ TAGS = {
                 "RevenueFromContractWithCustomerIncludingAssessedTax"],
     "gross_profit": ["GrossProfit"],
     "operating_income": ["OperatingIncomeLoss"],
+    "pretax_income": ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+                      "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments"],
     "net_income": ["NetIncomeLoss", "ProfitLoss"],
     "diluted_shares": ["WeightedAverageNumberOfDilutedSharesOutstanding", "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"],
     "cfo": ["NetCashProvidedByUsedInOperatingActivities",
@@ -58,7 +60,7 @@ TAGS = {
     "debt_current": ["LongTermDebtCurrent", "DebtCurrent"],
     "commercial_paper": ["CommercialPaper", "ShortTermBorrowings"],
 }
-FLOW_KEYS = ["revenue", "gross_profit", "operating_income", "net_income", "cfo", "capex", "dna", "interest"]
+FLOW_KEYS = ["revenue", "gross_profit", "operating_income", "pretax_income", "net_income", "cfo", "capex", "dna", "interest"]
 INSTANT_KEYS = ["equity", "cash", "short_investments", "debt_total", "debt_noncurrent", "debt_current", "commercial_paper"]
 
 
@@ -87,8 +89,18 @@ def load_company_facts(cik: int) -> dict:
     return json.loads(http_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"))
 
 
-def load_prices(ticker: str) -> list[tuple[str, float]]:
-    """Daily closes, oldest first, from Stooq's free CSV endpoint."""
+def _fmp(ticker: str) -> list[tuple[str, float]]:
+    """Financial Modeling Prep end-of-day prices (official API, needs FMP_API_KEY)."""
+    key = os.environ.get("FMP_API_KEY")
+    if not key:
+        raise RuntimeError("FMP_API_KEY not set")
+    url = f"https://financialmodelingprep.com/stable/historical-price-eod/light?symbol={ticker.upper()}&apikey={key}"
+    data = json.loads(http_get(url))
+    rows = sorted((r["date"][:10], float(r["price"])) for r in data if r.get("price") is not None)
+    return rows[-260:]
+
+
+def _stooq(ticker: str) -> list[tuple[str, float]]:
     sym = ticker.lower().replace(".", "-") + ".us"
     raw = http_get(f"https://stooq.com/q/d/l/?s={sym}&i=d").decode("utf-8", "replace")
     rows = []
@@ -97,7 +109,23 @@ def load_prices(ticker: str) -> list[tuple[str, float]]:
             rows.append((r["Date"], float(r["Close"])))
         except (KeyError, ValueError, TypeError):
             continue
+    if not rows:
+        raise RuntimeError(f"no rows returned ({raw[:60]!r})")
     return rows
+
+
+def load_prices(ticker: str) -> tuple[list[tuple[str, float]], str | None, list[str]]:
+    """Daily closes (oldest first), the provider used, and errors from providers that failed."""
+    errors = []
+    for name, fn in (("Financial Modeling Prep", _fmp), ("stooq.com", _stooq)):
+        try:
+            rows = fn(ticker)
+            if rows:
+                return rows, name, errors
+            errors.append(f"{name}: empty")
+        except Exception as e:
+            errors.append(f"{name}: {str(e).split('apikey=')[0]}")  # never log the key
+    return [], None, errors
 
 
 # ---------------------------------------------------------------- XBRL helpers
@@ -235,7 +263,8 @@ def metric(value, unit, period, formula, source, reason=None):
             "formula": formula, "source": source, "reason": None if value is not None else (reason or "not available")}
 
 
-def compute(ticker: str, cik: int, name: str, facts_json: dict, prices: list[tuple[str, float]]) -> dict:
+def compute(ticker: str, cik: int, name: str, facts_json: dict, prices: list[tuple[str, float]],
+            price_provider: str | None = "test", price_errors: list[str] | None = None) -> dict:
     facts = facts_json.get("facts", {})
     warnings = []
     flows, flow_tags = {}, {}
@@ -267,7 +296,7 @@ def compute(ticker: str, cik: int, name: str, facts_json: dict, prices: list[tup
 
     price = prices[-1] if prices else None
     if not price:
-        warnings.append("price: no closing price available")
+        warnings.append("price: no closing price available (" + "; ".join(price_errors or []) + ")")
     shares = shares_outstanding(facts)
 
     def val(x):
@@ -282,10 +311,16 @@ def compute(ticker: str, cik: int, name: str, facts_json: dict, prices: list[tup
     eps_prev = val(t_prev["net_income"]) / sh_prev["val"] if t_prev["net_income"] and sh_prev and sh_prev["val"] else None
     eps_period = f"TTM to {t['net_income']['end']}" if t["net_income"] else None
     opi = val(t["operating_income"])
+    opi_note = "Operating income"
+    if opi is None and val(t["pretax_income"]) is not None:
+        opi = val(t["pretax_income"]) + (val(t["interest"]) or 0)
+        opi_note = "EBIT proxy: pre-tax income + interest expense (no operating-income line reported)"
+        warnings.append("operating_income: not reported; using pre-tax income + interest expense as EBIT")
+        t["operating_income"] = t["pretax_income"]
     period = f"TTM to {t['revenue']['end']}" if t["revenue"] else None
 
     m["price"] = metric(price[1] if price else None, "USD", price[0] if price else None, "Latest daily close",
-                        {"type": "market", "provider": "stooq.com", "date": price[0]} if price else None)
+                        {"type": "market", "provider": price_provider, "date": price[0]} if price else None)
     m["revenue_ttm"] = metric(rev, "USD", period, "Sum of last 4 quarters", src(t["revenue"], flow_tags["revenue"]))
     m["revenue_growth_yoy"] = metric((rev / rev_prev - 1) * 100 if rev and rev_prev else None, "%", period,
                                      "Revenue TTM / prior-year TTM - 1", src(t["revenue"], flow_tags["revenue"], "derived"),
@@ -304,7 +339,7 @@ def compute(ticker: str, cik: int, name: str, facts_json: dict, prices: list[tup
                                             latest_q["net_income"]["end"] if latest_q["net_income"] else None,
                                             "Most recent quarter", src(latest_q["net_income"], flow_tags["net_income"]))
     m["operating_margin"] = metric(opi / rev * 100 if opi is not None and rev else None, "%", period,
-                                   "Operating income TTM / revenue TTM", src(t["operating_income"], flow_tags["operating_income"], "derived"))
+                                   opi_note + " TTM / revenue TTM", src(t["operating_income"], flow_tags["operating_income"], "derived"))
     gp = val(t["gross_profit"])
     m["gross_margin"] = metric(gp / rev * 100 if gp is not None and rev else None, "%", period,
                                "Gross profit TTM / revenue TTM", src(t["gross_profit"], flow_tags["gross_profit"], "derived"))
@@ -372,14 +407,28 @@ def compute(ticker: str, cik: int, name: str, facts_json: dict, prices: list[tup
         if age > 120:
             warnings.append(f"stale: latest filing is {age} days old")
 
+    diagnostics = {}
+    keywords = {"operating_income": ["OperatingIncome", "IncomeLossFromContinuingOperationsBefore"],
+                "capex": ["PaymentsToAcquire", "PropertyPlant"], "cfo": ["NetCashProvidedBy"],
+                "dna": ["Depreciation", "Amortization"], "interest": ["InterestExpense"],
+                "gross_profit": ["GrossProfit", "CostOfRevenue", "CostOfGoods"], "revenue": ["Revenue", "Sales"]}
+    for k in FLOW_KEYS:
+        if t.get(k) is None:
+            present = [tg for tg in facts.get("us-gaap", {}) if any(w in tg for w in keywords.get(k, [k]))]
+            diagnostics[k] = {"tried": TAGS[k], "chosen": flow_tags[k],
+                              "quarters_found": sorted(flows[k])[-6:], "similar_tags_in_filing": sorted(present)[:25]}
+    for k in ("equity", "cash", "debt_total"):
+        if inst[k] is None:
+            diagnostics[k] = {"tried": TAGS[k], "chosen": inst_tags[k]}
+
     return {
         "ticker": ticker, "cik": cik, "name": name,
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "latest_filing": latest_filed,
-        "metrics": m, "price_history_monthly": history, "warnings": warnings,
+        "metrics": m, "price_history_monthly": history, "warnings": warnings, "diagnostics": diagnostics,
         "sources": {"fundamentals": f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json",
                     "filings": f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={cik}&type=10-&dateb=&owner=include&count=40",
-                    "prices": "https://stooq.com"},
+                    "prices": price_provider},
     }
 
 
@@ -409,12 +458,10 @@ def main(argv: list[str]) -> int:
                 continue
             cik, name = cik_map[tk]
             facts = load_company_facts(cik)
-            try:
-                prices = load_prices(tk)
-            except Exception as e:
-                prices = []
-                print(f"{tk}: price fetch failed: {e}", file=sys.stderr)
-            out = compute(tk, cik, name, facts, prices)
+            prices, provider, perrs = load_prices(tk)
+            for e in perrs:
+                print(f"{tk}: price source failed: {e}", file=sys.stderr)
+            out = compute(tk, cik, name, facts, prices, provider, perrs)
             (OUT_DIR / f"{tk}.json").write_text(json.dumps(out, indent=2) + "\n")
             pe = out["metrics"]["pe_ttm"]["value"]
             summary.append((tk, f"ok  P/E {pe:.1f}" if pe else "ok  P/E n/a"))

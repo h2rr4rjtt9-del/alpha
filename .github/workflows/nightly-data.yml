@@ -29,6 +29,7 @@ jobs:
       - name: Fetch SEC filings and prices, compute metrics
         env:
           SEC_USER_AGENT: "ALPHA research project alpha-stock-analyst@inkboxmail.com"
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
         run: python pipeline/fetch.py
 
       - name: Save results
