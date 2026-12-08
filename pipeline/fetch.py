@@ -45,7 +45,9 @@ TAGS = {
     "diluted_shares": ["WeightedAverageNumberOfDilutedSharesOutstanding", "WeightedAverageNumberOfShareOutstandingBasicAndDiluted"],
     "cfo": ["NetCashProvidedByUsedInOperatingActivities",
             "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"],
-    "capex": ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"],
+    "capex": ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets",
+              "PaymentsToAcquireOtherPropertyPlantAndEquipment"],
+    "cost_of_revenue": ["CostOfGoodsAndServicesSold", "CostOfRevenue", "CostOfGoodsSold"],
     "dna": ["DepreciationDepletionAndAmortization", "DepreciationAndAmortization",
             "DepreciationAmortizationAndAccretionNet", "Depreciation"],
     "interest": ["InterestExpense", "InterestExpenseNonoperating", "InterestExpenseDebt"],
@@ -60,7 +62,7 @@ TAGS = {
     "debt_current": ["LongTermDebtCurrent", "DebtCurrent"],
     "commercial_paper": ["CommercialPaper", "ShortTermBorrowings"],
 }
-FLOW_KEYS = ["revenue", "gross_profit", "operating_income", "pretax_income", "net_income", "cfo", "capex", "dna", "interest"]
+FLOW_KEYS = ["revenue", "gross_profit", "cost_of_revenue", "operating_income", "pretax_income", "net_income", "cfo", "capex", "dna", "interest"]
 INSTANT_KEYS = ["equity", "cash", "short_investments", "debt_total", "debt_noncurrent", "debt_current", "commercial_paper"]
 
 
@@ -340,10 +342,15 @@ def compute(ticker: str, cik: int, name: str, facts_json: dict, prices: list[tup
                                             "Most recent quarter", src(latest_q["net_income"], flow_tags["net_income"]))
     m["operating_margin"] = metric(opi / rev * 100 if opi is not None and rev else None, "%", period,
                                    opi_note + " TTM / revenue TTM", src(t["operating_income"], flow_tags["operating_income"], "derived"))
-    gp = val(t["gross_profit"])
-    m["gross_margin"] = metric(gp / rev * 100 if gp is not None and rev else None, "%", period,
-                               "Gross profit TTM / revenue TTM", src(t["gross_profit"], flow_tags["gross_profit"], "derived"))
+    gp, gp_note, gp_src = val(t["gross_profit"]), "Gross profit TTM / revenue TTM", src(t["gross_profit"], flow_tags["gross_profit"], "derived")
+    if gp is None and rev and val(t["cost_of_revenue"]) is not None:
+        gp, gp_note = rev - val(t["cost_of_revenue"]), "(Revenue - cost of sales) TTM / revenue TTM"
+        gp_src = src(t["cost_of_revenue"], flow_tags["cost_of_revenue"], "derived")
+    m["gross_margin"] = metric(gp / rev * 100 if gp is not None and rev else None, "%", period, gp_note, gp_src)
     cfo, capex = val(t["cfo"]), val(t["capex"])
+    if t["cfo"] and t["capex"] and t["capex"]["end"] != t["cfo"]["end"]:
+        warnings.append("free cash flow: capex and operating cash flow cover different periods; FCF not computed")
+        capex = None
     m["free_cash_flow_ttm"] = metric(cfo - capex if cfo is not None and capex is not None else None, "USD",
                                      f"TTM to {t['cfo']['end']}" if t["cfo"] else None,
                                      "Operating cash flow TTM - capital expenditure TTM", src(t["cfo"], flow_tags["cfo"], "derived"))
