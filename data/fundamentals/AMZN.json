@@ -2,16 +2,20 @@
   "ticker": "AMZN",
   "cik": 1018724,
   "name": "AMAZON COM INC",
-  "updated_at": "2026-12-08T22:34:37Z",
+  "updated_at": "2026-12-08T22:45:14Z",
   "latest_filing": "2026-10-30",
   "metrics": {
     "price": {
-      "value": null,
+      "value": 259.43,
       "unit": "USD",
-      "period": null,
+      "period": "2026-12-08",
       "formula": "Latest daily close",
-      "source": null,
-      "reason": "not available"
+      "source": {
+        "type": "market",
+        "provider": "Financial Modeling Prep",
+        "date": "2026-12-08"
+      },
+      "reason": null
     },
     "revenue_ttm": {
       "value": 797455000000,
@@ -69,14 +73,14 @@
       "reason": null
     },
     "pe_ttm": {
-      "value": null,
+      "value": 21.036738,
       "unit": "x",
       "period": "TTM to 2026-09-30",
       "formula": "Price / diluted EPS TTM",
       "source": {
         "type": "derived"
       },
-      "reason": "EPS missing or not positive"
+      "reason": null
     },
     "net_income_ttm": {
       "value": 134779000000,
@@ -279,17 +283,70 @@
       "reason": null
     },
     "market_cap": {
-      "value": null,
+      "value": 2805252470725.58,
       "unit": "USD",
-      "period": null,
+      "period": "2026-12-08",
       "formula": "Price x shares outstanding",
       "source": {
         "type": "derived"
       },
-      "reason": "not available"
+      "reason": null
     }
   },
-  "price_history_monthly": [],
+  "price_history_monthly": [
+    {
+      "date": "2025-12-31",
+      "close": 230.82
+    },
+    {
+      "date": "2026-01-30",
+      "close": 239.3
+    },
+    {
+      "date": "2026-02-27",
+      "close": 210.0
+    },
+    {
+      "date": "2026-03-31",
+      "close": 208.27
+    },
+    {
+      "date": "2026-04-30",
+      "close": 265.06
+    },
+    {
+      "date": "2026-05-29",
+      "close": 270.64
+    },
+    {
+      "date": "2026-06-30",
+      "close": 238.34
+    },
+    {
+      "date": "2026-07-31",
+      "close": 271.58
+    },
+    {
+      "date": "2026-08-31",
+      "close": 259.77
+    },
+    {
+      "date": "2026-09-30",
+      "close": 249.15
+    },
+    {
+      "date": "2026-10-30",
+      "close": 240.35
+    },
+    {
+      "date": "2026-11-30",
+      "close": 258.74
+    },
+    {
+      "date": "2026-12-08",
+      "close": 259.43
+    }
+  ],
   "warnings": [
     "revenue: 1 of 4 quarters derived from year-to-date or annual figures",
     "cost_of_revenue: 1 of 4 quarters derived from year-to-date or annual figures",
@@ -299,8 +356,7 @@
     "cfo: 1 of 4 quarters derived from year-to-date or annual figures",
     "capex: 1 of 4 quarters derived from year-to-date or annual figures",
     "dna: 1 of 4 quarters derived from year-to-date or annual figures",
-    "interest: 1 of 4 quarters derived from year-to-date or annual figures",
-    "price: no closing price available (Financial Modeling Prep: FMP_API_KEY not set; stooq.com: no rows returned ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name='))"
+    "interest: 1 of 4 quarters derived from year-to-date or annual figures"
   ],
   "diagnostics": {
     "gross_profit": {
@@ -326,6 +382,6 @@
   "sources": {
     "fundamentals": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json",
     "filings": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1018724&type=10-&dateb=&owner=include&count=40",
-    "prices": null
+    "prices": "Financial Modeling Prep"
   }
 }

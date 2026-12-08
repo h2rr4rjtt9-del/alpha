@@ -2,7 +2,7 @@
   "ticker": "AVGO",
   "cik": 1730168,
   "name": "Broadcom Inc.",
-  "updated_at": "2026-12-08T22:34:38Z",
+  "updated_at": "2026-12-08T22:45:25Z",
   "latest_filing": "2026-09-10",
   "metrics": {
     "price": {
@@ -293,7 +293,7 @@
     "cfo: 3 of 4 quarters derived from year-to-date or annual figures",
     "capex: 3 of 4 quarters derived from year-to-date or annual figures",
     "dna: 3 of 4 quarters derived from year-to-date or annual figures",
-    "price: no closing price available (Financial Modeling Prep: FMP_API_KEY not set; stooq.com: no rows returned ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name='))"
+    "price: no closing price available (Financial Modeling Prep: GET failed for https://financialmodelingprep.com/stable/historical-price-eod/light?symbol=AVGO&; stooq.com: no rows returned ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name='))"
   ],
   "diagnostics": {
     "interest": {
