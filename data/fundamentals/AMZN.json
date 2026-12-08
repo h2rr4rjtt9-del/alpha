@@ -2,7 +2,7 @@
   "ticker": "AMZN",
   "cik": 1018724,
   "name": "AMAZON COM INC",
-  "updated_at": "2026-12-08T22:33:35Z",
+  "updated_at": "2026-12-08T22:34:37Z",
   "latest_filing": "2026-10-30",
   "metrics": {
     "price": {
@@ -124,12 +124,19 @@
       "reason": null
     },
     "gross_margin": {
-      "value": null,
+      "value": 51.373683,
       "unit": "%",
       "period": "TTM to 2026-09-30",
-      "formula": "Gross profit TTM / revenue TTM",
-      "source": null,
-      "reason": "not available"
+      "formula": "(Revenue - cost of sales) TTM / revenue TTM",
+      "source": {
+        "type": "derived",
+        "tag": "CostOfGoodsAndServicesSold",
+        "form": "10-Q",
+        "filed": "2026-10-30",
+        "accn": "0001018724-26-000040",
+        "period_end": "2026-09-30"
+      },
+      "reason": null
     },
     "free_cash_flow_ttm": {
       "value": -46892000000,
@@ -285,6 +292,7 @@
   "price_history_monthly": [],
   "warnings": [
     "revenue: 1 of 4 quarters derived from year-to-date or annual figures",
+    "cost_of_revenue: 1 of 4 quarters derived from year-to-date or annual figures",
     "operating_income: 1 of 4 quarters derived from year-to-date or annual figures",
     "pretax_income: 1 of 4 quarters derived from year-to-date or annual figures",
     "net_income: 1 of 4 quarters derived from year-to-date or annual figures",

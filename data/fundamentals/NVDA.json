@@ -2,7 +2,7 @@
   "ticker": "NVDA",
   "cik": 1045810,
   "name": "NVIDIA CORP",
-  "updated_at": "2026-12-08T22:33:39Z",
+  "updated_at": "2026-12-08T22:34:41Z",
   "latest_filing": "2026-08-26",
   "metrics": {
     "price": {
@@ -293,6 +293,7 @@
   "warnings": [
     "revenue: 1 of 4 quarters derived from year-to-date or annual figures",
     "gross_profit: 1 of 4 quarters derived from year-to-date or annual figures",
+    "cost_of_revenue: 1 of 4 quarters derived from year-to-date or annual figures",
     "operating_income: 1 of 4 quarters derived from year-to-date or annual figures",
     "pretax_income: 1 of 4 quarters derived from year-to-date or annual figures",
     "net_income: 1 of 4 quarters derived from year-to-date or annual figures",
