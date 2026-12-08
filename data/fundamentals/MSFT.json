@@ -1,0 +1,309 @@
+{
+  "ticker": "MSFT",
+  "cik": 789019,
+  "name": "MICROSOFT CORP",
+  "updated_at": "2026-12-08T22:31:46Z",
+  "latest_filing": "2026-10-28",
+  "metrics": {
+    "price": {
+      "value": null,
+      "unit": "USD",
+      "period": null,
+      "formula": "Latest daily close",
+      "source": null,
+      "reason": "not available"
+    },
+    "revenue_ttm": {
+      "value": 346445000000,
+      "unit": "USD",
+      "period": "TTM to 2026-09-30",
+      "formula": "Sum of last 4 quarters",
+      "source": {
+        "type": "reported",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "form": "10-Q",
+        "filed": "2026-10-28",
+        "accn": "0001193125-26-436133",
+        "period_end": "2026-09-30"
+      },
+      "reason": null
+    },
+    "revenue_growth_yoy": {
+      "value": 17.913836,
+      "unit": "%",
+      "period": "TTM to 2026-09-30",
+      "formula": "Revenue TTM / prior-year TTM - 1",
+      "source": {
+        "type": "derived",
+        "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+        "form": "10-Q",
+        "filed": "2026-10-28",
+        "accn": "0001193125-26-436133",
+        "period_end": "2026-09-30"
+      },
+      "reason": null
+    },
+    "eps_diluted_ttm": {
+      "value": 19.155385,
+      "unit": "USD/share",
+      "period": "TTM to 2026-09-30",
+      "formula": "Net income TTM / diluted weighted-average shares (latest quarter)",
+      "source": {
+        "type": "derived",
+        "tag": "NetIncomeLoss",
+        "form": "10-Q",
+        "filed": "2026-10-28",
+        "accn": "0001193125-26-436133",
+        "period_end": "2026-09-30"
+      },
+      "reason": null
+    },
+    "eps_growth_yoy": {
+      "value": 36.31816,
+      "unit": "%",
+      "period": "TTM to 2026-09-30",
+      "formula": "EPS TTM / prior-year EPS TTM - 1",
+      "source": {
+        "type": "derived"
+      },
+      "reason": null
+    },
+    "pe_ttm": {
+      "value": null,
+      "unit": "x",
+      "period": "TTM to 2026-09-30",
+      "formula": "Price / diluted EPS TTM",
+      "source": {
+        "type": "derived"
+      },
+      "reason": "EPS missing or not positive"
+    },
+    "net_income_ttm": {
+      "value": 142631000000,
+      "unit": "USD",
+      "period": "TTM to 2026-09-30",
+      "formula": "Sum of last 4 quarters",
+      "source": {
+        "type": "reported",
+        "tag": "NetIncomeLoss",
+        "form": "10-Q",
+        "filed": "2026-10-28",
+        "accn": "0001193125-26-436133",
+        "period_end": "2026-09-30"
+      },
+      "reason": null
+    },
+    "net_income_latest_quarter": {
+      "value": 36629000000,
+      "unit": "USD",
+      "period": "2026-09-30",
+      "formula": "Most recent quarter",
+      "source": {
+        "type": "reported",
+        "tag": "NetIncomeLoss",
+        "form": "10-Q",
+        "filed": "2026-10-28",
+        "accn": "0001193125-26-436133",
+        "period_end": "2026-09-30"
+      },
+      "reason": null
+    },
+    "operating_margin": {
+      "value": 47.104447,
+      "unit": "%",
+      "period": "TTM to 2026-09-30",
+      "formula": "Operating income TTM / revenue TTM",
+      "source": {
+        "type": "derived",
+        "tag": "OperatingIncomeLoss",
+        "form": "10-Q",
+        "filed": "2026-10-28",
+        "accn": "0001193125-26-436133",
+        "period_end": "2026-09-30"
+      },
+      "reason": null
+    },
+    "gross_margin": {
+      "value": 67.656915,
+      "unit": "%",
+      "period": "TTM to 2026-09-30",
+      "formula": "Gross profit TTM / revenue TTM",
+      "source": {
+        "type": "derived",
+        "tag": "GrossProfit",
+        "form": "10-Q",
+        "filed": "2026-10-28",
+        "accn": "0001193125-26-436133",
+        "period_end": "2026-09-30"
+      },
+      "reason": null
+    },
+    "free_cash_flow_ttm": {
+      "value": 59957000000,
+      "unit": "USD",
+      "period": "TTM to 2026-09-30",
+      "formula": "Operating cash flow TTM - capital expenditure TTM",
+      "source": {
+        "type": "derived",
+        "tag": "NetCashProvidedByUsedInOperatingActivities",
+        "form": "10-Q",
+        "filed": "2026-10-28",
+        "accn": "0001193125-26-436133",
+        "period_end": "2026-09-30"
+      },
+      "reason": null
+    },
+    "total_debt": {
+      "value": 35481000000,
+      "unit": "USD",
+      "period": "2026-09-30",
+      "formula": "LongTermDebt (incl. current portion) (leases excluded)",
+      "source": {
+        "type": "reported",
+        "tag": "StockholdersEquity",
+        "form": "10-Q",
+        "filed": "2026-10-28",
+        "accn": "0001193125-26-436133",
+        "period_end": "2026-09-30"
+      },
+      "reason": null
+    },
+    "cash_and_short_investments": {
+      "value": 64509000000,
+      "unit": "USD",
+      "period": "2026-09-30",
+      "formula": "Cash + short-term investments",
+      "source": {
+        "type": "reported",
+        "tag": "StockholdersEquity",
+        "form": "10-Q",
+        "filed": "2026-10-28",
+        "accn": "0001193125-26-436133",
+        "period_end": "2026-09-30"
+      },
+      "reason": null
+    },
+    "book_equity": {
+      "value": 470509000000,
+      "unit": "USD",
+      "period": "2026-09-30",
+      "formula": "Stockholders' equity",
+      "source": {
+        "type": "reported",
+        "tag": "StockholdersEquity",
+        "form": "10-Q",
+        "filed": "2026-10-28",
+        "accn": "0001193125-26-436133",
+        "period_end": "2026-09-30"
+      },
+      "reason": null
+    },
+    "ebitda_ttm": {
+      "value": 201491000000,
+      "unit": "USD",
+      "period": "TTM to 2026-09-30",
+      "formula": "Operating income TTM + depreciation & amortization TTM",
+      "source": {
+        "type": "derived",
+        "tag": "Depreciation",
+        "form": "10-Q",
+        "filed": "2026-10-28",
+        "accn": "0001193125-26-436133",
+        "period_end": "2026-09-30"
+      },
+      "reason": null
+    },
+    "net_debt": {
+      "value": -29028000000,
+      "unit": "USD",
+      "period": "2026-09-30",
+      "formula": "Total debt - cash and short-term investments",
+      "source": {
+        "type": "reported",
+        "tag": "StockholdersEquity",
+        "form": "10-Q",
+        "filed": "2026-10-28",
+        "accn": "0001193125-26-436133",
+        "period_end": "2026-09-30"
+      },
+      "reason": null
+    },
+    "net_debt_to_ebitda": {
+      "value": -0.144066,
+      "unit": "x",
+      "period": "TTM to 2026-09-30",
+      "formula": "Net debt / EBITDA TTM",
+      "source": {
+        "type": "derived"
+      },
+      "reason": null
+    },
+    "interest_coverage": {
+      "value": 50.633261,
+      "unit": "x",
+      "period": "TTM to 2026-09-30",
+      "formula": "Operating income TTM / interest expense TTM",
+      "source": {
+        "type": "derived",
+        "tag": "InterestExpenseNonoperating",
+        "form": "10-Q",
+        "filed": "2026-10-28",
+        "accn": "0001193125-26-436133",
+        "period_end": "2026-09-30"
+      },
+      "reason": null
+    },
+    "roic": {
+      "value": 29.201911,
+      "unit": "%",
+      "period": "TTM to 2026-09-30",
+      "formula": "Operating income TTM x (1 - 21% assumed tax) / (debt + equity - cash)",
+      "source": {
+        "type": "derived"
+      },
+      "reason": null
+    },
+    "shares_outstanding": {
+      "value": 7426194552,
+      "unit": "shares",
+      "period": "2026-10-22",
+      "formula": "Cover-page shares outstanding (all classes)",
+      "source": {
+        "type": "reported",
+        "tag": "dei:EntityCommonStockSharesOutstanding",
+        "form": "10-Q",
+        "filed": "2026-10-28",
+        "accn": "0001193125-26-436133",
+        "period_end": "2026-10-22"
+      },
+      "reason": null
+    },
+    "market_cap": {
+      "value": null,
+      "unit": "USD",
+      "period": null,
+      "formula": "Price x shares outstanding",
+      "source": {
+        "type": "derived"
+      },
+      "reason": "not available"
+    }
+  },
+  "price_history_monthly": [],
+  "warnings": [
+    "revenue: 1 of 4 quarters derived from year-to-date or annual figures",
+    "gross_profit: 1 of 4 quarters derived from year-to-date or annual figures",
+    "operating_income: 1 of 4 quarters derived from year-to-date or annual figures",
+    "net_income: 1 of 4 quarters derived from year-to-date or annual figures",
+    "cfo: 1 of 4 quarters derived from year-to-date or annual figures",
+    "capex: 1 of 4 quarters derived from year-to-date or annual figures",
+    "dna: 1 of 4 quarters derived from year-to-date or annual figures",
+    "interest: 1 of 4 quarters derived from year-to-date or annual figures",
+    "price: no closing price available"
+  ],
+  "sources": {
+    "fundamentals": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
+    "filings": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=789019&type=10-&dateb=&owner=include&count=40",
+    "prices": "https://stooq.com"
+  }
+}
