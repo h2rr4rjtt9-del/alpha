@@ -20,6 +20,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -75,10 +76,16 @@ def http_get(url: str, tries: int = 3) -> bytes:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Encoding": "identity"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 return r.read()
+        except urllib.error.HTTPError as e:  # report status and reason, never the URL (it may hold a key)
+            body = e.read()[:150].decode("utf-8", "replace")
+            if e.code in (401, 402, 403, 404):
+                raise RuntimeError(f"HTTP {e.code}: {body}") from None
+            last = f"HTTP {e.code}"
+            time.sleep(1.5 * (i + 1))
         except Exception as e:  # network hiccup: wait and retry
             last = e
             time.sleep(1.5 * (i + 1))
-    raise RuntimeError(f"GET failed for {url}: {last}")
+    raise RuntimeError(f"GET failed for {url.split('?')[0]}: {last}")
 
 
 def load_cik_map() -> dict:
