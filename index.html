@@ -3,278 +3,453 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ALPHA – AI investment research agent</title>
-<meta name="description" content="ALPHA: an AI-assisted stock research agent that scores companies against a transparent rulebook and logs every call.">
+<title>ALPHA · Rules-based stock research</title>
+<meta name="description" content="ALPHA scores stocks against a published rulebook, explains every verdict, and keeps a public track record of every call.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#F6F7F9;--card:#FFFFFF;--line:#E3E6EB;--ink:#111827;--muted:#4B5563;--accent:#2459D6;
-    --buy:#0F7B45;--buyBg:#E6F4EC;--watch:#8A5A00;--watchBg:#FFF4DB;--rej:#B42318;--rejBg:#FDECEA}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-  header{background:#0F172A;color:#fff;padding:16px 24px}
-  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-  header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px;justify-content:space-between;padding:0}
-  .brand{display:flex;align-items:center;gap:10px}
-  .brand b{font-family:'Space Grotesk',Inter,sans-serif;font-size:22px;letter-spacing:2px}
-  .brand span{color:#A9B4C8;font-size:13px}
-  header a{color:#B9CCFF;font-size:14px}
-  main{padding:24px 0 48px}
-  h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:28px;margin:0 0 6px}
-  h2{font-size:18px;margin:0 0 12px}
-  p.lead{margin:0 0 20px;color:var(--muted);line-height:1.6;max-width:760px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:20px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-  .tick{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
-  .tick .t{font-weight:700;font-size:17px}
-  .tick .meta{font-size:12.5px;color:var(--muted);line-height:1.4}
-  .pill{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:3px 8px;width:fit-content}
-  .BUY{color:var(--buy);background:var(--buyBg)} .WATCH{color:var(--watch);background:var(--watchBg)} .REJECT{color:var(--rej);background:var(--rejBg)}
-  .hist{display:flex;gap:4px;flex-wrap:wrap}
-  .hist i{width:14px;height:14px;border-radius:3px;display:inline-block}
-  .hist i.BUY{background:var(--buy)} .hist i.WATCH{background:#E9B949} .hist i.REJECT{background:var(--rej)}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-  .stat{border:1px solid var(--line);border-radius:12px;padding:14px}
-  .stat .v{font-size:26px;font-weight:700}
-  .stat .l{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.4}
-  .scroll{overflow-x:auto}
-  table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
-  th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:10px 8px;border-bottom:1px solid var(--line)}
-  td{padding:10px 8px;border-bottom:1px solid #F0F2F5;vertical-align:top}
-  td.num{text-align:right} th.num{text-align:right}
-  .pos{color:var(--buy)} .neg{color:var(--rej)}
-  .banner{background:#FFF4DB;border:1px solid #E9B949;color:#5C3D00;border-radius:10px;padding:10px 14px;font-size:13.5px;margin-bottom:20px}
-  .empty{color:var(--muted);font-size:14px;line-height:1.6}
-  .controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-  .controls label{font-size:13px;color:var(--muted)}
-  select{height:36px;border:1px solid #C9CFD8;border-radius:8px;padding:0 8px;font:inherit;background:#fff}
-  .controls input{height:40px;border:1px solid #C9CFD8;border-radius:8px;padding:0 12px;font:inherit;font-size:15px;width:160px;text-transform:uppercase}
-  .btn{height:40px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:600 14px Inter,sans-serif;padding:0 16px;cursor:pointer}
-  .tick{cursor:pointer;text-align:left;font:inherit;color:inherit;background:#fff}
-  .tick:hover{border-color:var(--accent)}
-  .rhead{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:6px}
-  .rhead .nm{font-family:'Space Grotesk',Inter,sans-serif;font-size:24px;font-weight:700}
-  .big{font-size:18px;padding:5px 12px}
-  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:14px 0}
-  .box{border:1px solid var(--line);border-radius:12px;padding:14px}
-  .box h3{margin:0 0 8px;font-size:14px}
-  .box ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.6}
-  .gauge{position:relative;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--rejBg) 0 50%,var(--watchBg) 50% 70%,var(--buyBg) 70% 100%);margin:10px 0 4px}
-  .gauge b{position:absolute;top:-5px;width:4px;height:24px;border-radius:2px;background:var(--ink)}
-  .gl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)}
-  .bars{display:flex;flex-direction:column;gap:10px}
-  .bar{display:grid;grid-template-columns:minmax(120px,220px) 1fr minmax(110px,auto);gap:10px;align-items:center;font-size:13px}
-  .track{position:relative;height:16px;background:#F0F2F5;border-radius:4px}
-  .fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
-  .fill.PASS{background:#5FB98A} .fill.FAIL{background:#E06B5F}
-  .mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
-  .res{font-size:11.5px;font-weight:700;border-radius:6px;padding:2px 7px}
-  .res.PASS{color:var(--buy);background:var(--buyBg)} .res.FAIL{color:var(--rej);background:var(--rejBg)} .res.UNAVAILABLE,.res.UNRELIABLE,.res.INFO{color:#374151;background:#EEF0F3}
-  .src{font-size:12px;color:var(--muted)}
-  @media (max-width:600px){.bar{grid-template-columns:1fr;gap:4px}}
-  footer{color:var(--muted);font-size:12.5px;line-height:1.6;border-top:1px solid var(--line);padding-top:16px}
+:root{
+  color-scheme:dark;
+  --bg:#070B18;--s1:#0D1326;--s2:#121A33;--s3:#182241;--line:#1F2A48;--line2:#2A3760;
+  --ink:#EBEEF8;--ink2:#C2CAE0;--muted:#8D99B8;
+  --blue:#5B8CFF;--violet:#A78BFA;--green:#34D399;--amber:#FBBF24;--red:#F87171;
+  --greenBg:rgba(52,211,153,.12);--amberBg:rgba(251,191,36,.12);--redBg:rgba(248,113,113,.12);--grayBg:rgba(141,153,184,.14);
+  --r:14px;--shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,rgba(91,140,255,.10),transparent 60%),radial-gradient(900px 500px at 100% 0%,rgba(167,139,250,.10),transparent 60%),var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:#9DB8FF;text-decoration:none}a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(7,11,24,.78);border-bottom:1px solid var(--line)}
+.top .in{max-width:1320px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none!important}
+.logo b{font:700 19px 'Space Grotesk',Inter,sans-serif;letter-spacing:3px}
+.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;font:700 13px 'Space Grotesk';color:#fff;font-style:normal}
+.search{flex:1 1 280px;max-width:460px;position:relative}
+.search input{width:100%;height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--s1);color:var(--ink);padding:0 64px 0 38px;font:500 14px Inter;text-transform:uppercase}
+.search input::placeholder{text-transform:none;color:var(--muted)}
+.search svg{position:absolute;left:12px;top:11px}
+.search kbd{position:absolute;right:10px;top:9px;font:600 11px Inter;color:var(--muted);border:1px solid var(--line2);border-radius:6px;padding:2px 6px}
+nav.links{display:flex;gap:4px;margin-left:auto}
+nav.links a{color:var(--ink2);padding:8px 12px;border-radius:8px;font-weight:500}
+nav.links a:hover,nav.links a[aria-current]{background:var(--s2);color:var(--ink);text-decoration:none}
+
+.wrap{max-width:1320px;margin:0 auto;padding:24px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stack,.grid>*{min-width:0}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.015),transparent),var(--s1);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.pad{padding:20px}
+.h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1,h2,h3{margin:0;letter-spacing:-.01em}
+h1{font-size:26px;font-weight:700}
+h2{font-size:15px;font-weight:600}
+h3{font-size:13px;font-weight:600;color:var(--ink2)}
+.sub{color:var(--muted);font-size:12.5px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.stack{display:flex;flex-direction:column;gap:20px}
+.banner{border:1px solid rgba(167,139,250,.35);background:rgba(167,139,250,.08);border-radius:12px;padding:10px 14px;margin-bottom:20px;font-size:13px;color:var(--ink2)}
+
+/* pills, verdict colours */
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.BUY{color:var(--green);background:var(--greenBg)}.WATCH{color:var(--amber);background:var(--amberBg)}.REJECT{color:var(--red);background:var(--redBg)}.NONE{color:var(--muted);background:var(--grayBg)}
+.c-BUY{color:var(--green)}.c-WATCH{color:var(--amber)}.c-REJECT{color:var(--red)}
+.pos{color:var(--green)}.neg{color:var(--red)}
+
+/* overview */
+.hero{padding:24px;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,.55fr));gap:16px;align-items:stretch}
+@media (max-width:900px){.hero{grid-template-columns:1fr 1fr 1fr}.hero .lead{grid-column:1/-1}}
+.hero .lead p{margin:8px 0 0;color:var(--ink2);font-size:15px;line-height:1.55}
+.tile{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--s2)}
+.tile .n{font:700 30px Inter;letter-spacing:-.02em}
+.tile .l{font-size:12px;color:var(--muted);margin-top:2px}
+table{border-collapse:collapse;width:100%}
+.tbl th{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.d{white-space:nowrap}
+@media (max-width:640px){.hide-s{display:none}.tbl td,.tbl th{padding:10px 8px}.tk.wide b em{display:block;margin:0}.hero{grid-template-columns:1fr 1fr 1fr;padding:18px}.tile{padding:12px}.tile .n{font-size:24px}}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{text-align:right}
+.tbl tbody tr.click{cursor:pointer;transition:background .12s}
+.tbl tbody tr.click:hover{background:var(--s2)}
+.tk{display:flex;flex-direction:column}
+.tk b{font-size:14px}
+.tk span{font-size:12px;color:var(--muted);max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk.wide b em{font-style:normal;font-weight:400;color:var(--muted);margin-left:6px;font-size:12.5px}.tk.wide span{max-width:360px;color:var(--ink2);margin-top:2px}
+.scorebar{display:flex;align-items:center;gap:8px;min-width:110px}
+.scorebar .t{flex:1;height:6px;border-radius:3px;background:var(--s3);overflow:hidden}
+.scorebar .t span{display:block;height:100%;border-radius:3px}
+.scroll{overflow-x:auto}
+
+/* rail */
+.rail .item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;cursor:pointer;border:1px solid transparent;width:100%;background:none;text-align:left}
+.rail .item:hover,.rail .item[aria-current]{background:var(--s2);border-color:var(--line)}
+.rail .item .tk{flex:1;min-width:0}
+.rail .item .px{text-align:right;font-size:12.5px}
+.kv{width:100%;font-size:13px}.kv td{padding:7px 0;border-bottom:1px solid var(--line);color:var(--ink2)}.kv td:last-child{text-align:right;color:var(--ink);font-weight:600}.kv tr:last-child td{border-bottom:0}
+.legend{display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:var(--ink2)}
+.legend div{display:flex;gap:10px;align-items:flex-start}
+
+/* report */
+.rhead{padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+@media (max-width:640px){.rhead{grid-template-columns:1fr}}
+.rhead .nm{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rhead .px{text-align:right}
+.rhead .px .p{font:700 32px Inter;letter-spacing:-.02em}
+.chip{font-size:12px;font-weight:600;color:var(--ink2);background:var(--s3);border:1px solid var(--line2);border-radius:6px;padding:2px 8px}
+.fresh{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.fresh.warn{color:var(--amber)}
+.row2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}
+@media (max-width:900px){.row2{grid-template-columns:1fr}}
+.verdict{padding:22px;display:flex;gap:22px;align-items:center}
+@media (max-width:560px){.verdict{flex-direction:column;align-items:flex-start}}
+.gauge{position:relative;width:132px;height:132px;flex:none}
+.verdict .vt{min-width:0}
+.gauge .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge .v b{font:700 34px Inter;letter-spacing:-.03em;line-height:1}
+.gauge .v span{font-size:11px;color:var(--muted);margin-top:4px}
+.answer{font-size:15.5px;line-height:1.55;color:var(--ink);margin:10px 0 0}
+.counts{display:flex;gap:14px;margin-top:12px;font-size:12.5px;color:var(--ink2);flex-wrap:wrap}
+.counts b{font-weight:700}
+.cats{padding:20px;display:flex;flex-direction:column;gap:12px}
+.cat{display:grid;grid-template-columns:130px 1fr auto;gap:12px;align-items:center}
+.cat .dots{display:flex;gap:6px;flex-wrap:wrap}
+.cat .dots i{width:22px;height:8px;border-radius:4px;background:var(--s3)}
+.cat .dots i.PASS{background:var(--green)}.cat .dots i.FAIL{background:var(--red)}
+.cat .st{font-size:12px;font-weight:600;min-width:66px;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
+@media (max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat{padding:14px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats .stat:nth-child(5n){border-right:0}.stats .stat:nth-last-child(-n+5){border-bottom:0}
+@media (max-width:900px){.stats .stat:nth-child(5n){border-right:1px solid var(--line)}.stats .stat:nth-child(2n){border-right:0}.stats .stat:nth-last-child(-n+5){border-bottom:1px solid var(--line)}.stats .stat:nth-last-child(-n+2){border-bottom:0}}
+.stat .k{font-size:11.5px;color:var(--muted)}
+.stat .val{font:600 17px Inter;margin-top:2px}
+.bars{display:flex;flex-direction:column;gap:14px}
+.bar{display:grid;grid-template-columns:minmax(150px,240px) 1fr 140px;gap:14px;align-items:center}
+@media (max-width:640px){.bar{grid-template-columns:1fr;gap:6px}}
+.bar .nm b{font-weight:600;font-size:13px;display:block}
+.bar .nm span{font-size:11.5px;color:var(--muted)}
+.track{position:relative;height:10px;border-radius:5px;background:var(--s3)}
+.track .f{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.track .f.PASS{background:linear-gradient(90deg,#0E9F6E,var(--green))}.track .f.FAIL{background:linear-gradient(90deg,#DC2626,var(--red))}
+.track .m{position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:var(--ink);border-radius:1px}
+.bar .vv{font-size:13px;text-align:right}
+.bar .vv span{color:var(--muted);font-size:11.5px;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+ul.clean{margin:0;padding-left:18px;line-height:1.7;color:var(--ink2)}
+details.more summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;font-weight:600}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";color:var(--muted);font-size:18px}
+details.more[open] summary::after{content:"–"}
+.res{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;letter-spacing:.04em}
+.res.PASS{color:var(--green);background:var(--greenBg)}.res.FAIL{color:var(--red);background:var(--redBg)}.res.UNAVAILABLE,.res.UNRELIABLE,.res.INFO{color:var(--muted);background:var(--grayBg)}
+.term{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
+.hist{display:flex;gap:4px;flex-wrap:wrap}.hist i{width:14px;height:14px;border-radius:4px}
+.hist i.BUY{background:var(--green)}.hist i.WATCH{background:var(--amber)}.hist i.REJECT{background:var(--red)}
+.empty{color:var(--muted);padding:8px 0}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);margin-bottom:14px;font-weight:500}
+select{height:34px;border:1px solid var(--line2);border-radius:8px;background:var(--s2);color:var(--ink);padding:0 8px;font:inherit}
+.skel{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--s2),var(--s3),var(--s2));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+footer{max-width:1320px;margin:0 auto;padding:8px 24px 40px;color:var(--muted);font-size:12px;line-height:1.6}
+@media (max-width:640px){.wrap{padding:16px}.top .in{padding:10px 16px}nav.links{display:none}.rhead .px{text-align:left}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <div class="brand"><b>ALPHA</b><span>AI investment research agent</span></div>
-  <a href="https://github.com/h2rr4rjtt9-del/alpha">View the project on GitHub</a>
+<header class="top"><div class="in">
+  <a class="logo" href="#" aria-label="ALPHA home"><i>α</i><b>ALPHA</b></a>
+  <form class="search" id="sform" role="search">
+    <label for="q" class="sr">Search a ticker</label>
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#8D99B8" stroke-width="2"/><path d="M20 20l-4-4" stroke="#8D99B8" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="q" list="tickers" autocomplete="off" placeholder="Search a ticker, e.g. NVDA" maxlength="10">
+    <datalist id="tickers"></datalist>
+    <kbd aria-hidden="true">/</kbd>
+  </form>
+  <nav class="links" aria-label="Sections">
+    <a href="#" id="nav-over">Overview</a>
+    <a href="#record-sec" id="nav-rec">Track record</a>
+    <a href="#journal-sec" id="nav-jr">Journal</a>
+    <a href="https://github.com/h2rr4rjtt9-del/alpha">GitHub</a>
+  </nav>
 </div></header>
-<main class="wrap">
-  <h1>Investment journal and track record</h1>
-  <p class="lead">Every verdict ALPHA gives is logged here automatically: BUY, WATCH or REJECT against a fixed, published rulebook. Returns are filled in later and compared with the S&amp;P 500, so the system is judged on its record, not its claims.</p>
-  <div id="banner"></div>
 
-  <section class="card" id="research">
-    <h2>Research a ticker</h2>
-    <form id="rform" class="controls">
-      <label for="rt" style="align-self:center">Ticker</label>
-      <input id="rt" autocomplete="off" placeholder="e.g. NVDA" maxlength="10">
-      <button class="btn" type="submit">Show report</button>
-    </form>
-    <div id="report"><p class="empty">Type a ticker, or click a card in the watchlist below, to see ALPHA's latest full report with visuals.</p></div>
-  </section>
-
-  <section class="card">
-    <h2>Watchlist: latest verdicts</h2>
-    <div id="latest" class="grid"></div>
-  </section>
-
-  <section class="card">
-    <h2>Track record</h2>
-    <div id="stats" class="stats"></div>
-  </section>
-
-  <section class="card">
-    <h2>Journal</h2>
-    <div class="controls">
-      <label for="f-ticker">Ticker</label>
-      <select id="f-ticker"><option value="">All</option></select>
-      <label for="f-verdict">Verdict</label>
-      <select id="f-verdict"><option value="">All</option><option>BUY</option><option>WATCH</option><option>REJECT</option></select>
-    </div>
-    <div class="scroll"><table>
-      <thead><tr><th>Date</th><th>Ticker</th><th>Verdict</th><th class="num">Score</th><th class="num">Price</th><th>Main reason</th><th class="num">Return since</th><th class="num">S&amp;P 500 since</th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table></div>
-  </section>
-
-  <footer>
-    ALPHA is a personal research and decision-support project. Nothing here is financial advice; it never executes trades.
-    Figures are gathered by an AI agent from public sources and can be wrong or out of date. Past results do not predict future results.
-    <span id="updated"></span>
-  </footer>
+<main class="wrap" id="app" aria-live="polite">
+  <div class="card pad"><div class="skel" style="width:40%"></div><div class="skel" style="width:70%;margin-top:12px"></div></div>
 </main>
+
+<footer>
+  ALPHA is a personal research and decision-support project. It is not financial advice and never executes trades.
+  Company figures come from SEC filings processed nightly; prices from Financial Modeling Prep; AI-written text is labelled as such. Figures can be wrong or delayed, and past results do not predict future results.
+  <span id="updated"></span>
+</footer>
+
 <script>
 (function(){
-  var demo = /[?&]demo=1/.test(location.search);
-  var journal = [];
-  var file = demo ? 'data/sample.csv' : 'data/journal.csv';
+  var DEMO = /[?&]demo=1/.test(location.search);
+  var P = DEMO ? {rep:'data/sample-reports/', fun:'data/sample-fundamentals/', jr:'data/sample.csv'}
+               : {rep:'data/reports/', fun:'data/fundamentals/', jr:'data/journal.csv'};
+  var S = {journal:[], index:[], fund:{}, rep:{}};
+  var app = document.getElementById('app');
 
+  /* ---------- helpers ---------- */
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function num(x){ var n=parseFloat(x); return isNaN(n)?null:n; }
+  function getJSON(u){ return fetch(u,{cache:'no-store'}).then(function(r){ if(!r.ok) throw r.status; return r.json(); }); }
+  function money(v){ if(v==null) return '–'; var a=Math.abs(v), s=v<0?'−':''; if(a>=1e12) return s+'$'+(a/1e12).toFixed(2)+'T'; if(a>=1e9) return s+'$'+(a/1e9).toFixed(1)+'B'; if(a>=1e6) return s+'$'+(a/1e6).toFixed(0)+'M'; return s+'$'+a.toFixed(2); }
+  function pct(v,d){ return v==null?'–':(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d==null?1:d)+'%'; }
+  function plain(v,d,u){ return v==null?'–':(v<0?'−':'')+Math.abs(v).toFixed(d)+(u||''); }
+  function mv(f,k){ return f&&f.metrics&&f.metrics[k]?f.metrics[k].value:null; }
+  function vcol(v){ return v==='BUY'?'var(--green)':v==='WATCH'?'var(--amber)':v==='REJECT'?'var(--red)':'var(--muted)'; }
   function parseCSV(text){
-    var rows=[], row=[], field='', q=false;
-    for (var i=0;i<text.length;i++){
-      var c=text[i];
-      if (q){ if (c==='"'){ if (text[i+1]==='"'){field+='"';i++;} else q=false; } else field+=c; }
-      else if (c==='"') q=true;
-      else if (c===','){ row.push(field); field=''; }
-      else if (c==='\n'||c==='\r'){ if (c==='\r'&&text[i+1]==='\n') i++; row.push(field); field=''; if (row.some(function(x){return x!=='';})) rows.push(row); row=[]; }
-      else field+=c;
-    }
-    if (field!==''||row.length){ row.push(field); if (row.some(function(x){return x!=='';})) rows.push(row); }
-    var head=rows.shift()||[];
-    return rows.map(function(r){ var o={}; head.forEach(function(h,j){ o[h.trim()]=(r[j]||'').trim(); }); return o; });
+    var rows=[],row=[],f='',q=false;
+    for(var i=0;i<text.length;i++){var c=text[i];
+      if(q){ if(c==='"'){ if(text[i+1]==='"'){f+='"';i++;} else q=false; } else f+=c; }
+      else if(c==='"') q=true; else if(c===','){row.push(f);f='';}
+      else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(f); f=''; if(row.some(function(x){return x!=='';})) rows.push(row); row=[]; }
+      else f+=c; }
+    if(f!==''||row.length){row.push(f); if(row.some(function(x){return x!=='';})) rows.push(row);}
+    var h=rows.shift()||[];
+    return rows.map(function(r){var o={}; h.forEach(function(k,j){o[k.trim()]=(r[j]||'').trim();}); return o;});
   }
-  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function num(s){ var n=parseFloat(s); return isNaN(n)?null:n; }
-  function pct(n){ return n===null?'–':(n>0?'+':'')+n.toFixed(1)+'%'; }
-  function cls(n){ return n===null?'':(n>0?'pos':(n<0?'neg':'')); }
-  function verdictOK(v){ return v==='BUY'||v==='WATCH'||v==='REJECT'; }
+  function spark(hist,w,h,color){
+    if(!hist||hist.length<2) return '';
+    var v=hist.map(function(x){return x.close;}), lo=Math.min.apply(null,v), hi=Math.max.apply(null,v), r=(hi-lo)||1;
+    var pts=v.map(function(c,i){return (i/(v.length-1)*w).toFixed(1)+','+(h-2-(c-lo)/r*(h-4)).toFixed(1);}).join(' ');
+    return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" aria-hidden="true"><polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  }
+  function nice(n){
+    if(!n) return '';
+    var L=n.replace(/[^A-Za-z]/g,''); if(!L||L.replace(/[^A-Z]/g,'').length/L.length<0.75) return n;
+    var keep={'&':'&','CO':'Co.','Co':'Co.','INC':'Inc.','CORP':'Corp.','LTD':'Ltd.','PLC':'plc','NV':'N.V.','SA':'S.A.','AG':'AG','LLC':'LLC'};
+    return n.replace(/\bCOM INC\b/,'INC').split(/\s+/).map(function(w){ return keep[w]||(w.length<=3&&/^[A-Z]+$/.test(w)&&!/[AEIOU]/.test(w)?w:w.charAt(0)+w.slice(1).toLowerCase()); }).join(' ');
+  }
+  function change1y(f){ var h=f&&f.price_history_monthly; if(!h||h.length<2) return null; return (h[h.length-1].close/h[0].close-1)*100; }
+  var TERMS=[[/p\/e/i,'Price ÷ yearly earnings per share'],[/roic/i,'Profit on the money invested in the business'],[/eps/i,'Profit per share'],[/free cash flow/i,'Cash left after running and investing in the business'],[/ebitda/i,'Debt vs yearly operating profit before non-cash costs'],[/operating margin/i,'Share of sales kept as operating profit'],[/revenue growth/i,'Sales growth over the last year'],[/net income/i,'Official (GAAP) profit after all costs']];
+  function term(n){ for(var i=0;i<TERMS.length;i++) if(TERMS[i][0].test(n)) return '<span class="term">'+esc(TERMS[i][1])+'</span>'; return ''; }
+  var CATS=[['Valuation',/p\/e|valuation|price/i],['Growth',/growth/i],['Profitability',/roic|margin|return on/i],['Financial health',/net income|debt|coverage|leverage/i],['Cash flow',/cash flow/i]];
+  function catOf(n){ for(var i=0;i<CATS.length;i++) if(CATS[i][1].test(n)) return CATS[i][0]; return 'Other'; }
 
-
-  function fmtRule(r){ return '<span class="res '+esc(r.result)+'">'+esc(r.result)+'</span>'; }
-  function loadReport(t){
-    t=String(t||'').trim().toUpperCase().replace(/[^A-Z.\-]/g,'');
-    var box=document.getElementById('report');
-    if(!t){ return; }
-    document.getElementById('rt').value=t;
-    box.innerHTML='<p class="empty">Loading '+esc(t)+'…</p>';
-    var url=(demo?'data/sample-reports/':'data/reports/')+encodeURIComponent(t)+'.json';
-    fetch(url,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('nf'); return r.json(); }).then(function(rep){
-      history.replaceState(null,'',(demo?'?demo=1':location.pathname.split('/').pop()||'./')+'#'+t);
-      box.innerHTML=reportHTML(rep);
-    }).catch(function(){
-      box.innerHTML='<p class="empty">No report for '+esc(t)+' yet. Text the ticker to ALPHA (it is analyzed within the hour and appears here), or type it into the Claude app for an instant report.'+(demo?' In demo mode, try NWND.':'')+'</p>';
+  /* ---------- data loading ---------- */
+  function loadBase(){
+    var j=fetch(P.jr,{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){ S.journal=parseCSV(t).filter(function(d){return d.ticker&&/^(BUY|WATCH|REJECT)$/.test(d.verdict);}).sort(function(a,b){return a.date<b.date?-1:1;}); }).catch(function(){});
+    var i=getJSON(P.fun+'index.json').then(function(x){ S.index=x.tickers||[]; }).catch(function(){ S.index=[]; });
+    return Promise.all([j,i]).then(function(){
+      var tick={}; S.index.forEach(function(t){tick[t]=1;}); S.journal.forEach(function(d){tick[d.ticker]=1;});
+      S.tickers=Object.keys(tick).sort();
+      document.getElementById('tickers').innerHTML=S.tickers.map(function(t){return '<option value="'+esc(t)+'">';}).join('');
+      return Promise.all(S.tickers.map(function(t){
+        return Promise.all([getJSON(P.fun+t+'.json').then(function(f){S.fund[t]=f;}).catch(function(){}),
+                            getJSON(P.rep+t+'.json').then(function(r){S.rep[t]=r;}).catch(function(){})]);
+      }));
     });
   }
-  function reportHTML(r){
-    var v=esc(r.verdict), score=Math.max(0,Math.min(100,+r.score||0));
-    var h='<div class="rhead"><span class="nm">'+esc(r.name||r.ticker)+'</span><span class="pill">'+esc(r.ticker)+'</span><span class="pill big '+v+'">'+v+'</span></div>';
-    h+='<div class="meta src">'+(r.price!=null?'$'+esc(Number(r.price).toFixed(2))+' (close '+esc(r.price_date||'')+') · ':'')+esc(r.sector||'')+' · analyzed '+esc(r.analyzed_at||'')+'</div>';
-    h+='<div class="two"><div class="box"><h3>Score '+esc(r.score)+' / 100 · data coverage '+esc(r.coverage)+'%</h3><div class="gauge" role="img" aria-label="Score '+esc(r.score)+' of 100"><b style="left:calc('+score+'% - 2px)"></b></div><div class="gl"><span>0 REJECT</span><span>50 WATCH</span><span>70 BUY</span><span>100</span></div>'+
-       '<p style="font-size:14px;line-height:1.6;margin:12px 0 0">'+esc(r.summary||'')+'</p></div>';
-    var rules=r.rules||[];
-    var cnt={PASS:0,FAIL:0,other:0}; rules.forEach(function(x){ if(x.result==='PASS')cnt.PASS++; else if(x.result==='FAIL')cnt.FAIL++; else cnt.other++; });
-    h+='<div class="box"><h3>At a glance</h3><p style="font-size:14px;margin:0 0 10px"><b style="color:var(--buy)">'+cnt.PASS+' passed</b> · <b style="color:var(--rej)">'+cnt.FAIL+' failed</b> · '+cnt.other+' unavailable or info</p>'+
-       '<h3 style="color:var(--buy)">Strengths</h3><ul>'+(r.strengths||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
-       '<h3 style="color:var(--rej);margin-top:10px">Weaknesses</h3><ul>'+(r.weaknesses||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div></div>';
-    var numeric=rules.filter(function(x){ return typeof x.actual_value==='number'&&typeof x.threshold_value==='number'&&x.threshold_value>0&&(x.result==='PASS'||x.result==='FAIL'); });
-    if(numeric.length){
-      h+='<div class="box" style="margin-bottom:14px"><h3>Actual vs your limit <span class="src">(the line in the middle is your limit; bars show the actual value, up to 2× the limit)</span></h3><div class="bars">'+numeric.map(function(x){
-        var w=Math.max(1,Math.min(100,x.actual_value/x.threshold_value*50));
-        return '<div class="bar"><span>'+esc(x.name)+'</span><span class="track" role="img" aria-label="'+esc(x.name)+': '+esc(x.actual)+', limit '+esc(x.operator)+' '+esc(x.threshold)+', '+esc(x.result)+'"><span class="fill '+esc(x.result)+'" style="width:'+w.toFixed(1)+'%"></span><span class="mark" style="left:50%"></span></span><span>'+esc(x.actual)+' <span class="src">limit '+esc(x.operator)+' '+esc(x.threshold)+'</span></span></div>';
-      }).join('')+'</div></div>';
-    }
-    h+='<div class="scroll"><table><thead><tr><th>Rule</th><th>Type</th><th>Actual</th><th>Requirement</th><th>Result</th><th>Why it matters · effect</th><th>Source</th></tr></thead><tbody>'+rules.map(function(x){
-      return '<tr><td><b>'+esc(x.name)+'</b></td><td>'+esc(x.type)+(x.weight?' · '+esc(x.weight):'')+'</td><td>'+esc(x.actual)+'</td><td>'+esc(x.operator||'')+' '+esc(x.threshold)+'</td><td>'+fmtRule(x)+'</td><td>'+esc(x.why||'')+(x.effect?' <span class="src">'+esc(x.effect)+'</span>':'')+'</td><td class="src">'+esc(x.source||'')+'</td></tr>';
-    }).join('')+'</tbody></table></div>';
-    var next='';
-    if(r.verdict==='WATCH') next='<h3>What would make this a BUY</h3><ul>'+(r.buy_conditions||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+(r.next_review?'<p class="src">Review: '+esc(r.next_review)+'</p>':'');
-    else if(r.verdict==='BUY') next='<h3>Why it qualifies</h3><p style="font-size:13.5px;margin:0">'+esc(r.allocation||'Suggested allocation not recorded.')+'</p>';
-    else next='<h3>Why it was rejected</h3><ul>'+(r.weaknesses||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
-    h+='<div class="two"><div class="box">'+next+'</div><div class="box"><h3>Challenge mode: how this could be wrong</h3><ul>'+(r.risks||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div></div>';
-    var hist=journal.filter(function(d){return d.ticker===r.ticker;});
-    if(hist.length) h+='<div class="box" style="margin-bottom:14px"><h3>Verdict history</h3><div class="hist">'+hist.map(function(x){return '<i class="'+x.verdict+'" title="'+esc(x.date)+': '+x.verdict+' '+esc(x.score)+'"></i>';}).join('')+'</div><p class="src">'+hist.length+' logged call'+(hist.length===1?'':'s')+', first on '+esc(hist[0].date)+'.</p></div>';
-    var src=(r.sources||[]).filter(function(x){return /^https:\/\//.test(x.url||'');});
-    if(src.length) h+='<p class="src">Sources: '+src.map(function(x){return '<a href="'+esc(x.url)+'" rel="noopener" target="_blank">'+esc(x.title||x.url)+'</a>';}).join(' · ')+'</p>';
-    return h;
+  function latestVerdict(t){
+    var r=S.rep[t]; if(r) return {verdict:r.verdict,score:r.score,reason:(r.weaknesses||[])[0]||'',date:r.analyzed_at};
+    var j=S.journal.filter(function(d){return d.ticker===t;}).pop();
+    return j?{verdict:j.verdict,score:j.score,reason:j.main_reason,date:j.date}:null;
   }
-  document.getElementById('rform').onsubmit=function(e){ e.preventDefault(); loadReport(document.getElementById('rt').value); };
 
-  if (demo) document.getElementById('banner').innerHTML='<div class="banner">Demo mode: fictional companies and sample numbers, shown so you can see how the page works. <a href="./">See the real journal</a>.</div>';
+  /* ---------- overview ---------- */
+  function overview(){
+    var rows=S.tickers.map(function(t){ return {t:t,f:S.fund[t],v:latestVerdict(t)}; });
+    var order={BUY:0,WATCH:1,REJECT:2};
+    rows.sort(function(a,b){ var x=a.v?order[a.v.verdict]:3, y=b.v?order[b.v.verdict]:3; return (x-y)||((b.v?+b.v.score:0)-(a.v?+a.v.score:0))||(a.t<b.t?-1:1); });
+    var c={BUY:0,WATCH:0,REJECT:0}; rows.forEach(function(r){ if(r.v) c[r.v.verdict]++; });
+    var judged=c.BUY+c.WATCH+c.REJECT;
+    var lead = rows.length ? (judged ? 'Of the <b>'+rows.length+'</b> stocks ALPHA follows, <b class="c-BUY">'+c.BUY+' pass</b> your rules today, <b class="c-WATCH">'+c.WATCH+'</b> are worth watching and <b class="c-REJECT">'+c.REJECT+'</b> fail a dealbreaker.'
+                                      : 'ALPHA is tracking <b>'+rows.length+'</b> stocks. Their first verdicts arrive with the next weekday run at 7:34 am New York time.')
+                           : 'No stocks tracked yet.';
+    var h='';
+    if(DEMO) h+='<div class="banner">Demo mode: fictional companies and sample numbers. <a href="./">See the live dashboard</a></div>';
+    h+='<div class="grid"><div class="stack">';
+    h+='<section class="card hero"><div class="lead"><div class="eyebrow">Today</div><h1>Your rules, applied daily</h1><p>'+lead+'</p></div>'+
+       ['BUY','WATCH','REJECT'].map(function(v){ return '<div class="tile"><span class="pill '+v+'">'+v+'</span><div class="n c-'+v+'">'+c[v]+'</div><div class="l">'+(v==='BUY'?'Pass every must-have rule':v==='WATCH'?'Held back by something fixable':'Fail a dealbreaker')+'</div></div>'; }).join('')+'</section>';
+    h+='<section class="card" aria-labelledby="wl"><div class="pad h" style="margin:0;padding-bottom:6px"><h2 id="wl">Watchlist</h2><span class="sub">Click a row for the full report</span></div><div class="scroll"><table class="tbl"><thead><tr><th>Stock</th><th>Verdict</th><th>Score</th><th class="num">Price</th><th class="num hide-s">1Y</th><th class="num hide-s">P/E</th><th class="num hide-s">Rev. growth</th></tr></thead><tbody>'+
+      (rows.length?rows.map(function(r){
+        var f=r.f, v=r.v, sc=v?Math.max(0,Math.min(100,+v.score||0)):0, ch=change1y(f);
+        return '<tr class="click" tabindex="0" data-t="'+esc(r.t)+'"><td><div class="tk wide"><b>'+esc(r.t)+' <em>'+esc(nice(f?f.name:''))+'</em></b><span>'+esc(v?v.reason:'Awaiting first verdict')+'</span></div></td>'+
+          '<td>'+(v?'<span class="pill '+v.verdict+'">'+v.verdict+'</span>':'<span class="pill NONE">PENDING</span>')+'</td>'+
+          '<td><div class="scorebar"><b>'+(v?esc(v.score):'–')+'</b><div class="t"><span style="width:'+sc+'%;background:'+vcol(v&&v.verdict)+'"></span></div></div></td>'+
+          '<td class="num">'+(mv(f,'price')!=null?'$'+mv(f,'price').toFixed(2):'–')+'</td>'+
+          '<td class="num hide-s"><div style="display:flex;align-items:center;gap:8px;justify-content:flex-end">'+spark(f&&f.price_history_monthly,64,22,ch!=null&&ch<0?'#F87171':'#34D399')+'<span class="'+(ch==null?'':ch<0?'neg':'pos')+'">'+pct(ch,0)+'</span></div></td>'+
+          '<td class="num hide-s">'+plain(mv(f,'pe_ttm'),1,'x')+'</td><td class="num hide-s">'+pct(mv(f,'revenue_growth_yoy'))+'</td></tr>';
+      }).join(''):'<tr><td colspan="7" class="empty">No stocks yet.</td></tr>')+'</tbody></table></div></section>';
+    h+=trackRecord()+journalSection();
+    h+='</div>'+statusRail()+'</div>';
+    app.innerHTML=h; bindRows(); bindJournal();
+    document.title='ALPHA · Rules-based stock research';
+  }
 
-  fetch(file,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error(r.status); return r.text(); }).then(function(text){
-    var data=parseCSV(text).filter(function(d){ return d.ticker && verdictOK(d.verdict); });
-    data.sort(function(a,b){ return a.date<b.date?-1:a.date>b.date?1:0; });
-    journal=data; render(data); var m=location.hash.match(/^#([A-Za-z.\-]{1,10})$/); if(m) loadReport(m[1]);
-  }).catch(function(){
-    document.getElementById('latest').innerHTML='<p class="empty">The journal could not be loaded right now. Try refreshing the page.</p>';
-  });
-
-  function render(data){
-    var latest=document.getElementById('latest'), stats=document.getElementById('stats');
-    if (!data.length){
-      latest.innerHTML='<p class="empty">No verdicts logged yet. The first entries arrive with the next daily watchlist run (weekdays, 7:34 am New York time). <a href="?demo=1">Preview the page with sample data</a>.</p>';
-      stats.innerHTML='<p class="empty">The track record starts once logged calls are at least a month old.</p>';
-      document.getElementById('rows').innerHTML='<tr><td colspan="8" class="empty">Nothing logged yet.</td></tr>';
-      return;
-    }
-    // latest per ticker + history
-    var by={};
-    data.forEach(function(d){ (by[d.ticker]=by[d.ticker]||[]).push(d); });
-    var tickers=Object.keys(by).sort();
-    latest.innerHTML=tickers.map(function(t){
-      var h=by[t], l=h[h.length-1];
-      var prev=h.length>1?h[h.length-2].verdict:null;
-      var changed=prev&&prev!==l.verdict?' · changed from '+esc(prev):'';
-      return '<button type="button" class="tick" data-t="'+esc(t)+'"><span class="t">'+esc(t)+'</span>'+
-        '<span class="pill '+l.verdict+'">'+l.verdict+(l.score?' · '+esc(l.score)+'/100':'')+'</span>'+
-        '<span class="meta">'+esc(l.main_reason||'')+'</span>'+
-        '<span class="meta">'+esc(l.date)+(l.price?' · $'+esc(l.price):'')+changed+'</span>'+
-        '<span class="hist" aria-label="Verdict history">'+h.slice(-20).map(function(x){return '<i class="'+x.verdict+'" title="'+esc(x.date)+': '+x.verdict+'"></i>';}).join('')+'</span></button>';
-    }).join('');
-    latest.querySelectorAll('.tick').forEach(function(b){ b.onclick=function(){ loadReport(b.getAttribute('data-t')); document.getElementById('research').scrollIntoView({behavior:'smooth'}); }; });
-
-    // track record
-    var scored=data.filter(function(d){ return num(d.return_since_call)!==null && num(d.sp500_return_since_call)!==null; });
-    if (!scored.length){
-      stats.innerHTML='<p class="empty">Returns are filled in monthly, so the track record appears once logged calls are at least a month old. '+data.length+' call'+(data.length===1?'':'s')+' logged so far.</p>';
-    } else {
-      function group(v){
-        var g=scored.filter(function(d){return d.verdict===v;});
-        if(!g.length) return null;
-        var r=g.reduce(function(s,d){return s+num(d.return_since_call);},0)/g.length;
-        var m=g.reduce(function(s,d){return s+num(d.sp500_return_since_call);},0)/g.length;
-        var beat=g.filter(function(d){return num(d.return_since_call)>num(d.sp500_return_since_call);}).length;
-        return {n:g.length,r:r,m:m,beat:beat};
-      }
-      var out=[];
-      ['BUY','WATCH','REJECT'].forEach(function(v){
-        var g=group(v); if(!g) return;
-        var note = v==='REJECT' ? (g.n-g.beat)+' of '+g.n+' lagged the S&P 500 (good for REJECT)'
-                                : g.beat+' of '+g.n+' beat the S&P 500';
-        out.push('<div class="stat"><span class="pill '+v+'">'+v+' calls</span><div class="v '+(v==='REJECT'?cls(g.m-g.r):cls(g.r-g.m))+'">'+pct(g.r-g.m)+'</div>'+
-          '<div class="l">Average return '+pct(g.r)+' vs S&amp;P 500 '+pct(g.m)+' over the same periods. '+note+'.</div></div>');
-      });
-      out.push('<div class="stat"><div class="v">'+data.length+'</div><div class="l">Calls logged · '+scored.length+' with returns measured</div></div>');
-      stats.innerHTML=out.join('');
-    }
-
-    // journal table with filters
-    var ft=document.getElementById('f-ticker'), fv=document.getElementById('f-verdict');
-    ft.innerHTML='<option value="">All</option>'+tickers.map(function(t){return '<option>'+esc(t)+'</option>';}).join('');
+  function trackRecord(){
+    var sc=S.journal.filter(function(d){return num(d.return_since_call)!=null&&num(d.sp500_return_since_call)!=null;});
+    var body;
+    if(!sc.length) body='<p class="empty">Returns are filled in monthly. The track record appears once logged calls are at least a month old ('+S.journal.length+' logged so far).</p>';
+    else body='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">'+['BUY','WATCH','REJECT'].map(function(v){
+        var g=sc.filter(function(d){return d.verdict===v;}); if(!g.length) return '';
+        var r=g.reduce(function(s,d){return s+num(d.return_since_call);},0)/g.length, m=g.reduce(function(s,d){return s+num(d.sp500_return_since_call);},0)/g.length, ex=r-m;
+        var good=v==='REJECT'?ex<0:ex>0, beat=g.filter(function(d){return num(d.return_since_call)>num(d.sp500_return_since_call);}).length;
+        return '<div class="tile"><span class="pill '+v+'">'+v+' calls</span><div class="n '+(good?'pos':'neg')+'">'+pct(ex)+'</div><div class="l">vs S&amp;P 500 · avg '+pct(r)+' vs '+pct(m)+' · '+(v==='REJECT'?(g.length-beat)+' of '+g.length+' lagged (good)':beat+' of '+g.length+' beat')+'</div></div>';
+      }).join('')+'</div>';
+    return '<section class="card pad" id="record-sec"><div class="h"><h2>Track record</h2><span class="sub">Each call vs the S&amp;P 500 over the same period</span></div>'+body+'</section>';
+  }
+  function journalSection(){
+    return '<section class="card" id="journal-sec"><div class="pad h" style="margin:0;padding-bottom:6px"><h2>Journal</h2><div style="display:flex;gap:8px"><label class="sr" for="fv">Filter by verdict</label><select id="fv"><option value="">All verdicts</option><option>BUY</option><option>WATCH</option><option>REJECT</option></select></div></div><div class="scroll"><table class="tbl"><thead><tr><th>Date</th><th>Stock</th><th>Verdict</th><th class="num">Score</th><th class="num">Price</th><th class="hide-s">Main reason</th><th class="num">Return</th><th class="num">S&amp;P 500</th></tr></thead><tbody id="jrows"></tbody></table></div></section>';
+  }
+  function bindJournal(){
+    var fv=document.getElementById('fv'); if(!fv) return;
     function draw(){
-      var rows=data.slice().reverse().filter(function(d){ return (!ft.value||d.ticker===ft.value)&&(!fv.value||d.verdict===fv.value); });
-      document.getElementById('rows').innerHTML=rows.map(function(d){
-        var r=num(d.return_since_call), m=num(d.sp500_return_since_call);
-        return '<tr><td>'+esc(d.date)+'</td><td><b>'+esc(d.ticker)+'</b></td><td><span class="pill '+d.verdict+'">'+d.verdict+'</span></td>'+
-          '<td class="num">'+esc(d.score)+'</td><td class="num">'+(d.price?'$'+esc(d.price):'–')+'</td><td>'+esc(d.main_reason)+'</td>'+
-          '<td class="num '+cls(r)+'">'+pct(r)+'</td><td class="num">'+pct(m)+'</td></tr>';
-      }).join('')||'<tr><td colspan="8" class="empty">No rows match.</td></tr>';
+      var rows=S.journal.slice().reverse().filter(function(d){return !fv.value||d.verdict===fv.value;});
+      document.getElementById('jrows').innerHTML=rows.length?rows.map(function(d){var r=num(d.return_since_call),m=num(d.sp500_return_since_call);
+        return '<tr class="click" tabindex="0" data-t="'+esc(d.ticker)+'"><td class="d">'+esc(d.date)+'</td><td><b>'+esc(d.ticker)+'</b></td><td><span class="pill '+esc(d.verdict)+'">'+esc(d.verdict)+'</span></td><td class="num">'+esc(d.score)+'</td><td class="num">'+(d.price?'$'+esc(d.price):'–')+'</td><td class="hide-s" style="color:var(--ink2)">'+esc(d.main_reason)+'</td><td class="num '+(r==null?'':r<0?'neg':'pos')+'">'+pct(r)+'</td><td class="num">'+pct(m)+'</td></tr>';}).join(''):'<tr><td colspan="8" class="empty">No calls logged yet.</td></tr>';
+      bindRows();
     }
-    ft.onchange=draw; fv.onchange=draw; draw();
-    document.getElementById('updated').textContent=' Last entry: '+data[data.length-1].date+'.';
+    fv.onchange=draw; draw();
   }
+  function rail(active){
+    var list=S.tickers.map(function(t){var f=S.fund[t],v=latestVerdict(t);
+      return '<button class="item" data-t="'+esc(t)+'"'+(t===active?' aria-current="true"':'')+'><span class="tk"><b>'+esc(t)+'</b><span>'+esc(nice(f?f.name:''))+'</span></span><span class="px">'+(mv(f,'price')!=null?'$'+mv(f,'price').toFixed(2):'–')+'<br>'+(v?'<span class="pill '+v.verdict+'" style="margin-top:4px">'+v.verdict+'</span>':'<span class="pill NONE" style="margin-top:4px">PENDING</span>')+'</span></button>';}).join('');
+    return '<aside class="stack rail"><section class="card pad"><div class="h" style="margin-bottom:8px"><h2>Watchlist</h2><span class="sub">'+S.tickers.length+' stocks</span></div>'+(list||'<p class="empty">Empty</p>')+'</section>'+legendCard()+'</aside>';
+  }
+  function statusRail(){
+    var fs=S.tickers.map(function(t){return S.fund[t];}).filter(Boolean);
+    var upd=fs.map(function(f){return f.updated_at||'';}).sort().pop()||'';
+    var priced=fs.filter(function(f){return mv(f,'price')!=null;}).length, behind=fs.filter(function(f){return f.possibly_behind;}).length;
+    var rows=[['Companies tracked',S.tickers.length],['SEC figures refreshed',upd?upd.slice(0,10):'–'],['Prices available',priced+' of '+fs.length],['Waiting on a new filing',behind],['Verdicts logged',S.journal.length]];
+    return '<aside class="stack rail"><section class="card pad"><div class="h" style="margin-bottom:10px"><h2>Data status</h2><span class="sub">Nightly, Tue–Sat</span></div><table class="kv">'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td></tr>';}).join('')+'</table>'+
+      '<p class="sub" style="margin:12px 0 0">Figures come from SEC filings via the <a href="https://github.com/h2rr4rjtt9-del/alpha/tree/main/pipeline">ALPHA data pipeline</a>; every number records its formula and source filing.</p></section>'+legendCard()+'</aside>';
+  }
+  function legendCard(){
+    return '<section class="card pad"><h2 style="margin-bottom:12px">How verdicts work</h2><div class="legend">'+
+      '<div><span class="pill BUY">BUY</span><span>Passes every must-have rule and scores 70+.</span></div>'+
+      '<div><span class="pill WATCH">WATCH</span><span>Strong, but held back by something fixable, often price.</span></div>'+
+      '<div><span class="pill REJECT">REJECT</span><span>Fails a dealbreaker or scores below 50.</span></div>'+
+      '<div style="color:var(--muted)">Rules are fixed and published. Text marked AI is written by Claude from the figures shown.</div></div></section>';
+  }
+  function bindRows(){
+    document.querySelectorAll('[data-t]').forEach(function(el){
+      el.onclick=function(){ go(el.getAttribute('data-t')); };
+      el.onkeydown=function(e){ if(e.key==='Enter'){ go(el.getAttribute('data-t')); } };
+    });
+  }
+
+  /* ---------- report ---------- */
+  function gauge(score,verdict){
+    var s=Math.max(0,Math.min(100,+score||0)), C=2*Math.PI*54, off=C*(1-s/100);
+    return '<div class="gauge" role="img" aria-label="Score '+s+' out of 100"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="54" fill="none" stroke="#182241" stroke-width="11"/>'+
+      '<circle cx="66" cy="66" r="54" fill="none" stroke="'+vcol(verdict)+'" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 66 66)"/></svg>'+
+      '<div class="v"><b>'+s+'</b><span>of 100</span></div></div>';
+  }
+  function answer(r){
+    var w=(r.weaknesses||[])[0], c=(r.buy_conditions||[])[0], low=function(s){ s=s.replace(/\.$/,''); return /^[A-Z][a-z]/.test(s)?s.charAt(0).toLowerCase()+s.slice(1):s; };
+    if(r.verdict==='WATCH') return 'Worth watching, not buying yet'+(w?': '+esc(low(w))+'.':'.')+(c?' Becomes a BUY if '+esc(low(c))+'.':'');
+    if(r.verdict==='BUY') return 'Meets every must-have rule with a score of '+esc(r.score)+'/100.'+(r.allocation?' '+esc(r.allocation):'');
+    return 'Does not fit your rules'+(w?': '+esc(low(w))+'.':'.');
+  }
+  function priceChart(f,target){
+    var h=f&&f.price_history_monthly; if(!h||h.length<2) return '<p class="empty">Price history arrives with the nightly data run.</p>';
+    var W=(window.innerWidth<640?340:640),H=(window.innerWidth<640?190:200),pl=48,pr=12,pt=14,pb=28, v=h.map(function(x){return x.close;});
+    var lo=Math.min.apply(null,v.concat(target?[target]:[])), hi=Math.max.apply(null,v.concat(target?[target]:[])), pad=(hi-lo)*0.08||1; lo-=pad; hi+=pad;
+    var X=function(i){return pl+i/(v.length-1)*(W-pl-pr);}, Y=function(c){return pt+(1-(c-lo)/(hi-lo))*(H-pt-pb);};
+    var line=v.map(function(c,i){return X(i).toFixed(1)+','+Y(c).toFixed(1);}).join(' ');
+    var area='M'+X(0)+','+(H-pb)+' L'+line.split(' ').join(' L')+' L'+X(v.length-1)+','+(H-pb)+' Z';
+    var up=v[v.length-1]>=v[0], col=up?'#34D399':'#F87171';
+    var ticks=[lo+(hi-lo)*0.15,lo+(hi-lo)*0.5,lo+(hi-lo)*0.85];
+    var mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var g='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Price over the last year, monthly closes"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".28"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs>';
+    ticks.forEach(function(t){ g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="#1F2A48"/><text x="'+(pl-8)+'" y="'+(Y(t)+4)+'" text-anchor="end" font-size="11" fill="#8D99B8">$'+t.toFixed(0)+'</text>'; });
+    [0,Math.floor((v.length-1)/2),v.length-1].forEach(function(i){ var d=h[i].date; g+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="'+(i===0?'start':i===v.length-1?'end':'middle')+'" font-size="11" fill="#8D99B8">'+mo[+d.slice(5,7)-1]+" '"+d.slice(2,4)+'</text>'; });
+    g+='<path d="'+area+'" fill="url(#ga)"/><polyline points="'+line+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linejoin="round"/>';
+    g+='<circle cx="'+X(v.length-1)+'" cy="'+Y(v[v.length-1])+'" r="4" fill="'+col+'"/>';
+    if(target){ g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(target)+'" y2="'+Y(target)+'" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="5 4"/><text x="'+(W-pr)+'" y="'+(Y(target)-6)+'" text-anchor="end" font-size="11" font-weight="600" fill="#FBBF24">BUY below $'+target.toFixed(2)+'</text>'; }
+    return g+'</svg>';
+  }
+  function report(t){
+    var r=S.rep[t], f=S.fund[t];
+    var name=(r&&r.name)||nice(f&&f.name)||t;
+    var price=mv(f,'price')!=null?mv(f,'price'):(r?r.price:null), pdate=f&&f.metrics&&f.metrics.price&&f.metrics.price.period||(r&&r.price_date)||'';
+    var ch=change1y(f);
+    var fresh='';
+    if(f){ fresh=f.possibly_behind?'<span class="fresh warn">● SEC data to '+esc(f.latest_quarter_end)+' · newer quarter may be announced</span>':'<span class="fresh">● SEC data to '+esc(f.latest_quarter_end||'')+' · filed '+esc(f.latest_filing||'')+'</span>'; }
+    var h='';
+    if(DEMO) h+='<div class="banner">Demo mode: fictional companies and sample numbers. <a href="./">See the live dashboard</a></div>';
+    h+='<a class="back" href="#">← Overview</a><div class="grid"><div class="stack">';
+    h+='<section class="card"><div class="rhead"><div><div class="nm"><h1>'+esc(name)+'</h1><span class="chip">'+esc(t)+'</span>'+(r?'<span class="pill '+r.verdict+'">'+r.verdict+'</span>':'')+'</div><div class="sub" style="margin-top:6px">'+esc(r&&r.sector||'')+(r&&r.analyzed_at?' · analyzed '+esc(r.analyzed_at):'')+'</div><div style="margin-top:6px">'+fresh+'</div></div>'+
+       '<div class="px"><div class="p">'+(price!=null?'$'+Number(price).toFixed(2):'–')+'</div><div class="sub">'+(ch!=null?'<span class="'+(ch<0?'neg':'pos')+'">'+pct(ch)+'</span> over 1 year · ':'')+'close '+esc(pdate)+'</div></div></div>';
+    if(f){ var st=[['Market cap',money(mv(f,'market_cap'))],['P/E (TTM)',plain(mv(f,'pe_ttm'),1,'x')],['Revenue (TTM)',money(mv(f,'revenue_ttm'))],['Revenue growth',pct(mv(f,'revenue_growth_yoy'))],['EPS (TTM)',mv(f,'eps_diluted_ttm')!=null?'$'+plain(mv(f,'eps_diluted_ttm'),2):'–'],
+               ['Operating margin',plain(mv(f,'operating_margin'),1,'%')],['Gross margin',plain(mv(f,'gross_margin'),1,'%')],['Free cash flow',money(mv(f,'free_cash_flow_ttm'))],['Net debt / EBITDA',plain(mv(f,'net_debt_to_ebitda'),2,'x')],['ROIC (est.)',plain(mv(f,'roic'),1,'%')]];
+      h+='<div class="stats">'+st.map(function(s){return '<div class="stat"><div class="k">'+s[0]+'</div><div class="val">'+s[1]+'</div></div>';}).join('')+'</div>'; }
+    h+='</section>';
+    if(!r){
+      h+='<section class="card pad"><h2>No verdict yet</h2><p class="sub" style="font-size:14px;margin:8px 0 0">The figures above come from SEC filings. Text '+esc(t)+' to ALPHA, or ask in the Claude app, for a full verdict; it appears here within the hour.</p></section>';
+      h+='<section class="card pad"><div class="h"><h2>Price, last 12 months</h2><span class="sub">Monthly closes</span></div>'+priceChart(f,null)+'</section>';
+    } else {
+      var rules=r.rules||[], n={PASS:0,FAIL:0,other:0}; rules.forEach(function(x){ if(x.result==='PASS')n.PASS++; else if(x.result==='FAIL')n.FAIL++; else n.other++; });
+      h+='<div class="row2"><section class="card verdict">'+gauge(r.score,r.verdict)+'<div class="vt"><div class="eyebrow">Verdict</div><div style="font:700 24px Inter;margin-top:2px" class="c-'+esc(r.verdict)+'">'+esc(r.verdict)+'</div><p class="answer">'+answer(r)+'</p><div class="counts"><span><b class="pos">'+n.PASS+'</b> passed</span><span><b class="neg">'+n.FAIL+'</b> failed</span><span><b>'+n.other+'</b> no data</span><span>coverage <b>'+esc(r.coverage)+'%</b></span></div></div></section>';
+      var groups={}; rules.filter(function(x){return x.type!=='info';}).forEach(function(x){var c=catOf(x.name); (groups[c]=groups[c]||[]).push(x);});
+      h+='<section class="card cats"><div class="h" style="margin:0"><h2>Scorecard by category</h2><span class="sub">Each bar is one of your rules</span></div>'+
+        CATS.map(function(c){return c[0];}).concat(['Other']).filter(function(c){return groups[c];}).map(function(c){
+          var g=groups[c], p=g.filter(function(x){return x.result==='PASS';}).length, fl=g.filter(function(x){return x.result==='FAIL';}).length, tot=p+fl;
+          var stt=!tot?['No data','var(--muted)']:fl===0?['Strong','var(--green)']:p===0?['Weak','var(--red)']:['Mixed','var(--amber)'];
+          return '<div class="cat"><span>'+c+'</span><span class="dots">'+g.map(function(x){return '<i class="'+esc(x.result)+'" title="'+esc(x.name)+': '+esc(x.result)+'"></i>';}).join('')+'</span><span class="st" style="color:'+stt[1]+'">'+stt[0]+(tot?' · '+p+'/'+tot:'')+'</span></div>';
+        }).join('')+'</section></div>';
+      var target=null; (r.buy_conditions||[]).forEach(function(s){ var m=/\$([0-9][0-9,]*\.?[0-9]*)/.exec(s); if(m&&target==null&&/price/i.test(s)) target=parseFloat(m[1].replace(/,/g,'')); });
+      h+='<section class="card pad"><div class="h"><h2>Price, last 12 months</h2><span class="sub">Monthly closes'+(target?' · dashed line = price where this becomes a BUY':'')+'</span></div>'+priceChart(f,r.verdict==='WATCH'?target:null)+'</section>';
+      var numeric=rules.filter(function(x){return typeof x.actual_value==='number'&&typeof x.threshold_value==='number'&&x.threshold_value>0&&(x.result==='PASS'||x.result==='FAIL');});
+      if(numeric.length) h+='<section class="card pad"><div class="h"><h2>Actual vs your limit</h2><span class="sub">White line = your limit · bar = actual, up to 2× the limit</span></div><div class="bars">'+numeric.map(function(x){
+        var w=Math.max(1.5,Math.min(100,x.actual_value/x.threshold_value*50));
+        return '<div class="bar"><div class="nm"><b>'+esc(x.name)+'</b>'+term(x.name)+'</div><div class="track" role="img" aria-label="'+esc(x.name)+': '+esc(x.actual)+', limit '+esc(x.operator)+' '+esc(x.threshold)+', '+esc(x.result)+'"><div class="f '+esc(x.result)+'" style="width:'+w.toFixed(1)+'%"></div><div class="m"></div></div><div class="vv"><b class="'+(x.result==='PASS'?'pos':'neg')+'">'+esc(x.actual)+'</b><span>limit '+esc(x.operator)+' '+esc(x.threshold)+'</span></div></div>';
+      }).join('')+'</div></section>';
+      var next = r.verdict==='WATCH' ? ['What would make this a BUY',(r.buy_conditions||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+(r.next_review?'</ul><p class="sub" style="margin:10px 0 0">Review: '+esc(r.next_review)+'</p><ul class="clean">':'')]
+               : r.verdict==='BUY' ? ['Why it qualifies','<li>'+esc(r.allocation||'Passes all must-have rules.')+'</li>']
+               : ['Why it was rejected',(r.weaknesses||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')];
+      h+='<div class="two"><section class="card pad"><h2 style="margin-bottom:10px">'+next[0]+'</h2><ul class="clean">'+next[1]+'</ul></section>'+
+         '<section class="card pad"><div class="h" style="margin-bottom:10px"><h2>Challenge mode</h2><span class="pill NONE" style="color:var(--violet);background:rgba(167,139,250,.12)">AI</span></div><p class="sub" style="margin:0 0 6px">How this verdict could be wrong:</p><ul class="clean">'+(r.risks||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></section></div>';
+      h+='<div class="two"><section class="card pad"><h2 style="margin-bottom:10px;color:var(--green)">Strengths</h2><ul class="clean">'+(r.strengths||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></section><section class="card pad"><h2 style="margin-bottom:10px;color:var(--red)">Weaknesses</h2><ul class="clean">'+(r.weaknesses||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></section></div>';
+      h+='<section class="card pad"><div class="h"><h2>Summary</h2><span class="pill NONE" style="color:var(--violet);background:rgba(167,139,250,.12)">AI · from the figures above</span></div><p style="margin:0;color:var(--ink2);font-size:14.5px;line-height:1.65">'+esc(r.summary||'')+'</p></section>';
+      h+='<details class="card more"><summary>All '+rules.length+' rules in detail</summary><div class="scroll" style="padding:0 8px 8px"><table class="tbl"><thead><tr><th>Rule</th><th>Type</th><th>Actual</th><th>Limit</th><th>Result</th><th>Why it matters</th><th>Source</th></tr></thead><tbody>'+rules.map(function(x){
+          return '<tr><td><b>'+esc(x.name)+'</b>'+term(x.name)+'</td><td style="color:var(--ink2)">'+esc(x.type)+(x.weight?' · '+esc(x.weight):'')+'</td><td>'+esc(x.actual)+'</td><td style="color:var(--ink2)">'+esc(x.operator||'')+' '+esc(x.threshold)+'</td><td><span class="res '+esc(x.result)+'">'+esc(x.result)+'</span></td><td style="color:var(--ink2);max-width:280px">'+esc(x.why||'')+(x.effect?'<span class="term">'+esc(x.effect)+'</span>':'')+'</td><td class="sub" style="max-width:180px">'+esc(x.source||'')+'</td></tr>';
+        }).join('')+'</tbody></table></div></details>';
+      var hist=S.journal.filter(function(d){return d.ticker===t;});
+      var src=(r.sources||[]).filter(function(x){return /^https:\/\//.test(x.url||'');});
+      h+='<section class="card pad"><div class="h"><h2>History and sources</h2></div>'+(hist.length?'<div class="hist" aria-label="Verdict history">'+hist.map(function(x){return '<i class="'+esc(x.verdict)+'" title="'+esc(x.date)+': '+esc(x.verdict)+' '+esc(x.score)+'"></i>';}).join('')+'</div><p class="sub" style="margin:8px 0 14px">'+hist.length+' logged call'+(hist.length===1?'':'s')+' since '+esc(hist[0].date)+'.</p>':'')+
+         '<p class="sub" style="margin:0">'+(src.length?'Sources: '+src.map(function(x){return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title||x.url)+'</a>';}).join(' · '):'')+(f&&f.sources&&/^https:/.test(f.sources.fundamentals||'')?(src.length?' · ':'')+'<a href="'+esc(f.sources.fundamentals)+'" target="_blank" rel="noopener">SEC company facts</a>':'')+'</p></section>';
+    }
+    h+='</div>'+rail(t)+'</div>';
+    app.innerHTML=h; bindRows();
+    document.title=t+' · '+(r?r.verdict+' · ':'')+'ALPHA';
+    window.scrollTo(0,0);
+  }
+
+  /* ---------- routing ---------- */
+  function go(t){ location.hash=t?'#'+encodeURIComponent(String(t).toUpperCase()):''; }
+  function route(){
+    var m=location.hash.match(/^#([A-Za-z.\-]{1,10})$/);
+    var t=m?m[1].toUpperCase():null;
+    if(t&&!/^(RECORD-SEC|JOURNAL-SEC)$/.test(t)){
+      if(!S.fund[t]&&!S.rep[t]){
+        Promise.all([getJSON(P.fun+t+'.json').then(function(f){S.fund[t]=f;}).catch(function(){}),getJSON(P.rep+t+'.json').then(function(r){S.rep[t]=r;}).catch(function(){})]).then(function(){
+          if(S.fund[t]||S.rep[t]) report(t);
+          else { overview(); var b=document.createElement('div'); b.className='banner'; b.textContent='No data for '+t+' yet. Text it to ALPHA (analyzed within the hour) or ask in the Claude app; the nightly run will then keep it updated.'; app.insertBefore(b,app.firstChild); }
+        });
+      } else report(t);
+    } else { overview(); if(t) { var el=document.getElementById(t.toLowerCase()); if(el) el.scrollIntoView(); } }
+  }
+  document.getElementById('sform').onsubmit=function(e){ e.preventDefault(); var v=document.getElementById('q').value.trim().toUpperCase().replace(/[^A-Z.\-]/g,''); if(v){ document.getElementById('q').value=''; go(v); } };
+  document.addEventListener('keydown',function(e){ if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='SELECT'){ e.preventDefault(); document.getElementById('q').focus(); } });
+  document.getElementById('nav-over').onclick=function(e){ e.preventDefault(); go(''); };
+  window.addEventListener('hashchange',route);
+  loadBase().then(function(){
+    var last=S.journal.length?S.journal[S.journal.length-1].date:null;
+    if(last) document.getElementById('updated').textContent=' Last verdict logged '+last+'.';
+    route();
+  }).catch(function(){ app.innerHTML='<div class="card pad"><h2>Could not load data</h2><p class="sub">Please refresh the page.</p></div>'; });
 })();
 </script>
 </body>

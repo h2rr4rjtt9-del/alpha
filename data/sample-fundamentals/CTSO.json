@@ -1,0 +1,188 @@
+{
+ "ticker": "CTSO",
+ "name": "Contoso Robotics (fictional sample)",
+ "updated_at": "2026-12-08T03:17:00Z",
+ "latest_filing": "2026-10-28",
+ "latest_quarter_end": "2026-09-30",
+ "possibly_behind": false,
+ "metrics": {
+  "price": {
+   "value": 58.0,
+   "unit": "USD",
+   "period": "2026-12-07",
+   "formula": "Latest daily close",
+   "source": {
+    "type": "sample"
+   },
+   "reason": null
+  },
+  "market_cap": {
+   "value": 12100000000.0,
+   "unit": "USD",
+   "period": "TTM to 2026-09-30",
+   "formula": "Price x shares",
+   "source": {
+    "type": "sample"
+   },
+   "reason": null
+  },
+  "pe_ttm": {
+   "value": 24.6,
+   "unit": "x",
+   "period": "TTM to 2026-09-30",
+   "formula": "Price / diluted EPS TTM",
+   "source": {
+    "type": "sample"
+   },
+   "reason": null
+  },
+  "revenue_ttm": {
+   "value": 2100000000.0,
+   "unit": "USD",
+   "period": "TTM to 2026-09-30",
+   "formula": "Sum of last 4 quarters",
+   "source": {
+    "type": "sample"
+   },
+   "reason": null
+  },
+  "revenue_growth_yoy": {
+   "value": 19.2,
+   "unit": "%",
+   "period": "TTM to 2026-09-30",
+   "formula": "Revenue TTM / prior TTM - 1",
+   "source": {
+    "type": "sample"
+   },
+   "reason": null
+  },
+  "eps_diluted_ttm": {
+   "value": 2.36,
+   "unit": "USD/share",
+   "period": "TTM to 2026-09-30",
+   "formula": "Net income TTM / diluted shares",
+   "source": {
+    "type": "sample"
+   },
+   "reason": null
+  },
+  "eps_growth_yoy": {
+   "value": 22.5,
+   "unit": "%",
+   "period": "TTM to 2026-09-30",
+   "formula": "EPS TTM / prior EPS TTM - 1",
+   "source": {
+    "type": "sample"
+   },
+   "reason": null
+  },
+  "operating_margin": {
+   "value": 21.4,
+   "unit": "%",
+   "period": "TTM to 2026-09-30",
+   "formula": "Operating income / revenue",
+   "source": {
+    "type": "sample"
+   },
+   "reason": null
+  },
+  "gross_margin": {
+   "value": 48.2,
+   "unit": "%",
+   "period": "TTM to 2026-09-30",
+   "formula": "Gross profit / revenue",
+   "source": {
+    "type": "sample"
+   },
+   "reason": null
+  },
+  "free_cash_flow_ttm": {
+   "value": 410000000.0,
+   "unit": "USD",
+   "period": "TTM to 2026-09-30",
+   "formula": "Operating cash flow - capex",
+   "source": {
+    "type": "sample"
+   },
+   "reason": null
+  },
+  "net_debt_to_ebitda": {
+   "value": 0.2,
+   "unit": "x",
+   "period": "TTM to 2026-09-30",
+   "formula": "Net debt / EBITDA",
+   "source": {
+    "type": "sample"
+   },
+   "reason": null
+  },
+  "roic": {
+   "value": 22.0,
+   "unit": "%",
+   "period": "TTM to 2026-09-30",
+   "formula": "NOPAT / invested capital",
+   "source": {
+    "type": "sample"
+   },
+   "reason": null
+  }
+ },
+ "price_history_monthly": [
+  {
+   "date": "2025-12-01",
+   "close": 49
+  },
+  {
+   "date": "2026-01-01",
+   "close": 50
+  },
+  {
+   "date": "2026-02-01",
+   "close": 52
+  },
+  {
+   "date": "2026-03-01",
+   "close": 51
+  },
+  {
+   "date": "2026-04-01",
+   "close": 53
+  },
+  {
+   "date": "2026-05-01",
+   "close": 54
+  },
+  {
+   "date": "2026-06-01",
+   "close": 55
+  },
+  {
+   "date": "2026-07-01",
+   "close": 54
+  },
+  {
+   "date": "2026-08-01",
+   "close": 56
+  },
+  {
+   "date": "2026-09-01",
+   "close": 57
+  },
+  {
+   "date": "2026-10-01",
+   "close": 57.3
+  },
+  {
+   "date": "2026-11-01",
+   "close": 57.8
+  },
+  {
+   "date": "2026-12-01",
+   "close": 58.0
+  }
+ ],
+ "warnings": [],
+ "sources": {
+  "fundamentals": "https://example.com"
+ }
+}
