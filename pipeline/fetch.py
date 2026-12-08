@@ -419,6 +419,16 @@ def compute(ticker: str, cik: int, name: str, facts_json: dict, prices: list[tup
     history = [{"date": d, "close": c} for d, c in list(monthly.values())[-13:]]
 
     latest_filed = max((x.get("filed", "") for x in t.values() if x), default=None)
+    latest_period = t["revenue"]["end"] if t["revenue"] else None
+    behind = False
+    if latest_period:
+        p_age = (date.today() - date.fromisoformat(latest_period)).days
+        # Companies usually announce results 3-6 weeks after a quarter ends but file the
+        # official 10-Q/10-K (the source of this data) up to ~6 weeks after, sometimes later.
+        if p_age > 100:
+            behind = True
+            warnings.append(f"possibly_behind: latest quarter in SEC data ended {latest_period} ({p_age} days ago); "
+                            "a newer quarter may already be announced but not yet filed")
     if latest_filed:
         age = (date.today() - date.fromisoformat(latest_filed)).days
         if age > 120:
@@ -442,6 +452,8 @@ def compute(ticker: str, cik: int, name: str, facts_json: dict, prices: list[tup
         "ticker": ticker, "cik": cik, "name": name,
         "updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "latest_filing": latest_filed,
+        "latest_quarter_end": latest_period,
+        "possibly_behind": behind,
         "metrics": m, "price_history_monthly": history, "warnings": warnings, "diagnostics": diagnostics,
         "sources": {"fundamentals": f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json",
                     "filings": f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={cik}&type=10-&dateb=&owner=include&count=40",
