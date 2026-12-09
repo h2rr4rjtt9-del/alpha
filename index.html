@@ -141,6 +141,14 @@ table{border-collapse:collapse;width:100%}
 .track .m{position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:var(--ink);border-radius:1px}
 .bar .vv{font-size:13px;text-align:right}
 .bar .vv span{color:var(--muted);font-size:11.5px;display:block}
+.fl-bar{display:grid;grid-template-columns:minmax(150px,230px) 1fr 120px;gap:14px;align-items:center}
+@media (max-width:640px){.fl-bar{grid-template-columns:1fr;gap:6px}}
+.fl-bar .nm b{font-weight:600;font-size:13px;display:block}.fl-bar .nm span{font-size:11.5px;color:var(--muted)}
+.dtrack{position:relative;height:10px;border-radius:5px;background:var(--s3)}
+.dtrack .z{position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:var(--ink);border-radius:1px}
+.dtrack .f{position:absolute;top:0;bottom:0}.dtrack .f.up{left:50%;border-radius:0 5px 5px 0;background:linear-gradient(90deg,#0E9F6E,var(--green))}.dtrack .f.dn{right:50%;border-radius:5px 0 0 5px;background:linear-gradient(270deg,#DC2626,var(--red))}
+.fl-bar .vv{font-size:13px;text-align:right}.fl-bar .vv span{color:var(--muted);font-size:11.5px;display:block}
+.fl-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:2px 0 0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media (max-width:900px){.two{grid-template-columns:1fr}}
 ul.clean{margin:0;padding-left:18px;line-height:1.7;color:var(--ink2)}
@@ -175,6 +183,7 @@ footer{max-width:1320px;margin:0 auto;padding:8px 24px 40px;color:var(--muted);f
   <nav class="links" aria-label="Sections">
     <a href="#" id="nav-over">Overview</a>
     <a href="#record-sec" id="nav-rec">Track record</a>
+    <a href="#factor-sec" id="nav-fl">Factor lab</a>
     <a href="#journal-sec" id="nav-jr">Journal</a>
     <a href="https://github.com/h2rr4rjtt9-del/alpha">GitHub</a>
   </nav>
@@ -240,7 +249,8 @@ footer{max-width:1320px;margin:0 auto;padding:8px 24px 40px;color:var(--muted);f
   function loadBase(){
     var j=fetch(P.jr,{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){ S.journal=parseCSV(t).filter(function(d){return d.ticker&&/^(BUY|WATCH|REJECT)$/.test(d.verdict);}).sort(function(a,b){return a.date<b.date?-1:1;}); }).catch(function(){});
     var i=getJSON(P.fun+'index.json').then(function(x){ S.index=x.tickers||[]; }).catch(function(){ S.index=[]; });
-    return Promise.all([j,i]).then(function(){
+    var fl=getJSON('data/factor-lab.json').then(function(x){ S.factor=x; }).catch(function(){ S.factor=null; });
+    return Promise.all([j,i,fl]).then(function(){
       var tick={}; S.index.forEach(function(t){tick[t]=1;}); S.journal.forEach(function(d){tick[d.ticker]=1;});
       S.tickers=Object.keys(tick).sort();
       document.getElementById('tickers').innerHTML=S.tickers.map(function(t){return '<option value="'+esc(t)+'">';}).join('');
@@ -281,7 +291,7 @@ footer{max-width:1320px;margin:0 auto;padding:8px 24px 40px;color:var(--muted);f
           '<td class="num hide-s"><div style="display:flex;align-items:center;gap:8px;justify-content:flex-end">'+spark(f&&f.price_history_monthly,64,22,ch!=null&&ch<0?'#F87171':'#34D399')+'<span class="'+(ch==null?'':ch<0?'neg':'pos')+'">'+pct(ch,0)+'</span></div></td>'+
           '<td class="num hide-s">'+plain(mv(f,'pe_ttm'),1,'x')+'</td><td class="num hide-s">'+pct(mv(f,'revenue_growth_yoy'))+'</td></tr>';
       }).join(''):'<tr><td colspan="7" class="empty">No stocks yet.</td></tr>')+'</tbody></table></div></section>';
-    h+=trackRecord()+journalSection();
+    h+=trackRecord()+factorLab()+journalSection();
     h+='</div>'+statusRail()+'</div>';
     app.innerHTML=h; bindRows(); bindJournal();
     document.title='ALPHA · Rules-based stock research';
@@ -298,6 +308,37 @@ footer{max-width:1320px;margin:0 auto;padding:8px 24px 40px;color:var(--muted);f
         return '<div class="tile"><span class="pill '+v+'">'+v+' calls</span><div class="n '+(good?'pos':'neg')+'">'+pct(ex)+'</div><div class="l">vs S&amp;P 500 · avg '+pct(r)+' vs '+pct(m)+' · '+(v==='REJECT'?(g.length-beat)+' of '+g.length+' lagged (good)':beat+' of '+g.length+' beat')+'</div></div>';
       }).join('')+'</div>';
     return '<section class="card pad" id="record-sec"><div class="h"><h2>Track record</h2><span class="sub">Each call vs the S&amp;P 500 over the same period</span></div>'+body+'</section>';
+  }
+  function factorLab(){
+    var d=S.factor; if(!d||!d.train||!d.test) return '';
+    var tr=d.train, te=d.test, kept=tr.kept_tilts||[], loo=tr.leave_one_out||{}, sf=tr.single_factor||{};
+    function yr(p){ return String(p||'').replace(/(\d{4})\d{2}/g,'$1'); }
+    function short(l){ return String(l||'').replace(/\s*\(.*$/,''); }
+    var order=(tr.most_important_first||Object.keys(loo));
+    var mx=Math.max.apply(null,order.map(function(k){return Math.abs(loo[k]?loo[k].sharpe_change_if_removed:0);}).concat([0.01]));
+    var bars=order.map(function(k){
+      var x=loo[k]; if(!x) return '';
+      var add=-x.sharpe_change_if_removed, w=Math.abs(add)/mx*50, s=sf[k]||{}, keep=kept.indexOf(k)>=0;
+      var why=keep?'Kept':(s.passes_t_bar?'Dropped: mix is better without it':'Dropped: '+(add<=0?'mix is better without it, ':'')+'t-stat under 3.0');
+      return '<div class="fl-bar"><div class="nm"><b>'+esc(x.label)+'</b><span>t-stat '+plain(s.t_stat,2)+' · '+(keep?'<span class="pos">':'<span class="neg">')+esc(why)+'</span></span></div>'+
+        '<div class="dtrack" role="img" aria-label="'+esc(short(x.label))+' adds '+plain(add,3)+' to Sharpe ratio"><span class="z"></span><span class="f '+(add>=0?'up':'dn')+'" style="width:'+w.toFixed(1)+'%"></span></div>'+
+        '<div class="vv '+(add>=0?'pos':'neg')+'">'+(add>0?'+':add<0?'−':'')+Math.abs(add).toFixed(3)+'<span>Sharpe it adds</span></div></div>';
+    }).join('');
+    var m=te.market_only, k=te.kept_mix;
+    function tile(name,a,b,fmt,better){ var good=better==='low'?a<b:a>b; return '<div class="tile"><div class="l" style="margin:0 0 4px">'+name+'</div><div class="n '+(good?'pos':'neg')+'" style="font-size:24px">'+fmt(a)+'</div><div class="l">vs market '+fmt(b)+'</div></div>'; }
+    var P1=function(v){return pct(v*100);}, SH=function(v){return plain(v,2);}, G=function(v){return '$'+v.toFixed(2);};
+    var tiles='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">'+
+      tile('Sharpe ratio',k.sharpe,m.sharpe,SH)+tile('Yearly return',k.cagr,m.cagr,P1)+tile('Worst drop',k.max_drawdown,m.max_drawdown,P1)+tile('$1 grew to',k.growth_of_1,m.growth_of_1,G)+'</div>';
+    var names=kept.map(function(t){return short(sf[t]&&sf[t].label||t);});
+    var lead='ALPHA tested five well-known investing styles on '+esc(yr(tr.period))+' data and kept <b>'+esc(names.join(', ').replace(/, ([^,]*)$/,' and $1')||'none')+'</b>. It then checked that mix once on '+esc(yr(te.period))+', data it had never seen: '+
+      (te.beat_market_on_sharpe?'a <b class="pos">small edge</b> over the market':'<b class="neg">no edge</b> over the market')+', before trading costs.';
+    return '<section class="card pad" id="factor-sec"><div class="h"><h2>Factor lab</h2><span class="sub">Which investing styles earned a place · Derived from French Data Library</span></div>'+
+      '<p style="margin:0 0 18px;color:var(--ink2);font-size:14px;line-height:1.6">'+lead+'</p>'+
+      '<h3 style="font-size:13px;margin:0 0 4px">What each style adds (training years '+esc(yr(tr.period))+')</h3><p class="sub" style="margin:0 0 12px;font-size:12px">Change in risk-adjusted return (Sharpe ratio) when the style is in the mix. A style is kept only if it adds and its t-stat is above 3.0.</p>'+
+      '<div class="bars">'+bars+'</div><div class="fl-axis" aria-hidden="true"><span>← hurts the mix</span><span>helps the mix →</span></div>'+
+      '<h3 style="font-size:13px;margin:22px 0 10px">Kept mix vs market, test years '+esc(yr(te.period))+' (one look)</h3>'+tiles+
+      '<details style="margin-top:16px"><summary class="sub" style="cursor:pointer">Limits and source</summary><ul class="clean" style="margin-top:8px">'+(d.limits||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
+      '<p class="sub" style="font-size:12px;margin:8px 0 0">'+esc(d.source&&d.source.label||'')+'. Source: <a href="'+esc(d.source&&d.source.url||'#')+'" target="_blank" rel="noopener">'+esc(d.source&&d.source.name||'')+'</a>, data to '+esc(String(d.source&&d.source.last_month||'').replace(/(\d{4})(\d{2})/,'$1-$2'))+'. Run '+esc(String(d.generated_at||'').slice(0,10))+'.</p></details></section>';
   }
   function journalSection(){
     return '<section class="card" id="journal-sec"><div class="pad h" style="margin:0;padding-bottom:6px"><h2>Journal</h2><div style="display:flex;gap:8px"><label class="sr" for="fv">Filter by verdict</label><select id="fv"><option value="">All verdicts</option><option>BUY</option><option>WATCH</option><option>REJECT</option></select></div></div><div class="scroll"><table class="tbl"><thead><tr><th>Date</th><th>Stock</th><th>Verdict</th><th class="num">Score</th><th class="num">Price</th><th class="hide-s">Main reason</th><th class="num">Return</th><th class="num">S&amp;P 500</th></tr></thead><tbody id="jrows"></tbody></table></div></section>';
@@ -432,7 +473,7 @@ footer{max-width:1320px;margin:0 auto;padding:8px 24px 40px;color:var(--muted);f
   function route(){
     var m=location.hash.match(/^#([A-Za-z.\-]{1,10})$/);
     var t=m?m[1].toUpperCase():null;
-    if(t&&!/^(RECORD-SEC|JOURNAL-SEC)$/.test(t)){
+    if(t&&!/^(RECORD-SEC|JOURNAL-SEC|FACTOR-SEC)$/.test(t)){
       if(!S.fund[t]&&!S.rep[t]){
         Promise.all([getJSON(P.fun+t+'.json').then(function(f){S.fund[t]=f;}).catch(function(){}),getJSON(P.rep+t+'.json').then(function(r){S.rep[t]=r;}).catch(function(){})]).then(function(){
           if(S.fund[t]||S.rep[t]) report(t);
