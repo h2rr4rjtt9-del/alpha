@@ -6,30 +6,32 @@
 <title>ALPHA · Rules-based stock research</title>
 <meta name="description" content="ALPHA scores stocks against a published rulebook, explains every verdict, and keeps a public track record of every call.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme:dark;
-  --bg:#070B18;--s1:#0D1326;--s2:#121A33;--s3:#182241;--line:#1F2A48;--line2:#2A3760;
-  --ink:#EBEEF8;--ink2:#C2CAE0;--muted:#8D99B8;
-  --blue:#5B8CFF;--violet:#A78BFA;--green:#34D399;--amber:#FBBF24;--red:#F87171;
-  --greenBg:rgba(52,211,153,.12);--amberBg:rgba(251,191,36,.12);--redBg:rgba(248,113,113,.12);--grayBg:rgba(141,153,184,.14);
-  --r:14px;--shadow:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px -12px rgba(0,0,0,.6);
+  color-scheme:light;
+  /* "Research paper" palette: paper, black ink, one deep blue; muted signal colours */
+  --bg:#F6F3EC;--s1:#FFFDF8;--s2:#F1EDE3;--s3:#E6E1D5;--line:#E2DDD1;--line2:#D3CDBF;
+  --ink:#1B1B1A;--ink2:#3D3B37;--muted:#6E6A61;
+  --blue:#1B2F6B;--violet:#1B2F6B;--green:#1E6B3A;--amber:#8A5A00;--red:#9B2C1F;
+  --greenBg:#DDEBDF;--amberBg:#F1E4C6;--redBg:#F2DAD4;--grayBg:#ECE8DE;
+  --serif:'Source Serif 4',Georgia,serif;
+  --r:10px;--shadow:none;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(1200px 600px at 10% -10%,rgba(91,140,255,.10),transparent 60%),radial-gradient(900px 500px at 100% 0%,rgba(167,139,250,.10),transparent 60%),var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;min-height:100vh}
-a{color:#9DB8FF;text-decoration:none}a:hover{text-decoration:underline}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* top bar */
-.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(7,11,24,.78);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(246,243,236,.92);border-bottom:1px solid var(--line)}
 .top .in{max-width:1320px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none!important}
-.logo b{font:700 19px 'Space Grotesk',Inter,sans-serif;letter-spacing:3px}
-.logo i{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;font:700 13px 'Space Grotesk';color:#fff;font-style:normal}
+.logo b{font:600 22px var(--serif);letter-spacing:.01em;color:var(--blue)}
+.logo i{width:26px;height:26px;border-radius:4px;background:var(--blue);display:grid;place-items:center;font:600 16px var(--serif);color:#F6F3EC;font-style:normal}
 .search{flex:1 1 280px;max-width:460px;position:relative}
 .search input{width:100%;height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--s1);color:var(--ink);padding:0 64px 0 38px;font:500 14px Inter;text-transform:uppercase}
 .search input::placeholder{text-transform:none;color:var(--muted)}
@@ -43,20 +45,20 @@ nav.links a:hover,nav.links a[aria-current]{background:var(--s2);color:var(--ink
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
 @media (max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}}
 .stack,.grid>*{min-width:0}
-.card{background:linear-gradient(180deg,rgba(255,255,255,.015),transparent),var(--s1);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
 .pad{padding:20px}
 .h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 h1,h2,h3{margin:0;letter-spacing:-.01em}
-h1{font-size:26px;font-weight:700}
-h2{font-size:15px;font-weight:600}
+h1{font:600 28px/1.2 var(--serif);letter-spacing:-.005em}
+h2{font:600 17px/1.3 var(--serif);letter-spacing:0}
 h3{font-size:13px;font-weight:600;color:var(--ink2)}
 .sub{color:var(--muted);font-size:12.5px}
 .eyebrow{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
 .stack{display:flex;flex-direction:column;gap:20px}
-.banner{border:1px solid rgba(167,139,250,.35);background:rgba(167,139,250,.08);border-radius:12px;padding:10px 14px;margin-bottom:20px;font-size:13px;color:var(--ink2)}
+.banner{border:1px solid var(--line2);background:var(--s2);border-radius:12px;padding:10px 14px;margin-bottom:20px;font-size:13px;color:var(--ink2)}
 
 /* pills, verdict colours */
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;letter-spacing:.04em;border-radius:4px;padding:3px 9px;white-space:nowrap}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .BUY{color:var(--green);background:var(--greenBg)}.WATCH{color:var(--amber);background:var(--amberBg)}.REJECT{color:var(--red);background:var(--redBg)}.NONE{color:var(--muted);background:var(--grayBg)}
 .c-BUY{color:var(--green)}.c-WATCH{color:var(--amber)}.c-REJECT{color:var(--red)}
@@ -67,7 +69,7 @@ h3{font-size:13px;font-weight:600;color:var(--ink2)}
 @media (max-width:900px){.hero{grid-template-columns:1fr 1fr 1fr}.hero .lead{grid-column:1/-1}}
 .hero .lead p{margin:8px 0 0;color:var(--ink2);font-size:15px;line-height:1.55}
 .tile{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--s2)}
-.tile .n{font:700 30px Inter;letter-spacing:-.02em}
+.tile .n{font:600 32px var(--serif);letter-spacing:-.02em}
 .tile .l{font-size:12px;color:var(--muted);margin-top:2px}
 table{border-collapse:collapse;width:100%}
 .tbl th{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
@@ -101,7 +103,7 @@ table{border-collapse:collapse;width:100%}
 @media (max-width:640px){.rhead{grid-template-columns:1fr}}
 .rhead .nm{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .rhead .px{text-align:right}
-.rhead .px .p{font:700 32px Inter;letter-spacing:-.02em}
+.rhead .px .p{font:600 34px var(--serif);letter-spacing:-.02em}
 .chip{font-size:12px;font-weight:600;color:var(--ink2);background:var(--s3);border:1px solid var(--line2);border-radius:6px;padding:2px 8px}
 .fresh{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
 .fresh.warn{color:var(--amber)}
@@ -112,7 +114,7 @@ table{border-collapse:collapse;width:100%}
 .gauge{position:relative;width:132px;height:132px;flex:none}
 .verdict .vt{min-width:0}
 .gauge .v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.gauge .v b{font:700 34px Inter;letter-spacing:-.03em;line-height:1}
+.gauge .v b{font:600 36px var(--serif);letter-spacing:-.03em;line-height:1}
 .gauge .v span{font-size:11px;color:var(--muted);margin-top:4px}
 .answer{font-size:15.5px;line-height:1.55;color:var(--ink);margin:10px 0 0}
 .counts{display:flex;gap:14px;margin-top:12px;font-size:12.5px;color:var(--ink2);flex-wrap:wrap}
@@ -137,7 +139,7 @@ table{border-collapse:collapse;width:100%}
 .bar .nm span{font-size:11.5px;color:var(--muted)}
 .track{position:relative;height:10px;border-radius:5px;background:var(--s3)}
 .track .f{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
-.track .f.PASS{background:linear-gradient(90deg,#0E9F6E,var(--green))}.track .f.FAIL{background:linear-gradient(90deg,#DC2626,var(--red))}
+.track .f.PASS{background:var(--green)}.track .f.FAIL{background:var(--red)}
 .track .m{position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:var(--ink);border-radius:1px}
 .bar .vv{font-size:13px;text-align:right}
 .bar .vv span{color:var(--muted);font-size:11.5px;display:block}
@@ -146,7 +148,7 @@ table{border-collapse:collapse;width:100%}
 .fl-bar .nm b{font-weight:600;font-size:13px;display:block}.fl-bar .nm span{font-size:11.5px;color:var(--muted)}
 .dtrack{position:relative;height:10px;border-radius:5px;background:var(--s3)}
 .dtrack .z{position:absolute;left:50%;top:-5px;bottom:-5px;width:2px;background:var(--ink);border-radius:1px}
-.dtrack .f{position:absolute;top:0;bottom:0}.dtrack .f.up{left:50%;border-radius:0 5px 5px 0;background:linear-gradient(90deg,#0E9F6E,var(--green))}.dtrack .f.dn{right:50%;border-radius:5px 0 0 5px;background:linear-gradient(270deg,#DC2626,var(--red))}
+.dtrack .f{position:absolute;top:0;bottom:0}.dtrack .f.up{left:50%;border-radius:0 5px 5px 0;background:var(--green)}.dtrack .f.dn{right:50%;border-radius:5px 0 0 5px;background:var(--red)}
 .fl-bar .vv{font-size:13px;text-align:right}.fl-bar .vv span{color:var(--muted);font-size:11.5px;display:block}
 .fl-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:2px 0 0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -156,7 +158,7 @@ details.more summary{cursor:pointer;list-style:none;display:flex;justify-content
 details.more summary::-webkit-details-marker{display:none}
 details.more summary::after{content:"+";color:var(--muted);font-size:18px}
 details.more[open] summary::after{content:"–"}
-.res{font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;letter-spacing:.04em}
+.res{font-size:11px;font-weight:700;border-radius:4px;padding:2px 8px;letter-spacing:.04em}
 .res.PASS{color:var(--green);background:var(--greenBg)}.res.FAIL{color:var(--red);background:var(--redBg)}.res.UNAVAILABLE,.res.UNRELIABLE,.res.INFO{color:var(--muted);background:var(--grayBg)}
 .term{display:block;font-size:11.5px;color:var(--muted);font-weight:400}
 .hist{display:flex;gap:4px;flex-wrap:wrap}.hist i{width:14px;height:14px;border-radius:4px}
@@ -172,10 +174,10 @@ footer{max-width:1320px;margin:0 auto;padding:8px 24px 40px;color:var(--muted);f
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="logo" href="#" aria-label="ALPHA home"><i>α</i><b>ALPHA</b></a>
+  <a class="logo" href="#" aria-label="ALPHA home"><i>α</i><b>Alpha</b></a>
   <form class="search" id="sform" role="search">
     <label for="q" class="sr">Search a ticker</label>
-    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#8D99B8" stroke-width="2"/><path d="M20 20l-4-4" stroke="#8D99B8" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="#6E6A61" stroke-width="2"/><path d="M20 20l-4-4" stroke="#6E6A61" stroke-width="2" stroke-linecap="round"/></svg>
     <input id="q" list="tickers" autocomplete="off" placeholder="Search a ticker, e.g. NVDA" maxlength="10">
     <datalist id="tickers"></datalist>
     <kbd aria-hidden="true">/</kbd>
@@ -288,7 +290,7 @@ footer{max-width:1320px;margin:0 auto;padding:8px 24px 40px;color:var(--muted);f
           '<td>'+(v?'<span class="pill '+v.verdict+'">'+v.verdict+'</span>':'<span class="pill NONE">PENDING</span>')+'</td>'+
           '<td><div class="scorebar"><b>'+(v?esc(v.score):'–')+'</b><div class="t"><span style="width:'+sc+'%;background:'+vcol(v&&v.verdict)+'"></span></div></div></td>'+
           '<td class="num">'+(mv(f,'price')!=null?'$'+mv(f,'price').toFixed(2):'–')+'</td>'+
-          '<td class="num hide-s"><div style="display:flex;align-items:center;gap:8px;justify-content:flex-end">'+spark(f&&f.price_history_monthly,64,22,ch!=null&&ch<0?'#F87171':'#34D399')+'<span class="'+(ch==null?'':ch<0?'neg':'pos')+'">'+pct(ch,0)+'</span></div></td>'+
+          '<td class="num hide-s"><div style="display:flex;align-items:center;gap:8px;justify-content:flex-end">'+spark(f&&f.price_history_monthly,64,22,ch!=null&&ch<0?'#9B2C1F':'#1E6B3A')+'<span class="'+(ch==null?'':ch<0?'neg':'pos')+'">'+pct(ch,0)+'</span></div></td>'+
           '<td class="num hide-s">'+plain(mv(f,'pe_ttm'),1,'x')+'</td><td class="num hide-s">'+pct(mv(f,'revenue_growth_yoy'))+'</td></tr>';
       }).join(''):'<tr><td colspan="7" class="empty">No stocks yet.</td></tr>')+'</tbody></table></div></section>';
     h+=trackRecord()+factorLab()+journalSection();
@@ -383,7 +385,7 @@ footer{max-width:1320px;margin:0 auto;padding:8px 24px 40px;color:var(--muted);f
   /* ---------- report ---------- */
   function gauge(score,verdict){
     var s=Math.max(0,Math.min(100,+score||0)), C=2*Math.PI*54, off=C*(1-s/100);
-    return '<div class="gauge" role="img" aria-label="Score '+s+' out of 100"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="54" fill="none" stroke="#182241" stroke-width="11"/>'+
+    return '<div class="gauge" role="img" aria-label="Score '+s+' out of 100"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="54" fill="none" stroke="#E6E1D5" stroke-width="11"/>'+
       '<circle cx="66" cy="66" r="54" fill="none" stroke="'+vcol(verdict)+'" stroke-width="11" stroke-linecap="round" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 66 66)"/></svg>'+
       '<div class="v"><b>'+s+'</b><span>of 100</span></div></div>';
   }
@@ -400,15 +402,15 @@ footer{max-width:1320px;margin:0 auto;padding:8px 24px 40px;color:var(--muted);f
     var X=function(i){return pl+i/(v.length-1)*(W-pl-pr);}, Y=function(c){return pt+(1-(c-lo)/(hi-lo))*(H-pt-pb);};
     var line=v.map(function(c,i){return X(i).toFixed(1)+','+Y(c).toFixed(1);}).join(' ');
     var area='M'+X(0)+','+(H-pb)+' L'+line.split(' ').join(' L')+' L'+X(v.length-1)+','+(H-pb)+' Z';
-    var up=v[v.length-1]>=v[0], col=up?'#34D399':'#F87171';
+    var up=v[v.length-1]>=v[0], col=up?'#1E6B3A':'#9B2C1F';
     var ticks=[lo+(hi-lo)*0.15,lo+(hi-lo)*0.5,lo+(hi-lo)*0.85];
     var mo=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
     var g='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Price over the last year, monthly closes"><defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+col+'" stop-opacity=".28"/><stop offset="1" stop-color="'+col+'" stop-opacity="0"/></linearGradient></defs>';
-    ticks.forEach(function(t){ g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="#1F2A48"/><text x="'+(pl-8)+'" y="'+(Y(t)+4)+'" text-anchor="end" font-size="11" fill="#8D99B8">$'+t.toFixed(0)+'</text>'; });
-    [0,Math.floor((v.length-1)/2),v.length-1].forEach(function(i){ var d=h[i].date; g+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="'+(i===0?'start':i===v.length-1?'end':'middle')+'" font-size="11" fill="#8D99B8">'+mo[+d.slice(5,7)-1]+" '"+d.slice(2,4)+'</text>'; });
+    ticks.forEach(function(t){ g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="#E2DDD1"/><text x="'+(pl-8)+'" y="'+(Y(t)+4)+'" text-anchor="end" font-size="11" fill="#6E6A61">$'+t.toFixed(0)+'</text>'; });
+    [0,Math.floor((v.length-1)/2),v.length-1].forEach(function(i){ var d=h[i].date; g+='<text x="'+X(i)+'" y="'+(H-8)+'" text-anchor="'+(i===0?'start':i===v.length-1?'end':'middle')+'" font-size="11" fill="#6E6A61">'+mo[+d.slice(5,7)-1]+" '"+d.slice(2,4)+'</text>'; });
     g+='<path d="'+area+'" fill="url(#ga)"/><polyline points="'+line+'" fill="none" stroke="'+col+'" stroke-width="2.2" stroke-linejoin="round"/>';
     g+='<circle cx="'+X(v.length-1)+'" cy="'+Y(v[v.length-1])+'" r="4" fill="'+col+'"/>';
-    if(target){ g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(target)+'" y2="'+Y(target)+'" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="5 4"/><text x="'+(W-pr)+'" y="'+(Y(target)-6)+'" text-anchor="end" font-size="11" font-weight="600" fill="#FBBF24">BUY below $'+target.toFixed(2)+'</text>'; }
+    if(target){ g+='<line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(target)+'" y2="'+Y(target)+'" stroke="#8A5A00" stroke-width="1.5" stroke-dasharray="5 4"/><text x="'+(W-pr)+'" y="'+(Y(target)-6)+'" text-anchor="end" font-size="11" font-weight="600" fill="#8A5A00">BUY below $'+target.toFixed(2)+'</text>'; }
     return g+'</svg>';
   }
   function report(t){
@@ -432,7 +434,7 @@ footer{max-width:1320px;margin:0 auto;padding:8px 24px 40px;color:var(--muted);f
       h+='<section class="card pad"><div class="h"><h2>Price, last 12 months</h2><span class="sub">Monthly closes</span></div>'+priceChart(f,null)+'</section>';
     } else {
       var rules=r.rules||[], n={PASS:0,FAIL:0,other:0}; rules.forEach(function(x){ if(x.result==='PASS')n.PASS++; else if(x.result==='FAIL')n.FAIL++; else n.other++; });
-      h+='<div class="row2"><section class="card verdict">'+gauge(r.score,r.verdict)+'<div class="vt"><div class="eyebrow">Verdict</div><div style="font:700 24px Inter;margin-top:2px" class="c-'+esc(r.verdict)+'">'+esc(r.verdict)+'</div><p class="answer">'+answer(r)+'</p><div class="counts"><span><b class="pos">'+n.PASS+'</b> passed</span><span><b class="neg">'+n.FAIL+'</b> failed</span><span><b>'+n.other+'</b> no data</span><span>coverage <b>'+esc(r.coverage)+'%</b></span></div></div></section>';
+      h+='<div class="row2"><section class="card verdict">'+gauge(r.score,r.verdict)+'<div class="vt"><div class="eyebrow">Verdict</div><div style="font:600 26px var(--serif);margin-top:2px" class="c-'+esc(r.verdict)+'">'+esc(r.verdict)+'</div><p class="answer">'+answer(r)+'</p><div class="counts"><span><b class="pos">'+n.PASS+'</b> passed</span><span><b class="neg">'+n.FAIL+'</b> failed</span><span><b>'+n.other+'</b> no data</span><span>coverage <b>'+esc(r.coverage)+'%</b></span></div></div></section>';
       var groups={}; rules.filter(function(x){return x.type!=='info';}).forEach(function(x){var c=catOf(x.name); (groups[c]=groups[c]||[]).push(x);});
       h+='<section class="card cats"><div class="h" style="margin:0"><h2>Scorecard by category</h2><span class="sub">Each bar is one of your rules</span></div>'+
         CATS.map(function(c){return c[0];}).concat(['Other']).filter(function(c){return groups[c];}).map(function(c){
@@ -451,9 +453,9 @@ footer{max-width:1320px;margin:0 auto;padding:8px 24px 40px;color:var(--muted);f
                : r.verdict==='BUY' ? ['Why it qualifies','<li>'+esc(r.allocation||'Passes all must-have rules.')+'</li>']
                : ['Why it was rejected',(r.weaknesses||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')];
       h+='<div class="two"><section class="card pad"><h2 style="margin-bottom:10px">'+next[0]+'</h2><ul class="clean">'+next[1]+'</ul></section>'+
-         '<section class="card pad"><div class="h" style="margin-bottom:10px"><h2>Challenge mode</h2><span class="pill NONE" style="color:var(--violet);background:rgba(167,139,250,.12)">AI</span></div><p class="sub" style="margin:0 0 6px">How this verdict could be wrong:</p><ul class="clean">'+(r.risks||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></section></div>';
+         '<section class="card pad"><div class="h" style="margin-bottom:10px"><h2>Challenge mode</h2><span class="pill NONE" style="color:var(--blue);background:#E3E7F1">AI</span></div><p class="sub" style="margin:0 0 6px">How this verdict could be wrong:</p><ul class="clean">'+(r.risks||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></section></div>';
       h+='<div class="two"><section class="card pad"><h2 style="margin-bottom:10px;color:var(--green)">Strengths</h2><ul class="clean">'+(r.strengths||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></section><section class="card pad"><h2 style="margin-bottom:10px;color:var(--red)">Weaknesses</h2><ul class="clean">'+(r.weaknesses||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></section></div>';
-      h+='<section class="card pad"><div class="h"><h2>Summary</h2><span class="pill NONE" style="color:var(--violet);background:rgba(167,139,250,.12)">AI · from the figures above</span></div><p style="margin:0;color:var(--ink2);font-size:14.5px;line-height:1.65">'+esc(r.summary||'')+'</p></section>';
+      h+='<section class="card pad"><div class="h"><h2>Summary</h2><span class="pill NONE" style="color:var(--blue);background:#E3E7F1">AI · from the figures above</span></div><p style="margin:0;color:var(--ink2);font-size:14.5px;line-height:1.65">'+esc(r.summary||'')+'</p></section>';
       h+='<details class="card more"><summary>All '+rules.length+' rules in detail</summary><div class="scroll" style="padding:0 8px 8px"><table class="tbl"><thead><tr><th>Rule</th><th>Type</th><th>Actual</th><th>Limit</th><th>Result</th><th>Why it matters</th><th>Source</th></tr></thead><tbody>'+rules.map(function(x){
           return '<tr><td><b>'+esc(x.name)+'</b>'+term(x.name)+'</td><td style="color:var(--ink2)">'+esc(x.type)+(x.weight?' · '+esc(x.weight):'')+'</td><td>'+esc(x.actual)+'</td><td style="color:var(--ink2)">'+esc(x.operator||'')+' '+esc(x.threshold)+'</td><td><span class="res '+esc(x.result)+'">'+esc(x.result)+'</span></td><td style="color:var(--ink2);max-width:280px">'+esc(x.why||'')+(x.effect?'<span class="term">'+esc(x.effect)+'</span>':'')+'</td><td class="sub" style="max-width:180px">'+esc(x.source||'')+'</td></tr>';
         }).join('')+'</tbody></table></div></details>';
