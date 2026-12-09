@@ -1,0 +1,43 @@
+name: Factor lab
+
+on:
+  schedule:
+    - cron: "41 5 3 * *"     # 05:41 UTC on the 3rd of each month (French data updates monthly)
+  workflow_dispatch:          # run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: factor-lab
+  cancel-in-progress: false
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Test the calculations
+        run: python -m unittest discover -s pipeline -p "test_*.py"
+
+      - name: Download factor data and run the lab
+        run: python pipeline/factor_lab.py
+
+      - name: Save results
+        run: |
+          git config user.name "ALPHA data bot"
+          git config user.email "alpha-stock-analyst@inkboxmail.com"
+          git add data/factor-lab.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Data: factor lab $(date -u +%Y-%m-%d)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

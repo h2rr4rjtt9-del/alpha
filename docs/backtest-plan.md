@@ -13,4 +13,4 @@ Idea: test well-known investing methods on past data, remove one factor at a tim
 2. **Rulebook backtest**: apply ALPHA's BUY/WATCH/REJECT rules to point-in-time SEC data across hundreds of stocks.
 3. **"What if" page**: choose method, start year, amount → growth vs S&P 500, worst drop, most important factor.
 
-Status: not started. Resume with step 1.
+Status (2026-12-09): step 1 code written and tested on fake data (`pipeline/factor_lab.py`, `pipeline/test_factor_lab.py`, `.github/workflows/factor-lab.yml`). Not yet committed or run on real data. Next: commit, run "Factor lab" from the Actions tab, review `data/factor-lab.json`, then add a dashboard panel.
