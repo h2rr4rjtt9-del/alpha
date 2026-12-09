@@ -1,0 +1,594 @@
+{
+  "generated_at": "2026-12-09T13:21:43Z",
+  "source": {
+    "name": "Kenneth R. French Data Library",
+    "url": "https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html",
+    "files": [
+      "F-F_Research_Data_5_Factors_2x3_CSV.zip",
+      "F-F_Momentum_Factor_CSV.zip"
+    ],
+    "label": "Reported (factor returns); everything else Derived",
+    "last_month": "202610"
+  },
+  "method": "Mix = market + equal-weight average of chosen factor tilts. Tilts kept only if removing them lowers the training Sharpe ratio and their t-stat > 3.0. Chosen on training years, tested once on later years.",
+  "limits": [
+    "Factor portfolios are on paper: no trading costs, fees or taxes.",
+    "Long-short factors need shorting, which most individual investors can't do cheaply.",
+    "Published factors earn less after publication (McLean & Pontiff 2016).",
+    "Past results do not predict future results. Research, not financial advice."
+  ],
+  "train": {
+    "period": "196307\u2013201012",
+    "single_factor": {
+      "SMB": {
+        "label": "Size (small beats big)",
+        "avg_monthly_premium": 0.00294,
+        "yearly_premium": 0.0353,
+        "t_stat": 2.26,
+        "passes_t_bar": false
+      },
+      "HML": {
+        "label": "Value (cheap beats expensive)",
+        "avg_monthly_premium": 0.00401,
+        "yearly_premium": 0.0482,
+        "t_stat": 3.36,
+        "passes_t_bar": true
+      },
+      "RMW": {
+        "label": "Profitability (profitable beats weak)",
+        "avg_monthly_premium": 0.00276,
+        "yearly_premium": 0.0331,
+        "t_stat": 2.88,
+        "passes_t_bar": false
+      },
+      "CMA": {
+        "label": "Investment (conservative beats aggressive)",
+        "avg_monthly_premium": 0.00331,
+        "yearly_premium": 0.0398,
+        "t_stat": 3.88,
+        "passes_t_bar": true
+      },
+      "Mom": {
+        "label": "Momentum (recent winners keep winning)",
+        "avg_monthly_premium": 0.00717,
+        "yearly_premium": 0.086,
+        "t_stat": 3.94,
+        "passes_t_bar": true
+      }
+    },
+    "market_only": {
+      "cagr": 0.0985,
+      "volatility": 0.1565,
+      "sharpe": 0.343,
+      "max_drawdown": -0.5031,
+      "growth_of_1": 86.84,
+      "months": 570
+    },
+    "all_five_tilts": {
+      "cagr": 0.1536,
+      "volatility": 0.1505,
+      "sharpe": 0.678,
+      "max_drawdown": -0.4598,
+      "growth_of_1": 885.68,
+      "months": 570
+    },
+    "leave_one_out": {
+      "SMB": {
+        "label": "Size (small beats big)",
+        "without_it": {
+          "cagr": 0.1586,
+          "volatility": 0.1433,
+          "sharpe": 0.735,
+          "max_drawdown": -0.4467,
+          "growth_of_1": 1089.24,
+          "months": 570
+        },
+        "sharpe_change_if_removed": 0.057,
+        "cagr_change_if_removed": 0.005,
+        "drawdown_change_if_removed": 0.0131
+      },
+      "HML": {
+        "label": "Value (cheap beats expensive)",
+        "without_it": {
+          "cagr": 0.1528,
+          "volatility": 0.1554,
+          "sharpe": 0.657,
+          "max_drawdown": -0.4226,
+          "growth_of_1": 857.51,
+          "months": 570
+        },
+        "sharpe_change_if_removed": -0.021,
+        "cagr_change_if_removed": -0.0008,
+        "drawdown_change_if_removed": 0.0372
+      },
+      "RMW": {
+        "label": "Profitability (profitable beats weak)",
+        "without_it": {
+          "cagr": 0.1572,
+          "volatility": 0.1546,
+          "sharpe": 0.685,
+          "max_drawdown": -0.4863,
+          "growth_of_1": 1028.13,
+          "months": 570
+        },
+        "sharpe_change_if_removed": 0.007,
+        "cagr_change_if_removed": 0.0036,
+        "drawdown_change_if_removed": -0.0265
+      },
+      "CMA": {
+        "label": "Investment (conservative beats aggressive)",
+        "without_it": {
+          "cagr": 0.1551,
+          "volatility": 0.1559,
+          "sharpe": 0.668,
+          "max_drawdown": -0.4506,
+          "growth_of_1": 942.14,
+          "months": 570
+        },
+        "sharpe_change_if_removed": -0.01,
+        "cagr_change_if_removed": 0.0015,
+        "drawdown_change_if_removed": 0.0092
+      },
+      "Mom": {
+        "label": "Momentum (recent winners keep winning)",
+        "without_it": {
+          "cagr": 0.1427,
+          "volatility": 0.152,
+          "sharpe": 0.609,
+          "max_drawdown": -0.5104,
+          "growth_of_1": 564.51,
+          "months": 570
+        },
+        "sharpe_change_if_removed": -0.069,
+        "cagr_change_if_removed": -0.0109,
+        "drawdown_change_if_removed": -0.0506
+      }
+    },
+    "most_important_first": [
+      "Mom",
+      "HML",
+      "CMA",
+      "RMW",
+      "SMB"
+    ],
+    "kept_tilts": [
+      "HML",
+      "CMA",
+      "Mom"
+    ],
+    "kept_mix": {
+      "cagr": 0.1653,
+      "volatility": 0.146,
+      "sharpe": 0.765,
+      "max_drawdown": -0.4772,
+      "growth_of_1": 1429.97,
+      "months": 570
+    },
+    "all_combinations": [
+      {
+        "tilts": [],
+        "cagr": 0.0985,
+        "volatility": 0.1565,
+        "sharpe": 0.343,
+        "max_drawdown": -0.5031,
+        "growth_of_1": 86.84,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "SMB"
+        ],
+        "cagr": 0.1259,
+        "volatility": 0.2121,
+        "sharpe": 0.419,
+        "max_drawdown": -0.6241,
+        "growth_of_1": 279.62,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "HML"
+        ],
+        "cagr": 0.1517,
+        "volatility": 0.1599,
+        "sharpe": 0.637,
+        "max_drawdown": -0.6315,
+        "growth_of_1": 819.23,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "RMW"
+        ],
+        "cagr": 0.1347,
+        "volatility": 0.1597,
+        "sharpe": 0.543,
+        "max_drawdown": -0.5383,
+        "growth_of_1": 404.13,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "CMA"
+        ],
+        "cagr": 0.145,
+        "volatility": 0.1436,
+        "sharpe": 0.65,
+        "max_drawdown": -0.5089,
+        "growth_of_1": 620.4,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "Mom"
+        ],
+        "cagr": 0.186,
+        "volatility": 0.2033,
+        "sharpe": 0.688,
+        "max_drawdown": -0.5765,
+        "growth_of_1": 3304.39,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "SMB",
+          "HML"
+        ],
+        "cagr": 0.142,
+        "volatility": 0.1716,
+        "sharpe": 0.555,
+        "max_drawdown": -0.5815,
+        "growth_of_1": 549.3,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "SMB",
+          "RMW"
+        ],
+        "cagr": 0.1336,
+        "volatility": 0.1713,
+        "sharpe": 0.512,
+        "max_drawdown": -0.5353,
+        "growth_of_1": 386.28,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "SMB",
+          "CMA"
+        ],
+        "cagr": 0.138,
+        "volatility": 0.1679,
+        "sharpe": 0.542,
+        "max_drawdown": -0.5177,
+        "growth_of_1": 464.27,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "SMB",
+          "Mom"
+        ],
+        "cagr": 0.1606,
+        "volatility": 0.1855,
+        "sharpe": 0.616,
+        "max_drawdown": -0.4349,
+        "growth_of_1": 1183.75,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "HML",
+          "RMW"
+        ],
+        "cagr": 0.1452,
+        "volatility": 0.1478,
+        "sharpe": 0.637,
+        "max_drawdown": -0.5038,
+        "growth_of_1": 627.33,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "HML",
+          "CMA"
+        ],
+        "cagr": 0.149,
+        "volatility": 0.1478,
+        "sharpe": 0.66,
+        "max_drawdown": -0.5727,
+        "growth_of_1": 733.91,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "HML",
+          "Mom"
+        ],
+        "cagr": 0.1742,
+        "volatility": 0.1552,
+        "sharpe": 0.779,
+        "max_drawdown": -0.4715,
+        "growth_of_1": 2051.66,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "RMW",
+          "CMA"
+        ],
+        "cagr": 0.1415,
+        "volatility": 0.1418,
+        "sharpe": 0.634,
+        "max_drawdown": -0.4308,
+        "growth_of_1": 536.79,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "RMW",
+          "Mom"
+        ],
+        "cagr": 0.164,
+        "volatility": 0.1637,
+        "sharpe": 0.691,
+        "max_drawdown": -0.3941,
+        "growth_of_1": 1355.66,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "CMA",
+          "Mom"
+        ],
+        "cagr": 0.1694,
+        "volatility": 0.1547,
+        "sharpe": 0.754,
+        "max_drawdown": -0.4537,
+        "growth_of_1": 1693.86,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "SMB",
+          "HML",
+          "RMW"
+        ],
+        "cagr": 0.1413,
+        "volatility": 0.1586,
+        "sharpe": 0.582,
+        "max_drawdown": -0.5114,
+        "growth_of_1": 531.65,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "SMB",
+          "HML",
+          "CMA"
+        ],
+        "cagr": 0.1437,
+        "volatility": 0.1587,
+        "sharpe": 0.596,
+        "max_drawdown": -0.5577,
+        "growth_of_1": 589.74,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "SMB",
+          "HML",
+          "Mom"
+        ],
+        "cagr": 0.1604,
+        "volatility": 0.1632,
+        "sharpe": 0.674,
+        "max_drawdown": -0.4823,
+        "growth_of_1": 1170.82,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "SMB",
+          "RMW",
+          "CMA"
+        ],
+        "cagr": 0.1385,
+        "volatility": 0.1561,
+        "sharpe": 0.573,
+        "max_drawdown": -0.4642,
+        "growth_of_1": 474.69,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "SMB",
+          "RMW",
+          "Mom"
+        ],
+        "cagr": 0.154,
+        "volatility": 0.1668,
+        "sharpe": 0.63,
+        "max_drawdown": -0.4286,
+        "growth_of_1": 900.82,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "SMB",
+          "CMA",
+          "Mom"
+        ],
+        "cagr": 0.1572,
+        "volatility": 0.163,
+        "sharpe": 0.658,
+        "max_drawdown": -0.4464,
+        "growth_of_1": 1029.39,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "HML",
+          "RMW",
+          "CMA"
+        ],
+        "cagr": 0.1457,
+        "volatility": 0.1428,
+        "sharpe": 0.658,
+        "max_drawdown": -0.5051,
+        "growth_of_1": 640.52,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "HML",
+          "RMW",
+          "Mom"
+        ],
+        "cagr": 0.1623,
+        "volatility": 0.1486,
+        "sharpe": 0.736,
+        "max_drawdown": -0.4298,
+        "growth_of_1": 1267.07,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "HML",
+          "CMA",
+          "Mom"
+        ],
+        "cagr": 0.1653,
+        "volatility": 0.146,
+        "sharpe": 0.765,
+        "max_drawdown": -0.4772,
+        "growth_of_1": 1429.97,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "RMW",
+          "CMA",
+          "Mom"
+        ],
+        "cagr": 0.1593,
+        "volatility": 0.1475,
+        "sharpe": 0.722,
+        "max_drawdown": -0.3915,
+        "growth_of_1": 1119.76,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "SMB",
+          "HML",
+          "RMW",
+          "CMA"
+        ],
+        "cagr": 0.1427,
+        "volatility": 0.152,
+        "sharpe": 0.609,
+        "max_drawdown": -0.5104,
+        "growth_of_1": 564.51,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "SMB",
+          "HML",
+          "RMW",
+          "Mom"
+        ],
+        "cagr": 0.1551,
+        "volatility": 0.1559,
+        "sharpe": 0.668,
+        "max_drawdown": -0.4506,
+        "growth_of_1": 942.14,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "SMB",
+          "HML",
+          "CMA",
+          "Mom"
+        ],
+        "cagr": 0.1572,
+        "volatility": 0.1546,
+        "sharpe": 0.685,
+        "max_drawdown": -0.4863,
+        "growth_of_1": 1028.13,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "SMB",
+          "RMW",
+          "CMA",
+          "Mom"
+        ],
+        "cagr": 0.1528,
+        "volatility": 0.1554,
+        "sharpe": 0.657,
+        "max_drawdown": -0.4226,
+        "growth_of_1": 857.51,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "HML",
+          "RMW",
+          "CMA",
+          "Mom"
+        ],
+        "cagr": 0.1586,
+        "volatility": 0.1433,
+        "sharpe": 0.735,
+        "max_drawdown": -0.4467,
+        "growth_of_1": 1089.24,
+        "months": 570
+      },
+      {
+        "tilts": [
+          "SMB",
+          "HML",
+          "RMW",
+          "CMA",
+          "Mom"
+        ],
+        "cagr": 0.1536,
+        "volatility": 0.1505,
+        "sharpe": 0.678,
+        "max_drawdown": -0.4598,
+        "growth_of_1": 885.68,
+        "months": 570
+      }
+    ],
+    "best_combination_by_sharpe": [
+      "HML",
+      "Mom"
+    ]
+  },
+  "test": {
+    "period": "201101\u2013202610",
+    "market_only": {
+      "cagr": 0.1383,
+      "volatility": 0.1457,
+      "sharpe": 0.862,
+      "max_drawdown": -0.248,
+      "growth_of_1": 7.77,
+      "months": 190
+    },
+    "kept_mix": {
+      "cagr": 0.1488,
+      "volatility": 0.142,
+      "sharpe": 0.946,
+      "max_drawdown": -0.2398,
+      "growth_of_1": 8.99,
+      "months": 190
+    },
+    "beat_market_on_sharpe": true,
+    "beat_market_on_cagr": true
+  }
+}
