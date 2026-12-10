@@ -35,11 +35,14 @@ jobs:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
         run: python pipeline/fetch.py
 
+      - name: Score each stock against the rulebook
+        run: python pipeline/score.py
+
       - name: Save results
         run: |
           git config user.name "ALPHA data bot"
           git config user.email "alpha-stock-analyst@inkboxmail.com"
-          git add data/fundamentals
+          git add data/fundamentals data/reports data/journal.csv
           if git diff --cached --quiet; then
             echo "No changes"
           else
