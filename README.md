@@ -19,12 +19,12 @@ Every weekday night a GitHub Actions job runs the whole pipeline:
 | Missing data | A figure that can't be computed is marked UNAVAILABLE and never counts as a pass. |
 | Reports | `data/reports/<TICKER>.json`: latest verdict, every rule against its limit, sources. |
 | Journal | `data/journal.csv`: every call with date, price and main reason; returns vs the S&P 500 are filled in over time. |
-| Delivery | A weekday watchlist summary and on-demand ticker checks by iMessage (Claude scheduled tasks reading the published reports). |
+| Delivery | A weekday watchlist summary by iMessage (a Claude scheduled task that reads the published reports), plus this dashboard. Any other ticker can be checked on demand in a Claude chat using the same rulebook. |
 | Factor lab | `pipeline/factor_lab.py`: tests which academic factors (Fama/French + momentum) would have improved a market portfolio since 1963, picked on 1963–2010 and tested once on 2011–today. |
 
 ## Design principles
 
-1. **Code decides, AI assists.** Verdicts come from tested code, not from a language model. AI helps build the project and answers texted questions about stocks outside the watchlist, clearly labelled.
+1. **Code decides, AI assists.** Verdicts come from tested code, not from a language model. AI helps build the project and analyzes stocks outside the watchlist on request, clearly labelled as AI analysis.
 2. **No invented numbers.** Every figure carries a source and date; unverifiable data is shown as unavailable.
 3. **Self-challenge.** Each report lists the main ways its verdict could be wrong.
 4. **Accountability.** Every call is logged and scored against the market.
@@ -42,7 +42,7 @@ python -m unittest discover -s pipeline -p "test_*.py"
 - [x] Rulebook and verdict logic
 - [x] Nightly SEC + price pipeline with tests
 - [x] Rules engine in code, verdicts published nightly
-- [x] Dashboard and iMessage delivery
+- [x] Dashboard and daily iMessage summary
 - [x] Factor lab
 - [ ] Track record returns filled automatically each month
 - [ ] Backtest of the rulebook on S&P 500 members, 2011 to today
