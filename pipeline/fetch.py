@@ -17,6 +17,7 @@ from __future__ import annotations
 import csv
 import io
 import json
+import math
 import os
 import sys
 import time
@@ -24,6 +25,7 @@ import urllib.error
 import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "data" / "fundamentals"
@@ -149,12 +151,22 @@ def _stooq(ticker: str) -> list[tuple[str, float]]:
     return rows
 
 
+def drop_unfinished_day(rows: list[tuple[str, float]], now_utc: datetime | None = None) -> list[tuple[str, float]]:
+    """Remove today's row while the US market is still open (before 16:30 New York), so a run during
+    trading hours never records an intraday price as a daily close."""
+    ny = (now_utc or datetime.now(timezone.utc)).astimezone(ZoneInfo("America/New_York"))
+    if (ny.hour, ny.minute) >= (16, 30):
+        return rows
+    today = ny.strftime("%Y-%m-%d")
+    return [r for r in rows if r[0] < today]
+
+
 def load_prices(ticker: str) -> tuple[list[tuple[str, float]], str | None, list[str]]:
     """Daily closes (oldest first), the provider used, and errors from providers that failed."""
     errors = []
     for name, fn in (("Financial Modeling Prep", _fmp), ("Yahoo Finance (yfinance)", _yahoo), ("stooq.com", _stooq)):
         try:
-            rows = fn(ticker)
+            rows = drop_unfinished_day(fn(ticker))
             if rows:
                 return rows, name, errors
             errors.append(f"{name}: empty")
@@ -294,6 +306,8 @@ def src(f, tag, kind="reported"):
 
 
 def metric(value, unit, period, formula, source, reason=None):
+    if value is not None and not math.isfinite(value):  # NaN or infinity would break the JSON and the dashboard
+        value, reason = None, (reason or "calculation not finite")
     return {"value": None if value is None else round(value, 6), "unit": unit, "period": period,
             "formula": formula, "source": source, "reason": None if value is not None else (reason or "not available")}
 
@@ -524,7 +538,11 @@ def main(argv: list[str]) -> int:
     index = {"updated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
              "tickers": sorted(p.stem for p in OUT_DIR.glob("*.json") if p.stem != "index")}
     (OUT_DIR / "index.json").write_text(json.dumps(index, indent=2) + "\n")
-    return 0 if not any(s.startswith("ERROR") for _, s in summary) else 1
+    errors = [(tk, s) for tk, s in summary if s.startswith("ERROR")]
+    for tk, s in errors:  # shows as a yellow warning on the GitHub Actions run page
+        print(f"::warning::{tk}: {s}")
+    # fail the job (and skip saving) only if every ticker failed; one bad ticker never blocks the rest
+    return 1 if summary and len(errors) == len(summary) else 0
 
 
 if __name__ == "__main__":

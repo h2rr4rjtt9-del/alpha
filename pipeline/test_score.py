@@ -99,6 +99,27 @@ class ReportTest(unittest.TestCase):
         self.assertAlmostEqual(yearly_volatility([{"close": 100}] * 12), 0.0)
 
 
+class SturdinessTest(unittest.TestCase):
+    DASHBOARD_KEYS = {"ticker", "name", "type", "sector", "analyzed_at", "price", "price_date", "verdict", "score",
+                      "coverage", "summary", "strengths", "weaknesses", "rules", "buy_conditions", "next_review",
+                      "allocation", "risks", "sources"}
+
+    def test_reports_are_valid_strict_json_with_every_dashboard_field(self):
+        import json
+        for f in (GOOD, with_metrics(pe_ttm=(50.0, "x")), with_metrics(free_cash_flow_ttm=(-1e9, "USD"))):
+            rep = build_report(f, "2026-12-10")
+            self.assertTrue(self.DASHBOARD_KEYS <= set(rep))
+            json.dumps(rep, allow_nan=False)  # raises if any NaN/infinity slipped in
+
+    def test_file_with_no_metrics_is_reject_not_a_crash(self):
+        f = copy.deepcopy(GOOD)
+        f["metrics"] = {}
+        rep = build_report(f, "2026-12-10")
+        self.assertEqual(rep["verdict"], "REJECT")
+        self.assertIn("Not enough data", rep["main_reason"])
+        self.assertIsNone(journal_row_if_changed([], rep))  # no price, so nothing logged to the track record
+
+
 class JournalTest(unittest.TestCase):
     def test_logs_first_call_then_only_changes(self):
         rep = build_report(GOOD, "2026-12-10")

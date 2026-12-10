@@ -131,6 +131,24 @@ class MetricTests(unittest.TestCase):
             self.assertTrue(x["value"] is not None or x["reason"], k)
 
 
+class SturdinessTest(unittest.TestCase):
+    def test_metric_turns_nan_and_infinity_into_unavailable(self):
+        for bad in (float("nan"), float("inf"), float("-inf")):
+            m = fetch.metric(bad, "x", None, "test", None)
+            self.assertIsNone(m["value"])
+            self.assertTrue(m["reason"])
+
+    def test_unfinished_trading_day_is_dropped(self):
+        from datetime import datetime, timezone
+        rows = [("2026-12-09", 100.0), ("2026-12-10", 101.0)]
+        during = datetime(2026, 12, 10, 20, 0, tzinfo=timezone.utc)   # 15:00 New York, market open
+        after = datetime(2026, 12, 10, 21, 45, tzinfo=timezone.utc)   # 16:45 New York, market closed
+        night = datetime(2026, 12, 11, 3, 17, tzinfo=timezone.utc)    # 22:17 New York, nightly run
+        self.assertEqual(fetch.drop_unfinished_day(rows, during), [("2026-12-09", 100.0)])
+        self.assertEqual(fetch.drop_unfinished_day(rows, after), rows)
+        self.assertEqual(fetch.drop_unfinished_day(rows, night), rows)
+
+
 class PriceFallbackTest(unittest.TestCase):
     def test_clean_closes_sorts_and_drops_bad_rows(self):
         rows = clean_closes([("2026-12-09", 101.5), ("2026-12-08", "100"), ("2026-12-10", float("nan")),

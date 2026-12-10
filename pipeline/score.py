@@ -256,19 +256,25 @@ def append_journal(new_rows: list[dict], path=JOURNAL):
 
 
 def main(argv: list[str]) -> int:
-    tickers = argv or [t.strip().upper() for t in open(TICKERS) if t.strip() and not t.startswith("#")]
+    tickers = argv or [t.split("#")[0].strip().upper() for t in open(TICKERS) if t.split("#")[0].strip()]
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     os.makedirs(REPORT_DIR, exist_ok=True)
     journal = read_journal()
-    new_rows = []
+    new_rows, failed = [], []
     for t in tickers:
         path = os.path.join(FUND_DIR, f"{t}.json")
         if not os.path.exists(path):
             print(f"{t}: no fundamentals file, skipped", file=sys.stderr)
             continue
-        rep = build_report(json.load(open(path)), today)
+        try:  # one broken file never stops the other stocks from being scored and saved
+            rep = build_report(json.load(open(path)), today)
+            text = json.dumps(rep, indent=1, allow_nan=False)  # refuses NaN/infinity, which would break the dashboard
+        except Exception as e:
+            failed.append(t)
+            print(f"::warning::{t}: not scored ({type(e).__name__}: {e}); previous report kept")
+            continue
         with open(os.path.join(REPORT_DIR, f"{t}.json"), "w") as f:
-            json.dump(rep, f, indent=1)
+            f.write(text + "\n")
         row = journal_row_if_changed(journal + new_rows, rep)
         if row:
             new_rows.append(row)
@@ -276,7 +282,7 @@ def main(argv: list[str]) -> int:
     if new_rows:
         append_journal(new_rows)
     print(f"journal: {len(new_rows)} new row(s)")
-    return 0
+    return 1 if tickers and len(failed) == len(tickers) else 0
 
 
 if __name__ == "__main__":
