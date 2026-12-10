@@ -6,7 +6,10 @@ No network needed: the SEC data and prices are fixtures defined below.
 
 import unittest
 
-from fetch import compute, quarterly_series, ttm
+from unittest import mock
+
+import fetch
+from fetch import clean_closes, compute, quarterly_series, ttm
 
 
 def q(start, end, val, form="10-Q", filed=None, fy=None):
@@ -126,6 +129,29 @@ class MetricTests(unittest.TestCase):
     def test_every_metric_has_value_or_reason(self):
         for k, x in self.m.items():
             self.assertTrue(x["value"] is not None or x["reason"], k)
+
+
+class PriceFallbackTest(unittest.TestCase):
+    def test_clean_closes_sorts_and_drops_bad_rows(self):
+        rows = clean_closes([("2026-12-09", 101.5), ("2026-12-08", "100"), ("2026-12-10", float("nan")),
+                             ("2026-12-07", None), ("2026-12-06", 0), ("2026-12-05 00:00:00", 99)])
+        self.assertEqual(rows, [("2026-12-05", 99.0), ("2026-12-08", 100.0), ("2026-12-09", 101.5)])
+
+    def test_clean_closes_keeps_last_260_days(self):
+        rows = clean_closes((f"2025-{m:02d}-{d:02d}", 1 + d) for m in range(1, 13) for d in range(1, 29))
+        self.assertEqual(len(rows), 260)
+        self.assertEqual(rows[-1][0], "2025-12-28")
+
+    def test_yahoo_used_when_fmp_blocks_ticker(self):
+        def fmp_blocked(t):
+            raise RuntimeError("HTTP 402: Premium Query Parameter")
+        with mock.patch.object(fetch, "_fmp", fmp_blocked), \
+             mock.patch.object(fetch, "_yahoo", lambda t: [("2026-12-09", 350.0)]):
+            rows, provider, errors = fetch.load_prices("AVGO")
+        self.assertEqual(rows, [("2026-12-09", 350.0)])
+        self.assertEqual(provider, "Yahoo Finance (yfinance)")
+        self.assertEqual(len(errors), 1)
+        self.assertIn("402", errors[0])
 
 
 if __name__ == "__main__":

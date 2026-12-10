@@ -112,6 +112,29 @@ def _fmp(ticker: str) -> list[tuple[str, float]]:
     return rows[-260:]
 
 
+def clean_closes(pairs) -> list[tuple[str, float]]:
+    """Turn (date, close) pairs into sorted (YYYY-MM-DD, float) rows, dropping blanks, NaN and non-positive closes."""
+    rows = {}
+    for d, c in pairs:
+        try:
+            c = float(c)
+        except (TypeError, ValueError):
+            continue
+        if c != c or c <= 0:  # c != c is True only for NaN
+            continue
+        rows[str(d)[:10]] = round(c, 4)
+    return sorted(rows.items())[-260:]
+
+
+def _yahoo(ticker: str) -> list[tuple[str, float]]:
+    """Yahoo Finance daily closes via the free yfinance library (split-adjusted, not dividend-adjusted)."""
+    import yfinance as yf  # imported here so the tests don't need it installed
+    hist = yf.Ticker(ticker.upper().replace(".", "-")).history(period="13mo", interval="1d", auto_adjust=False)
+    if hist is None or hist.empty or "Close" not in hist:
+        raise RuntimeError("no rows returned")
+    return clean_closes((idx.strftime("%Y-%m-%d"), c) for idx, c in hist["Close"].items())
+
+
 def _stooq(ticker: str) -> list[tuple[str, float]]:
     sym = ticker.lower().replace(".", "-") + ".us"
     raw = http_get(f"https://stooq.com/q/d/l/?s={sym}&i=d").decode("utf-8", "replace")
@@ -129,7 +152,7 @@ def _stooq(ticker: str) -> list[tuple[str, float]]:
 def load_prices(ticker: str) -> tuple[list[tuple[str, float]], str | None, list[str]]:
     """Daily closes (oldest first), the provider used, and errors from providers that failed."""
     errors = []
-    for name, fn in (("Financial Modeling Prep", _fmp), ("stooq.com", _stooq)):
+    for name, fn in (("Financial Modeling Prep", _fmp), ("Yahoo Finance (yfinance)", _yahoo), ("stooq.com", _stooq)):
         try:
             rows = fn(ticker)
             if rows:

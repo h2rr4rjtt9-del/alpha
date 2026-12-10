@@ -23,6 +23,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install price library
+        run: pip install yfinance
+
       - name: Test the calculations
         run: python -m unittest discover -s pipeline -p "test_*.py"
 
