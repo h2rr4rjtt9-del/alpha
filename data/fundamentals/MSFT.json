@@ -2,20 +2,20 @@
   "ticker": "MSFT",
   "cik": 789019,
   "name": "MICROSOFT CORP",
-  "updated_at": "2026-12-09T04:43:50Z",
+  "updated_at": "2026-12-10T05:00:16Z",
   "latest_filing": "2026-10-28",
   "latest_quarter_end": "2026-09-30",
   "possibly_behind": false,
   "metrics": {
     "price": {
-      "value": 476.88,
+      "value": 457.89,
       "unit": "USD",
-      "period": "2026-12-08",
+      "period": "2026-12-09",
       "formula": "Latest daily close",
       "source": {
         "type": "market",
         "provider": "Financial Modeling Prep",
-        "date": "2026-12-08"
+        "date": "2026-12-09"
       },
       "reason": null
     },
@@ -75,7 +75,7 @@
       "reason": null
     },
     "pe_ttm": {
-      "value": 24.895349,
+      "value": 23.903983,
       "unit": "x",
       "period": "TTM to 2026-09-30",
       "formula": "Price / diluted EPS TTM",
@@ -285,9 +285,9 @@
       "reason": null
     },
     "market_cap": {
-      "value": 3541403657957.76,
+      "value": 3400380223415.28,
       "unit": "USD",
-      "period": "2026-12-08",
+      "period": "2026-12-09",
       "formula": "Price x shares outstanding",
       "source": {
         "type": "derived"
@@ -345,8 +345,8 @@
       "close": 487.2
     },
     {
-      "date": "2026-12-08",
-      "close": 476.88
+      "date": "2026-12-09",
+      "close": 457.89
     }
   ],
   "warnings": [

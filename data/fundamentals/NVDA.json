@@ -2,72 +2,72 @@
   "ticker": "NVDA",
   "cik": 1045810,
   "name": "NVIDIA CORP",
-  "updated_at": "2026-12-09T04:43:51Z",
-  "latest_filing": "2026-08-26",
-  "latest_quarter_end": "2026-07-26",
-  "possibly_behind": true,
+  "updated_at": "2026-12-10T05:00:17Z",
+  "latest_filing": "2026-12-09",
+  "latest_quarter_end": "2026-10-25",
+  "possibly_behind": false,
   "metrics": {
     "price": {
-      "value": 129.86,
+      "value": 132.82,
       "unit": "USD",
-      "period": "2026-12-08",
+      "period": "2026-12-09",
       "formula": "Latest daily close",
       "source": {
         "type": "market",
         "provider": "Financial Modeling Prep",
-        "date": "2026-12-08"
+        "date": "2026-12-09"
       },
       "reason": null
     },
     "revenue_ttm": {
-      "value": 302969000000,
+      "value": 361807000000,
       "unit": "USD",
-      "period": "TTM to 2026-07-26",
+      "period": "TTM to 2026-10-25",
       "formula": "Sum of last 4 quarters",
       "source": {
         "type": "reported",
         "tag": "Revenues",
         "form": "10-Q",
-        "filed": "2026-08-26",
-        "accn": "0001045810-26-000075",
-        "period_end": "2026-07-26"
+        "filed": "2026-12-09",
+        "accn": "0001045810-26-000101",
+        "period_end": "2026-10-25"
       },
       "reason": null
     },
     "revenue_growth_yoy": {
-      "value": 83.375298,
+      "value": 93.33287,
       "unit": "%",
-      "period": "TTM to 2026-07-26",
+      "period": "TTM to 2026-10-25",
       "formula": "Revenue TTM / prior-year TTM - 1",
       "source": {
         "type": "derived",
         "tag": "Revenues",
         "form": "10-Q",
-        "filed": "2026-08-26",
-        "accn": "0001045810-26-000075",
-        "period_end": "2026-07-26"
+        "filed": "2026-12-09",
+        "accn": "0001045810-26-000101",
+        "period_end": "2026-10-25"
       },
       "reason": null
     },
     "eps_diluted_ttm": {
-      "value": 7.94231,
+      "value": 9.354833,
       "unit": "USD/share",
-      "period": "TTM to 2026-07-26",
+      "period": "TTM to 2026-10-25",
       "formula": "Net income TTM / diluted weighted-average shares (latest quarter)",
       "source": {
         "type": "derived",
         "tag": "NetIncomeLoss",
         "form": "10-Q",
-        "filed": "2026-08-26",
-        "accn": "0001045810-26-000075",
-        "period_end": "2026-07-26"
+        "filed": "2026-12-09",
+        "accn": "0001045810-26-000101",
+        "period_end": "2026-10-25"
       },
       "reason": null
     },
     "eps_growth_yoy": {
-      "value": 124.997114,
+      "value": 130.886092,
       "unit": "%",
-      "period": "TTM to 2026-07-26",
+      "period": "TTM to 2026-10-25",
       "formula": "EPS TTM / prior-year EPS TTM - 1",
       "source": {
         "type": "derived"
@@ -75,9 +75,9 @@
       "reason": null
     },
     "pe_ttm": {
-      "value": 16.350407,
+      "value": 14.198008,
       "unit": "x",
-      "period": "TTM to 2026-07-26",
+      "period": "TTM to 2026-10-25",
       "formula": "Price / diluted EPS TTM",
       "source": {
         "type": "derived"
@@ -85,159 +85,159 @@
       "reason": null
     },
     "net_income_ttm": {
-      "value": 192879000000,
+      "value": 226256000000,
       "unit": "USD",
-      "period": "TTM to 2026-07-26",
+      "period": "TTM to 2026-10-25",
       "formula": "Sum of last 4 quarters",
       "source": {
         "type": "reported",
         "tag": "NetIncomeLoss",
         "form": "10-Q",
-        "filed": "2026-08-26",
-        "accn": "0001045810-26-000075",
-        "period_end": "2026-07-26"
+        "filed": "2026-12-09",
+        "accn": "0001045810-26-000101",
+        "period_end": "2026-10-25"
       },
       "reason": null
     },
     "net_income_latest_quarter": {
-      "value": 59688000000,
+      "value": 65287000000,
       "unit": "USD",
-      "period": "2026-07-26",
+      "period": "2026-10-25",
       "formula": "Most recent quarter",
       "source": {
         "type": "reported",
         "tag": "NetIncomeLoss",
         "form": "10-Q",
-        "filed": "2026-08-26",
-        "accn": "0001045810-26-000075",
-        "period_end": "2026-07-26"
+        "filed": "2026-12-09",
+        "accn": "0001045810-26-000101",
+        "period_end": "2026-10-25"
       },
       "reason": null
     },
     "operating_margin": {
-      "value": 65.214263,
+      "value": 66.081917,
       "unit": "%",
-      "period": "TTM to 2026-07-26",
+      "period": "TTM to 2026-10-25",
       "formula": "Operating income TTM / revenue TTM",
       "source": {
         "type": "derived",
         "tag": "OperatingIncomeLoss",
         "form": "10-Q",
-        "filed": "2026-08-26",
-        "accn": "0001045810-26-000075",
-        "period_end": "2026-07-26"
+        "filed": "2026-12-09",
+        "accn": "0001045810-26-000101",
+        "period_end": "2026-10-25"
       },
       "reason": null
     },
     "gross_margin": {
-      "value": 74.674637,
+      "value": 74.920607,
       "unit": "%",
-      "period": "TTM to 2026-07-26",
+      "period": "TTM to 2026-10-25",
       "formula": "Gross profit TTM / revenue TTM",
       "source": {
         "type": "derived",
         "tag": "GrossProfit",
         "form": "10-Q",
-        "filed": "2026-08-26",
-        "accn": "0001045810-26-000075",
-        "period_end": "2026-07-26"
+        "filed": "2026-12-09",
+        "accn": "0001045810-26-000101",
+        "period_end": "2026-10-25"
       },
       "reason": null
     },
     "free_cash_flow_ttm": {
-      "value": 127006000000,
+      "value": 148723000000,
       "unit": "USD",
-      "period": "TTM to 2026-07-26",
+      "period": "TTM to 2026-10-25",
       "formula": "Operating cash flow TTM - capital expenditure TTM",
       "source": {
         "type": "derived",
         "tag": "NetCashProvidedByUsedInOperatingActivities",
         "form": "10-Q",
-        "filed": "2026-08-26",
-        "accn": "0001045810-26-000075",
-        "period_end": "2026-07-26"
+        "filed": "2026-12-09",
+        "accn": "0001045810-26-000101",
+        "period_end": "2026-10-25"
       },
       "reason": null
     },
     "total_debt": {
-      "value": 33366000000,
+      "value": 32371000000,
       "unit": "USD",
-      "period": "2026-07-26",
+      "period": "2026-10-25",
       "formula": "LongTermDebt (incl. current portion) (leases excluded)",
       "source": {
         "type": "reported",
         "tag": "StockholdersEquity",
         "form": "10-Q",
-        "filed": "2026-08-26",
-        "accn": "0001045810-26-000075",
-        "period_end": "2026-07-26"
+        "filed": "2026-12-09",
+        "accn": "0001045810-26-000101",
+        "period_end": "2026-10-25"
       },
       "reason": null
     },
     "cash_and_short_investments": {
-      "value": 71565000000,
+      "value": 78211000000,
       "unit": "USD",
-      "period": "2026-07-26",
+      "period": "2026-10-25",
       "formula": "Cash + short-term investments",
       "source": {
         "type": "reported",
         "tag": "StockholdersEquity",
         "form": "10-Q",
-        "filed": "2026-08-26",
-        "accn": "0001045810-26-000075",
-        "period_end": "2026-07-26"
+        "filed": "2026-12-09",
+        "accn": "0001045810-26-000101",
+        "period_end": "2026-10-25"
       },
       "reason": null
     },
     "book_equity": {
-      "value": 228984000000,
+      "value": 266666000000,
       "unit": "USD",
-      "period": "2026-07-26",
+      "period": "2026-10-25",
       "formula": "Stockholders' equity",
       "source": {
         "type": "reported",
         "tag": "StockholdersEquity",
         "form": "10-Q",
-        "filed": "2026-08-26",
-        "accn": "0001045810-26-000075",
-        "period_end": "2026-07-26"
+        "filed": "2026-12-09",
+        "accn": "0001045810-26-000101",
+        "period_end": "2026-10-25"
       },
       "reason": null
     },
     "ebitda_ttm": {
-      "value": 201266000000,
+      "value": 243279000000,
       "unit": "USD",
-      "period": "TTM to 2026-07-26",
+      "period": "TTM to 2026-10-25",
       "formula": "Operating income TTM + depreciation & amortization TTM",
       "source": {
         "type": "derived",
         "tag": "DepreciationDepletionAndAmortization",
         "form": "10-Q",
-        "filed": "2026-08-26",
-        "accn": "0001045810-26-000075",
-        "period_end": "2026-07-26"
+        "filed": "2026-12-09",
+        "accn": "0001045810-26-000101",
+        "period_end": "2026-10-25"
       },
       "reason": null
     },
     "net_debt": {
-      "value": -38199000000,
+      "value": -45840000000,
       "unit": "USD",
-      "period": "2026-07-26",
+      "period": "2026-10-25",
       "formula": "Total debt - cash and short-term investments",
       "source": {
         "type": "reported",
         "tag": "StockholdersEquity",
         "form": "10-Q",
-        "filed": "2026-08-26",
-        "accn": "0001045810-26-000075",
-        "period_end": "2026-07-26"
+        "filed": "2026-12-09",
+        "accn": "0001045810-26-000101",
+        "period_end": "2026-10-25"
       },
       "reason": null
     },
     "net_debt_to_ebitda": {
-      "value": -0.189794,
+      "value": -0.188426,
       "unit": "x",
-      "period": "TTM to 2026-07-26",
+      "period": "TTM to 2026-10-25",
       "formula": "Net debt / EBITDA TTM",
       "source": {
         "type": "derived"
@@ -245,24 +245,24 @@
       "reason": null
     },
     "interest_coverage": {
-      "value": 426.736501,
+      "value": 298.48814,
       "unit": "x",
-      "period": "TTM to 2026-07-26",
+      "period": "TTM to 2026-10-25",
       "formula": "Operating income TTM / interest expense TTM",
       "source": {
         "type": "derived",
         "tag": "InterestExpenseNonoperating",
         "form": "10-Q",
-        "filed": "2026-08-26",
-        "accn": "0001045810-26-000075",
-        "period_end": "2026-07-26"
+        "filed": "2026-12-09",
+        "accn": "0001045810-26-000101",
+        "period_end": "2026-10-25"
       },
       "reason": null
     },
     "roic": {
-      "value": 81.813251,
+      "value": 85.533547,
       "unit": "%",
-      "period": "TTM to 2026-07-26",
+      "period": "TTM to 2026-10-25",
       "formula": "Operating income TTM x (1 - 21% assumed tax) / (debt + equity - cash)",
       "source": {
         "type": "derived"
@@ -270,24 +270,24 @@
       "reason": null
     },
     "shares_outstanding": {
-      "value": 24100000000,
+      "value": 24000000000,
       "unit": "shares",
-      "period": "2026-08-21",
+      "period": "2026-12-07",
       "formula": "Cover-page shares outstanding (all classes)",
       "source": {
         "type": "reported",
         "tag": "dei:EntityCommonStockSharesOutstanding",
         "form": "10-Q",
-        "filed": "2026-08-26",
-        "accn": "0001045810-26-000075",
-        "period_end": "2026-08-21"
+        "filed": "2026-12-09",
+        "accn": "0001045810-26-000101",
+        "period_end": "2026-12-07"
       },
       "reason": null
     },
     "market_cap": {
-      "value": 3129626000000.0005,
+      "value": 3187680000000.0,
       "unit": "USD",
-      "period": "2026-12-08",
+      "period": "2026-12-09",
       "formula": "Price x shares outstanding",
       "source": {
         "type": "derived"
@@ -345,8 +345,8 @@
       "close": 152.55
     },
     {
-      "date": "2026-12-08",
-      "close": 129.86
+      "date": "2026-12-09",
+      "close": 132.82
     }
   ],
   "warnings": [
@@ -359,8 +359,7 @@
     "cfo: 3 of 4 quarters derived from year-to-date or annual figures",
     "capex: 3 of 4 quarters derived from year-to-date or annual figures",
     "dna: 3 of 4 quarters derived from year-to-date or annual figures",
-    "interest: 1 of 4 quarters derived from year-to-date or annual figures",
-    "possibly_behind: latest quarter in SEC data ended 2026-07-26 (136 days ago); a newer quarter may already be announced but not yet filed"
+    "interest: 1 of 4 quarters derived from year-to-date or annual figures"
   ],
   "diagnostics": {},
   "sources": {

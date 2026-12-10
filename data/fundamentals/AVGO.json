@@ -2,7 +2,7 @@
   "ticker": "AVGO",
   "cik": 1730168,
   "name": "Broadcom Inc.",
-  "updated_at": "2026-12-09T04:43:48Z",
+  "updated_at": "2026-12-10T05:00:15Z",
   "latest_filing": "2026-09-10",
   "latest_quarter_end": "2026-08-02",
   "possibly_behind": true,
@@ -296,7 +296,7 @@
     "capex: 3 of 4 quarters derived from year-to-date or annual figures",
     "dna: 3 of 4 quarters derived from year-to-date or annual figures",
     "price: no closing price available (Financial Modeling Prep: HTTP 402: Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscriptio; stooq.com: no rows returned ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name='))",
-    "possibly_behind: latest quarter in SEC data ended 2026-08-02 (129 days ago); a newer quarter may already be announced but not yet filed"
+    "possibly_behind: latest quarter in SEC data ended 2026-08-02 (130 days ago); a newer quarter may already be announced but not yet filed"
   ],
   "diagnostics": {
     "interest": {
