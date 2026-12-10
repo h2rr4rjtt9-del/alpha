@@ -302,7 +302,7 @@ footer{max-width:1320px;margin:0 auto;padding:8px 24px 40px;color:var(--muted);f
   function trackRecord(){
     var sc=S.journal.filter(function(d){return num(d.return_since_call)!=null&&num(d.sp500_return_since_call)!=null;});
     var body;
-    if(!sc.length) body='<p class="empty">Returns are filled in monthly. The track record appears once logged calls are at least a month old ('+S.journal.length+' logged so far).</p>';
+    if(!sc.length) body='<p class="empty">Returns are filled in automatically every night once a call is 4 weeks old. The track record appears then ('+S.journal.length+' logged so far).</p>';
     else body='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">'+['BUY','WATCH','REJECT'].map(function(v){
         var g=sc.filter(function(d){return d.verdict===v;}); if(!g.length) return '';
         var r=g.reduce(function(s,d){return s+num(d.return_since_call);},0)/g.length, m=g.reduce(function(s,d){return s+num(d.sp500_return_since_call);},0)/g.length, ex=r-m;

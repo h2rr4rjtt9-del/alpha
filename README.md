@@ -31,7 +31,7 @@ Every weekday night a GitHub Actions job runs the whole pipeline:
 
 ## Tests
 
-42 unit tests cover the SEC data handling, the rules engine, the factor lab and the backtest universe. They run before every nightly update:
+52 unit tests cover the SEC data handling, the rules engine, the track record, the factor lab and the backtest universe. They run before every nightly update:
 
 ```
 python -m unittest discover -s pipeline -p "test_*.py"
@@ -44,7 +44,7 @@ python -m unittest discover -s pipeline -p "test_*.py"
 - [x] Rules engine in code, verdicts published nightly
 - [x] Dashboard and daily iMessage summary
 - [x] Factor lab
-- [ ] Track record returns filled automatically each month
+- [x] Track record: returns vs the S&P 500 filled automatically every night once a call is 4 weeks old
 - [ ] Backtest of the rulebook on S&P 500 members, 2011 to today
 - [ ] Rules for P/E vs own 5-year average and vs peers
 - [ ] "How it works" methodology page

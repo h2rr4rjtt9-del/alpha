@@ -38,6 +38,9 @@ jobs:
       - name: Score each stock against the rulebook
         run: python pipeline/score.py
 
+      - name: Update the track record (returns vs the S&P 500)
+        run: python pipeline/returns.py
+
       - name: Save results
         run: |
           git config user.name "ALPHA data bot"

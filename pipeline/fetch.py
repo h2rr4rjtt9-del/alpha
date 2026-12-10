@@ -114,8 +114,9 @@ def _fmp(ticker: str) -> list[tuple[str, float]]:
     return rows[-260:]
 
 
-def clean_closes(pairs) -> list[tuple[str, float]]:
-    """Turn (date, close) pairs into sorted (YYYY-MM-DD, float) rows, dropping blanks, NaN and non-positive closes."""
+def clean_closes(pairs, keep: int | None = 260) -> list[tuple[str, float]]:
+    """Turn (date, close) pairs into sorted (YYYY-MM-DD, float) rows, dropping blanks, NaN and non-positive closes.
+    Keeps the latest `keep` rows (all rows if None)."""
     rows = {}
     for d, c in pairs:
         try:
@@ -125,7 +126,8 @@ def clean_closes(pairs) -> list[tuple[str, float]]:
         if c != c or c <= 0:  # c != c is True only for NaN
             continue
         rows[str(d)[:10]] = round(c, 4)
-    return sorted(rows.items())[-260:]
+    out = sorted(rows.items())
+    return out[-keep:] if keep else out
 
 
 def _yahoo(ticker: str) -> list[tuple[str, float]]:
