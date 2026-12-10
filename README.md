@@ -1,39 +1,53 @@
-# ALPHA – AI investment research agent
+# ALPHA – stock research agent with a public track record
 
-ALPHA takes a stock or ETF ticker, gathers its financial data, scores it against a written rulebook and returns **BUY**, **WATCH** or **REJECT**, showing exactly which rules passed and failed. Every verdict is logged to a public journal, and returns are measured against the S&P 500, so the system is judged on its record.
+ALPHA scores stocks against a fixed, published rulebook and returns **BUY**, **WATCH** or **REJECT**, showing exactly which rules passed and failed. Every verdict is logged to a public journal and measured against the S&P 500, so the system is judged on its record, losses included.
 
 **Live dashboard:** https://h2rr4rjtt9-del.github.io/alpha/ ([demo with sample data](https://h2rr4rjtt9-del.github.io/alpha/?demo=1#NWND))
 
-Type any analyzed ticker into the dashboard to see its full report: verdict, score, every rule against its limit, what would change the verdict, and the agent's own counter-arguments.
-
 ## How it works
+
+Every weekday night a GitHub Actions job runs the whole pipeline:
+
+1. **Fetch** (`pipeline/fetch.py`): pulls each company's filings from the SEC EDGAR XBRL API and its latest closing price (Financial Modeling Prep, with Yahoo Finance and stooq as fallbacks). Builds trailing-12-month figures from quarterly data and computes P/E, growth, ROIC, margins, free cash flow and leverage. Each figure keeps its source filing, period and formula.
+2. **Score** (`pipeline/score.py`): applies the rulebook in code and writes a full report per stock plus a journal row whenever a verdict changes. Same inputs, same answer, every time.
+3. **Publish**: the results are committed to this repository, and the static dashboard (`index.html`) reads them directly.
 
 | Part | What it does |
 | --- | --- |
-| Rulebook | Hard rules (e.g. P/E below 35x, positive GAAP earnings and free cash flow) can block a BUY. Soft rules (revenue and EPS growth above 15%, ROIC above 15%, margins, debt, valuation vs history and peers) carry weights that add up to a 0–100 score. |
-| Verdict logic | A failed dealbreaker gives REJECT. A fixable failure, such as valuation, gives WATCH, with a measurable condition (for example the price at which P/E reaches 35x). Otherwise the score decides: 70+ BUY, 50–69 WATCH, below 50 REJECT. |
-| Data | Figures come from primary sources (SEC filings, company investor relations) with their period and date. Missing or conflicting data is marked UNAVAILABLE and never counts as a pass. |
-| AI | Claude gathers sources, writes the explanation and runs a "challenge mode" that argues against its own conclusion. |
-| Delivery | A weekday watchlist report and on-demand ticker checks by iMessage (via Inkbox), plus this dashboard. |
-| Reports | `data/reports/<TICKER>.json` holds the latest full report for each analyzed ticker, rendered by the dashboard. |
-| Journal | `data/journal.csv` records every call: date, ticker, verdict, score, price and main reason. A monthly job fills in the return since the call and the S&P 500's return over the same period. |
+| Rulebook | Hard rules (P/E below 35x, positive GAAP earnings and free cash flow) can block a BUY. Soft rules (revenue and EPS growth above 15%, ROIC above 15%, operating margin above 20%, net debt/EBITDA below 2x, valuation vs history and peers) carry weights that add up to a 0–100 score. |
+| Verdict logic | A failed dealbreaker gives REJECT. A fixable failure, such as valuation, gives WATCH with a measurable condition (for example the price at which P/E reaches 35x). Otherwise the score decides: 70+ BUY, 50–69 WATCH, below 50 REJECT. |
+| Missing data | A figure that can't be computed is marked UNAVAILABLE and never counts as a pass. |
+| Reports | `data/reports/<TICKER>.json`: latest verdict, every rule against its limit, sources. |
+| Journal | `data/journal.csv`: every call with date, price and main reason; returns vs the S&P 500 are filled in over time. |
+| Delivery | A weekday watchlist summary and on-demand ticker checks by iMessage (Claude scheduled tasks reading the published reports). |
+| Factor lab | `pipeline/factor_lab.py`: tests which academic factors (Fama/French + momentum) would have improved a market portfolio since 1963, picked on 1963–2010 and tested once on 2011–today. |
 
 ## Design principles
 
-1. **Rules decide, AI explains.** The verdict follows a fixed, published rulebook, so the same inputs give the same answer.
+1. **Code decides, AI assists.** Verdicts come from tested code, not from a language model. AI helps build the project and answers texted questions about stocks outside the watchlist, clearly labelled.
 2. **No invented numbers.** Every figure carries a source and date; unverifiable data is shown as unavailable.
-3. **Self-challenge.** Each analysis lists the strongest reasons it could be wrong.
-4. **Accountability.** Every call is logged and scored against the market, losses included.
+3. **Self-challenge.** Each report lists the main ways its verdict could be wrong.
+4. **Accountability.** Every call is logged and scored against the market.
 
-## Roadmap
+## Tests
+
+42 unit tests cover the SEC data handling, the rules engine, the factor lab and the backtest universe. They run before every nightly update:
+
+```
+python -m unittest discover -s pipeline -p "test_*.py"
+```
+
+## Roadmap (Version 1)
 
 - [x] Rulebook and verdict logic
-- [x] iMessage delivery and daily watchlist report
-- [x] Public journal and dashboard
-- [ ] Python rule engine with unit tests, replacing web-search figures with FMP and SEC EDGAR data
-- [ ] Accuracy evaluation: ALPHA's figures vs SEC filings
-- [ ] Price alerts for WATCH conditions; earnings-day re-checks
-- [ ] ETF rulebook and industry templates (banks, REITs)
+- [x] Nightly SEC + price pipeline with tests
+- [x] Rules engine in code, verdicts published nightly
+- [x] Dashboard and iMessage delivery
+- [x] Factor lab
+- [ ] Track record returns filled automatically each month
+- [ ] Backtest of the rulebook on S&P 500 members, 2011 to today
+- [ ] Rules for P/E vs own 5-year average and vs peers
+- [ ] "How it works" methodology page
 
 ## Disclaimer
 
