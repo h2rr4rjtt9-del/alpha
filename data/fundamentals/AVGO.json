@@ -2,18 +2,22 @@
   "ticker": "AVGO",
   "cik": 1730168,
   "name": "Broadcom Inc.",
-  "updated_at": "2026-12-10T05:00:15Z",
+  "updated_at": "2026-12-10T20:06:49Z",
   "latest_filing": "2026-09-10",
   "latest_quarter_end": "2026-08-02",
   "possibly_behind": true,
   "metrics": {
     "price": {
-      "value": null,
+      "value": 324.7499,
       "unit": "USD",
-      "period": null,
+      "period": "2026-12-10",
       "formula": "Latest daily close",
-      "source": null,
-      "reason": "not available"
+      "source": {
+        "type": "market",
+        "provider": "Yahoo Finance (yfinance)",
+        "date": "2026-12-10"
+      },
+      "reason": null
     },
     "revenue_ttm": {
       "value": 89104000000,
@@ -71,14 +75,14 @@
       "reason": null
     },
     "pe_ttm": {
-      "value": null,
+      "value": 41.475311,
       "unit": "x",
       "period": "TTM to 2026-08-02",
       "formula": "Price / diluted EPS TTM",
       "source": {
         "type": "derived"
       },
-      "reason": "EPS missing or not positive"
+      "reason": null
     },
     "net_income_ttm": {
       "value": 38265000000,
@@ -274,17 +278,70 @@
       "reason": null
     },
     "market_cap": {
-      "value": null,
+      "value": 1550235821295.7637,
       "unit": "USD",
-      "period": null,
+      "period": "2026-12-10",
       "formula": "Price x shares outstanding",
       "source": {
         "type": "derived"
       },
-      "reason": "not available"
+      "reason": null
     }
   },
-  "price_history_monthly": [],
+  "price_history_monthly": [
+    {
+      "date": "2025-12-31",
+      "close": 346.1
+    },
+    {
+      "date": "2026-01-30",
+      "close": 331.3
+    },
+    {
+      "date": "2026-02-27",
+      "close": 319.55
+    },
+    {
+      "date": "2026-03-31",
+      "close": 309.51
+    },
+    {
+      "date": "2026-04-30",
+      "close": 417.43
+    },
+    {
+      "date": "2026-05-29",
+      "close": 446.77
+    },
+    {
+      "date": "2026-06-30",
+      "close": 377.75
+    },
+    {
+      "date": "2026-07-31",
+      "close": 389.28
+    },
+    {
+      "date": "2026-08-31",
+      "close": 370.34
+    },
+    {
+      "date": "2026-09-30",
+      "close": 351.19
+    },
+    {
+      "date": "2026-10-30",
+      "close": 326.08
+    },
+    {
+      "date": "2026-11-30",
+      "close": 324.3
+    },
+    {
+      "date": "2026-12-10",
+      "close": 324.7499
+    }
+  ],
   "warnings": [
     "revenue: 1 of 4 quarters derived from year-to-date or annual figures",
     "gross_profit: 1 of 4 quarters derived from year-to-date or annual figures",
@@ -295,7 +352,6 @@
     "cfo: 3 of 4 quarters derived from year-to-date or annual figures",
     "capex: 3 of 4 quarters derived from year-to-date or annual figures",
     "dna: 3 of 4 quarters derived from year-to-date or annual figures",
-    "price: no closing price available (Financial Modeling Prep: HTTP 402: Premium Query Parameter: 'Special Endpoint : This value set for 'symbol' is not available under your current subscription please visit our subscriptio; stooq.com: no rows returned ('<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name='))",
     "possibly_behind: latest quarter in SEC data ended 2026-08-02 (130 days ago); a newer quarter may already be announced but not yet filed"
   ],
   "diagnostics": {
@@ -324,6 +380,6 @@
   "sources": {
     "fundamentals": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001730168.json",
     "filings": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1730168&type=10-&dateb=&owner=include&count=40",
-    "prices": null
+    "prices": "Yahoo Finance (yfinance)"
   }
 }
