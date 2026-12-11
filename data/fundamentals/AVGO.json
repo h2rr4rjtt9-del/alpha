@@ -2,13 +2,13 @@
   "ticker": "AVGO",
   "cik": 1730168,
   "name": "Broadcom Inc.",
-  "updated_at": "2026-12-10T20:06:49Z",
+  "updated_at": "2026-12-11T04:50:28Z",
   "latest_filing": "2026-09-10",
   "latest_quarter_end": "2026-08-02",
   "possibly_behind": true,
   "metrics": {
     "price": {
-      "value": 324.7499,
+      "value": 322.66,
       "unit": "USD",
       "period": "2026-12-10",
       "formula": "Latest daily close",
@@ -75,7 +75,7 @@
       "reason": null
     },
     "pe_ttm": {
-      "value": 41.475311,
+      "value": 41.2084,
       "unit": "x",
       "period": "TTM to 2026-08-02",
       "formula": "Price / diluted EPS TTM",
@@ -278,7 +278,7 @@
       "reason": null
     },
     "market_cap": {
-      "value": 1550235821295.7637,
+      "value": 1540259412240.9001,
       "unit": "USD",
       "period": "2026-12-10",
       "formula": "Price x shares outstanding",
@@ -339,7 +339,7 @@
     },
     {
       "date": "2026-12-10",
-      "close": 324.7499
+      "close": 322.66
     }
   ],
   "warnings": [
@@ -352,7 +352,7 @@
     "cfo: 3 of 4 quarters derived from year-to-date or annual figures",
     "capex: 3 of 4 quarters derived from year-to-date or annual figures",
     "dna: 3 of 4 quarters derived from year-to-date or annual figures",
-    "possibly_behind: latest quarter in SEC data ended 2026-08-02 (130 days ago); a newer quarter may already be announced but not yet filed"
+    "possibly_behind: latest quarter in SEC data ended 2026-08-02 (131 days ago); a newer quarter may already be announced but not yet filed"
   ],
   "diagnostics": {
     "interest": {

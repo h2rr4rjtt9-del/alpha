@@ -2,13 +2,13 @@
   "ticker": "NVDA",
   "cik": 1045810,
   "name": "NVIDIA CORP",
-  "updated_at": "2026-12-10T20:06:51Z",
+  "updated_at": "2026-12-11T04:50:30Z",
   "latest_filing": "2026-12-09",
   "latest_quarter_end": "2026-10-25",
   "possibly_behind": false,
   "metrics": {
     "price": {
-      "value": 126.2166,
+      "value": 125.57,
       "unit": "USD",
       "period": "2026-12-10",
       "formula": "Latest daily close",
@@ -75,7 +75,7 @@
       "reason": null
     },
     "pe_ttm": {
-      "value": 13.492127,
+      "value": 13.423008,
       "unit": "x",
       "period": "TTM to 2026-10-25",
       "formula": "Price / diluted EPS TTM",
@@ -285,7 +285,7 @@
       "reason": null
     },
     "market_cap": {
-      "value": 3029198400000.0,
+      "value": 3013680000000.0,
       "unit": "USD",
       "period": "2026-12-10",
       "formula": "Price x shares outstanding",
@@ -346,7 +346,7 @@
     },
     {
       "date": "2026-12-10",
-      "close": 126.2166
+      "close": 125.57
     }
   ],
   "warnings": [

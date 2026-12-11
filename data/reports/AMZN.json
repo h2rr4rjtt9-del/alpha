@@ -1,0 +1,192 @@
+{
+ "ticker": "AMZN",
+ "name": "AMAZON COM INC",
+ "type": "stock",
+ "sector": "",
+ "analyzed_at": "2026-12-11",
+ "price": 249.89,
+ "price_date": "2026-12-10",
+ "verdict": "REJECT",
+ "score": 56,
+ "coverage": 80,
+ "summary": "AMAZON COM INC scores 56/100 on ALPHA's rulebook and the verdict is REJECT: free cash flow (TTM) not above zero (-$46.89B). 5 rules pass, 3 fail and 2 have no data (80% of the scoring weight is covered). Every figure comes from SEC filings to 2026-09-30 and the latest price, computed by the ALPHA pipeline; the verdict is calculated by code, not written by AI.",
+ "strengths": [
+  "Revenue growth (YoY) 15.4%",
+  "EPS growth (YoY) 74.9%",
+  "Net debt / EBITDA 0.4x"
+ ],
+ "weaknesses": [
+  "Free cash flow (TTM) -$46.89B (limit > 0)",
+  "ROIC 12.1% (limit > 15.0%)",
+  "Operating margin 13.1% (limit > 20.0%)"
+ ],
+ "rules": [
+  {
+   "id": "H1",
+   "name": "P/E ratio (TTM)",
+   "type": "hard",
+   "operator": "<",
+   "actual": "20.3x",
+   "threshold": "35.0x",
+   "actual_value": 20.263,
+   "threshold_value": 35.0,
+   "source": "Derived \u00b7 SEC filings to 2026-09-30 via ALPHA pipeline \u00b7 TTM to 2026-09-30",
+   "result": "PASS",
+   "why": "Caps what you pay per dollar of earnings.",
+   "effect": "Must-have rule met"
+  },
+  {
+   "id": "H2",
+   "name": "GAAP net income, latest qtr and TTM",
+   "type": "hard",
+   "operator": ">",
+   "actual": "$20.68B / $134.78B",
+   "threshold": "0",
+   "actual_value": null,
+   "threshold_value": 0,
+   "source": "Reported \u00b7 SEC 10-Q filed 2026-10-30 via ALPHA pipeline",
+   "result": "PASS",
+   "why": "Profitable now, not just promising.",
+   "effect": "Must-have rule met"
+  },
+  {
+   "id": "H3",
+   "name": "Free cash flow (TTM)",
+   "type": "hard",
+   "operator": ">",
+   "actual": "-$46.89B",
+   "threshold": "0",
+   "actual_value": -46.892,
+   "threshold_value": 0.0,
+   "source": "Derived \u00b7 SEC 10-Q filed 2026-10-30 via ALPHA pipeline \u00b7 TTM to 2026-09-30",
+   "result": "FAIL",
+   "why": "Earnings are backed by cash.",
+   "effect": "Dealbreaker: verdict is REJECT"
+  },
+  {
+   "id": "S1",
+   "name": "Revenue growth (YoY)",
+   "type": "soft",
+   "operator": ">",
+   "weight": 20,
+   "actual": "15.4%",
+   "threshold": "15.0%",
+   "actual_value": 15.351,
+   "threshold_value": 15.0,
+   "source": "Derived \u00b7 SEC 10-Q filed 2026-10-30 via ALPHA pipeline \u00b7 TTM to 2026-09-30",
+   "result": "PASS",
+   "why": "The business is expanding fast.",
+   "effect": "+20 points"
+  },
+  {
+   "id": "S2",
+   "name": "EPS growth (YoY)",
+   "type": "soft",
+   "operator": ">",
+   "weight": 15,
+   "actual": "74.9%",
+   "threshold": "15.0%",
+   "actual_value": 74.869,
+   "threshold_value": 15.0,
+   "source": "Derived \u00b7 SEC filings to 2026-09-30 via ALPHA pipeline \u00b7 TTM to 2026-09-30",
+   "result": "PASS",
+   "why": "Profits per share are growing fast.",
+   "effect": "+15 points"
+  },
+  {
+   "id": "S3",
+   "name": "ROIC",
+   "type": "soft",
+   "operator": ">",
+   "weight": 20,
+   "actual": "12.1%",
+   "threshold": "15.0%",
+   "actual_value": 12.113,
+   "threshold_value": 15.0,
+   "source": "Derived \u00b7 SEC filings to 2026-09-30 via ALPHA pipeline \u00b7 TTM to 2026-09-30",
+   "result": "FAIL",
+   "why": "Earns well on the capital it invests.",
+   "effect": "+0 points"
+  },
+  {
+   "id": "S4",
+   "name": "Operating margin",
+   "type": "soft",
+   "operator": ">",
+   "weight": 15,
+   "actual": "13.1%",
+   "threshold": "20.0%",
+   "actual_value": 13.087,
+   "threshold_value": 20.0,
+   "source": "Derived \u00b7 SEC 10-Q filed 2026-10-30 via ALPHA pipeline \u00b7 TTM to 2026-09-30",
+   "result": "FAIL",
+   "why": "Pricing power and cost control.",
+   "effect": "+0 points"
+  },
+  {
+   "id": "S5",
+   "name": "Net debt / EBITDA",
+   "type": "soft",
+   "operator": "<",
+   "weight": 10,
+   "actual": "0.4x",
+   "threshold": "2.0x",
+   "actual_value": 0.365,
+   "threshold_value": 2.0,
+   "source": "Derived \u00b7 SEC filings to 2026-09-30 via ALPHA pipeline \u00b7 TTM to 2026-09-30",
+   "result": "PASS",
+   "why": "Low debt risk.",
+   "effect": "+10 points"
+  },
+  {
+   "id": "S6",
+   "name": "P/E vs own 5-year average",
+   "type": "soft",
+   "operator": "<",
+   "weight": 10,
+   "actual": "\u2014",
+   "threshold": "average",
+   "actual_value": null,
+   "threshold_value": null,
+   "source": "\u2014",
+   "result": "UNAVAILABLE",
+   "why": "Is it cheap compared with its own history? Not calculated by the ALPHA pipeline yet; excluded from the score, never counted as a pass.",
+   "effect": "Excluded from score"
+  },
+  {
+   "id": "S7",
+   "name": "P/E vs peer median",
+   "type": "soft",
+   "operator": "<",
+   "weight": 10,
+   "actual": "\u2014",
+   "threshold": "peer median",
+   "actual_value": null,
+   "threshold_value": null,
+   "source": "\u2014",
+   "result": "UNAVAILABLE",
+   "why": "Is it cheap compared with similar companies? Not calculated by the ALPHA pipeline yet; excluded from the score, never counted as a pass.",
+   "effect": "Excluded from score"
+  }
+ ],
+ "buy_conditions": null,
+ "next_review": "Next quarterly filing (checked nightly)",
+ "allocation": null,
+ "risks": [
+  "Valuation is only checked against the 35x cap; comparisons with its own history and with peers are not built yet.",
+  "Growth and ROIC use the last 12 months only; one strong year can flatter a cyclical business.",
+  "ROIC assumes a 21% tax rate rather than the company's actual rate."
+ ],
+ "sources": [
+  {
+   "title": "SEC EDGAR company facts: AMAZON COM INC",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json"
+  },
+  {
+   "title": "SEC filings list: AMAZON COM INC",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1018724&type=10-&dateb=&owner=include&count=40"
+  }
+ ],
+ "main_reason": "Free cash flow (TTM) not above zero (-$46.89B)",
+ "generated_by": "ALPHA rules engine (pipeline/score.py)"
+}

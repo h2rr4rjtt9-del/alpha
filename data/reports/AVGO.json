@@ -1,0 +1,195 @@
+{
+ "ticker": "AVGO",
+ "name": "Broadcom Inc.",
+ "type": "stock",
+ "sector": "",
+ "analyzed_at": "2026-12-11",
+ "price": 322.66,
+ "price_date": "2026-12-10",
+ "verdict": "WATCH",
+ "score": 100,
+ "coverage": 80,
+ "summary": "Broadcom Inc. scores 100/100 on ALPHA's rulebook and the verdict is WATCH: p/E 41.2x above 35x limit. 7 rules pass, 1 fail and 2 have no data (80% of the scoring weight is covered). Every figure comes from SEC filings to 2026-08-02 and the latest price, computed by the ALPHA pipeline; the verdict is calculated by code, not written by AI.",
+ "strengths": [
+  "Revenue growth (YoY) 48.7%",
+  "ROIC 24.9%",
+  "EPS growth (YoY) 101.0%"
+ ],
+ "weaknesses": [
+  "P/E ratio (TTM) 41.2x (limit < 35.0x)",
+  "P/E vs own 5-year average: no data yet",
+  "P/E vs peer median: no data yet"
+ ],
+ "rules": [
+  {
+   "id": "H1",
+   "name": "P/E ratio (TTM)",
+   "type": "hard",
+   "operator": "<",
+   "actual": "41.2x",
+   "threshold": "35.0x",
+   "actual_value": 41.208,
+   "threshold_value": 35.0,
+   "source": "Derived \u00b7 SEC filings to 2026-08-02 via ALPHA pipeline \u00b7 TTM to 2026-08-02",
+   "result": "FAIL",
+   "why": "Caps what you pay per dollar of earnings.",
+   "effect": "Blocks BUY; verdict becomes WATCH"
+  },
+  {
+   "id": "H2",
+   "name": "GAAP net income, latest qtr and TTM",
+   "type": "hard",
+   "operator": ">",
+   "actual": "$13.09B / $38.27B",
+   "threshold": "0",
+   "actual_value": null,
+   "threshold_value": 0,
+   "source": "Reported \u00b7 SEC 10-Q filed 2026-09-10 via ALPHA pipeline",
+   "result": "PASS",
+   "why": "Profitable now, not just promising.",
+   "effect": "Must-have rule met"
+  },
+  {
+   "id": "H3",
+   "name": "Free cash flow (TTM)",
+   "type": "hard",
+   "operator": ">",
+   "actual": "$39.40B",
+   "threshold": "0",
+   "actual_value": 39.403,
+   "threshold_value": 0.0,
+   "source": "Derived \u00b7 SEC 10-Q filed 2026-09-10 via ALPHA pipeline \u00b7 TTM to 2026-08-02",
+   "result": "PASS",
+   "why": "Earnings are backed by cash.",
+   "effect": "Must-have rule met"
+  },
+  {
+   "id": "S1",
+   "name": "Revenue growth (YoY)",
+   "type": "soft",
+   "operator": ">",
+   "weight": 20,
+   "actual": "48.7%",
+   "threshold": "15.0%",
+   "actual_value": 48.69,
+   "threshold_value": 15.0,
+   "source": "Derived \u00b7 SEC 10-Q filed 2026-09-10 via ALPHA pipeline \u00b7 TTM to 2026-08-02",
+   "result": "PASS",
+   "why": "The business is expanding fast.",
+   "effect": "+20 points"
+  },
+  {
+   "id": "S2",
+   "name": "EPS growth (YoY)",
+   "type": "soft",
+   "operator": ">",
+   "weight": 15,
+   "actual": "101.0%",
+   "threshold": "15.0%",
+   "actual_value": 101.001,
+   "threshold_value": 15.0,
+   "source": "Derived \u00b7 SEC filings to 2026-08-02 via ALPHA pipeline \u00b7 TTM to 2026-08-02",
+   "result": "PASS",
+   "why": "Profits per share are growing fast.",
+   "effect": "+15 points"
+  },
+  {
+   "id": "S3",
+   "name": "ROIC",
+   "type": "soft",
+   "operator": ">",
+   "weight": 20,
+   "actual": "24.9%",
+   "threshold": "15.0%",
+   "actual_value": 24.938,
+   "threshold_value": 15.0,
+   "source": "Derived \u00b7 SEC filings to 2026-08-02 via ALPHA pipeline \u00b7 TTM to 2026-08-02",
+   "result": "PASS",
+   "why": "Earns well on the capital it invests.",
+   "effect": "+20 points"
+  },
+  {
+   "id": "S4",
+   "name": "Operating margin",
+   "type": "soft",
+   "operator": ">",
+   "weight": 15,
+   "actual": "48.0%",
+   "threshold": "20.0%",
+   "actual_value": 48.049,
+   "threshold_value": 20.0,
+   "source": "Derived \u00b7 SEC 10-Q filed 2026-09-10 via ALPHA pipeline \u00b7 TTM to 2026-08-02",
+   "result": "PASS",
+   "why": "Pricing power and cost control.",
+   "effect": "+15 points"
+  },
+  {
+   "id": "S5",
+   "name": "Net debt / EBITDA",
+   "type": "soft",
+   "operator": "<",
+   "weight": 10,
+   "actual": "0.8x",
+   "threshold": "2.0x",
+   "actual_value": 0.827,
+   "threshold_value": 2.0,
+   "source": "Derived \u00b7 SEC filings to 2026-08-02 via ALPHA pipeline \u00b7 TTM to 2026-08-02",
+   "result": "PASS",
+   "why": "Low debt risk.",
+   "effect": "+10 points"
+  },
+  {
+   "id": "S6",
+   "name": "P/E vs own 5-year average",
+   "type": "soft",
+   "operator": "<",
+   "weight": 10,
+   "actual": "\u2014",
+   "threshold": "average",
+   "actual_value": null,
+   "threshold_value": null,
+   "source": "\u2014",
+   "result": "UNAVAILABLE",
+   "why": "Is it cheap compared with its own history? Not calculated by the ALPHA pipeline yet; excluded from the score, never counted as a pass.",
+   "effect": "Excluded from score"
+  },
+  {
+   "id": "S7",
+   "name": "P/E vs peer median",
+   "type": "soft",
+   "operator": "<",
+   "weight": 10,
+   "actual": "\u2014",
+   "threshold": "peer median",
+   "actual_value": null,
+   "threshold_value": null,
+   "source": "\u2014",
+   "result": "UNAVAILABLE",
+   "why": "Is it cheap compared with similar companies? Not calculated by the ALPHA pipeline yet; excluded from the score, never counted as a pass.",
+   "effect": "Excluded from score"
+  }
+ ],
+ "buy_conditions": [
+  "Price falls to $274.05 or below (P/E 35x at current earnings)",
+  "Or TTM EPS grows 17.7%, from $7.83 to $9.22, at today's price"
+ ],
+ "next_review": "Next quarterly filing (checked nightly)",
+ "allocation": null,
+ "risks": [
+  "A newer quarter may have been announced but not yet filed with the SEC; figures could be one quarter old.",
+  "Valuation is only checked against the 35x cap; comparisons with its own history and with peers are not built yet.",
+  "Growth and ROIC use the last 12 months only; one strong year can flatter a cyclical business."
+ ],
+ "sources": [
+  {
+   "title": "SEC EDGAR company facts: Broadcom Inc.",
+   "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001730168.json"
+  },
+  {
+   "title": "SEC filings list: Broadcom Inc.",
+   "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1730168&type=10-&dateb=&owner=include&count=40"
+  }
+ ],
+ "main_reason": "P/E 41.2x above 35x limit",
+ "generated_by": "ALPHA rules engine (pipeline/score.py)"
+}

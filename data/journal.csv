@@ -1,1 +1,6 @@
 date,ticker,verdict,score,price,main_reason,trigger,return_since_call,sp500_return_since_call,returns_updated
+2026-12-10,LLY,WATCH,100,1369.98,P/E 44.4x above 35x limit,nightly,,,
+2026-12-10,NVDA,BUY,100,125.57,All must-have rules pass; score 100,nightly,,,
+2026-12-10,MSFT,BUY,100,441.60,All must-have rules pass; score 100,nightly,,,
+2026-12-10,AMZN,REJECT,56,249.89,Free cash flow (TTM) not above zero (-$46.89B),nightly,,,
+2026-12-10,AVGO,WATCH,100,322.66,P/E 41.2x above 35x limit,nightly,,,
