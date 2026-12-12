@@ -3,20 +3,20 @@
  "name": "ELI LILLY & Co",
  "type": "stock",
  "sector": "",
- "analyzed_at": "2026-12-11",
- "price": 1369.98,
- "price_date": "2026-12-10",
+ "analyzed_at": "2026-12-12",
+ "price": 1374.86,
+ "price_date": "2026-12-11",
  "verdict": "WATCH",
  "score": 100,
  "coverage": 80,
- "summary": "ELI LILLY & Co scores 100/100 on ALPHA's rulebook and the verdict is WATCH: p/E 44.4x above 35x limit. 7 rules pass, 1 fail and 2 have no data (80% of the scoring weight is covered). Every figure comes from SEC filings to 2026-09-30 and the latest price, computed by the ALPHA pipeline; the verdict is calculated by code, not written by AI.",
+ "summary": "ELI LILLY & Co scores 100/100 on ALPHA's rulebook and the verdict is WATCH: p/E 44.5x above 35x limit. 7 rules pass, 1 fail and 2 have no data (80% of the scoring weight is covered). Every figure comes from SEC filings to 2026-09-30 and the latest price, computed by the ALPHA pipeline; the verdict is calculated by code, not written by AI.",
  "strengths": [
   "Revenue growth (YoY) 45.5%",
   "ROIC 36.2%",
   "EPS growth (YoY) 50.7%"
  ],
  "weaknesses": [
-  "P/E ratio (TTM) 44.4x (limit < 35.0x)",
+  "P/E ratio (TTM) 44.5x (limit < 35.0x)",
   "P/E vs own 5-year average: no data yet",
   "P/E vs peer median: no data yet"
  ],
@@ -26,9 +26,9 @@
    "name": "P/E ratio (TTM)",
    "type": "hard",
    "operator": "<",
-   "actual": "44.4x",
+   "actual": "44.5x",
    "threshold": "35.0x",
-   "actual_value": 44.378,
+   "actual_value": 44.536,
    "threshold_value": 35.0,
    "source": "Derived \u00b7 SEC filings to 2026-09-30 via ALPHA pipeline \u00b7 TTM to 2026-09-30",
    "result": "FAIL",
@@ -171,7 +171,7 @@
  ],
  "buy_conditions": [
   "Price falls to $1,080.48 or below (P/E 35x at current earnings)",
-  "Or TTM EPS grows 26.8%, from $30.87 to $39.14, at today's price"
+  "Or TTM EPS grows 27.2%, from $30.87 to $39.28, at today's price"
  ],
  "next_review": "Next quarterly filing (checked nightly)",
  "allocation": null,
@@ -190,6 +190,6 @@
    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=59478&type=10-&dateb=&owner=include&count=40"
   }
  ],
- "main_reason": "P/E 44.4x above 35x limit",
+ "main_reason": "P/E 44.5x above 35x limit",
  "generated_by": "ALPHA rules engine (pipeline/score.py)"
 }

@@ -3,20 +3,20 @@
  "name": "Broadcom Inc.",
  "type": "stock",
  "sector": "",
- "analyzed_at": "2026-12-11",
- "price": 322.66,
- "price_date": "2026-12-10",
+ "analyzed_at": "2026-12-12",
+ "price": 350.8,
+ "price_date": "2026-12-11",
  "verdict": "WATCH",
  "score": 100,
  "coverage": 80,
- "summary": "Broadcom Inc. scores 100/100 on ALPHA's rulebook and the verdict is WATCH: p/E 41.2x above 35x limit. 7 rules pass, 1 fail and 2 have no data (80% of the scoring weight is covered). Every figure comes from SEC filings to 2026-08-02 and the latest price, computed by the ALPHA pipeline; the verdict is calculated by code, not written by AI.",
+ "summary": "Broadcom Inc. scores 100/100 on ALPHA's rulebook and the verdict is WATCH: p/E 44.8x above 35x limit. 7 rules pass, 1 fail and 2 have no data (80% of the scoring weight is covered). Every figure comes from SEC filings to 2026-08-02 and the latest price, computed by the ALPHA pipeline; the verdict is calculated by code, not written by AI.",
  "strengths": [
   "Revenue growth (YoY) 48.7%",
   "ROIC 24.9%",
   "EPS growth (YoY) 101.0%"
  ],
  "weaknesses": [
-  "P/E ratio (TTM) 41.2x (limit < 35.0x)",
+  "P/E ratio (TTM) 44.8x (limit < 35.0x)",
   "P/E vs own 5-year average: no data yet",
   "P/E vs peer median: no data yet"
  ],
@@ -26,9 +26,9 @@
    "name": "P/E ratio (TTM)",
    "type": "hard",
    "operator": "<",
-   "actual": "41.2x",
+   "actual": "44.8x",
    "threshold": "35.0x",
-   "actual_value": 41.208,
+   "actual_value": 44.802,
    "threshold_value": 35.0,
    "source": "Derived \u00b7 SEC filings to 2026-08-02 via ALPHA pipeline \u00b7 TTM to 2026-08-02",
    "result": "FAIL",
@@ -171,7 +171,7 @@
  ],
  "buy_conditions": [
   "Price falls to $274.05 or below (P/E 35x at current earnings)",
-  "Or TTM EPS grows 17.7%, from $7.83 to $9.22, at today's price"
+  "Or TTM EPS grows 28.0%, from $7.83 to $10.02, at today's price"
  ],
  "next_review": "Next quarterly filing (checked nightly)",
  "allocation": null,
@@ -190,6 +190,6 @@
    "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1730168&type=10-&dateb=&owner=include&count=40"
   }
  ],
- "main_reason": "P/E 41.2x above 35x limit",
+ "main_reason": "P/E 44.8x above 35x limit",
  "generated_by": "ALPHA rules engine (pipeline/score.py)"
 }
