@@ -2,20 +2,20 @@
   "ticker": "AMZN",
   "cik": 1018724,
   "name": "AMAZON COM INC",
-  "updated_at": "2026-12-12T04:43:29Z",
+  "updated_at": "2026-12-15T04:50:45Z",
   "latest_filing": "2026-10-30",
   "latest_quarter_end": "2026-09-30",
   "possibly_behind": false,
   "metrics": {
     "price": {
-      "value": 252.39,
+      "value": 253.28,
       "unit": "USD",
-      "period": "2026-12-11",
+      "period": "2026-12-14",
       "formula": "Latest daily close",
       "source": {
         "type": "market",
         "provider": "Financial Modeling Prep",
-        "date": "2026-12-11"
+        "date": "2026-12-14"
       },
       "reason": null
     },
@@ -75,7 +75,7 @@
       "reason": null
     },
     "pe_ttm": {
-      "value": 20.465876,
+      "value": 20.538045,
       "unit": "x",
       "period": "TTM to 2026-09-30",
       "formula": "Price / diluted EPS TTM",
@@ -285,9 +285,9 @@
       "reason": null
     },
     "market_cap": {
-      "value": 2729127977051.34,
+      "value": 2738751670143.68,
       "unit": "USD",
-      "period": "2026-12-11",
+      "period": "2026-12-14",
       "formula": "Price x shares outstanding",
       "source": {
         "type": "derived"
@@ -345,8 +345,8 @@
       "close": 258.74
     },
     {
-      "date": "2026-12-11",
-      "close": 252.39
+      "date": "2026-12-14",
+      "close": 253.28
     }
   ],
   "warnings": [
