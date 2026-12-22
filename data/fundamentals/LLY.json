@@ -2,20 +2,20 @@
   "ticker": "LLY",
   "cik": 59478,
   "name": "ELI LILLY & Co",
-  "updated_at": "2026-12-19T03:51:28Z",
+  "updated_at": "2026-12-22T03:58:25Z",
   "latest_filing": "2026-10-29",
   "latest_quarter_end": "2026-09-30",
   "possibly_behind": false,
   "metrics": {
     "price": {
-      "value": 1315.0,
+      "value": 1314.47,
       "unit": "USD",
-      "period": "2026-12-18",
+      "period": "2026-12-21",
       "formula": "Latest daily close",
       "source": {
         "type": "market",
         "provider": "Yahoo Finance (yfinance)",
-        "date": "2026-12-18"
+        "date": "2026-12-21"
       },
       "reason": null
     },
@@ -75,7 +75,7 @@
       "reason": null
     },
     "pe_ttm": {
-      "value": 42.596846,
+      "value": 42.579677,
       "unit": "x",
       "period": "TTM to 2026-09-30",
       "formula": "Price / diluted EPS TTM",
@@ -285,9 +285,9 @@
       "reason": null
     },
     "market_cap": {
-      "value": 1237079715765.0,
+      "value": 1236581120898.57,
       "unit": "USD",
-      "period": "2026-12-18",
+      "period": "2026-12-21",
       "formula": "Price x shares outstanding",
       "source": {
         "type": "derived"
@@ -345,8 +345,8 @@
       "close": 1394.3199
     },
     {
-      "date": "2026-12-18",
-      "close": 1315.0
+      "date": "2026-12-21",
+      "close": 1314.47
     }
   ],
   "warnings": [
