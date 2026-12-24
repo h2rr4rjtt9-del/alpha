@@ -3,9 +3,9 @@
  "name": "Broadcom Inc.",
  "type": "stock",
  "sector": "",
- "analyzed_at": "2026-12-23",
- "price": 399.79,
- "price_date": "2026-12-21",
+ "analyzed_at": "2026-12-24",
+ "price": 399.65,
+ "price_date": "2026-12-23",
  "verdict": "WATCH",
  "score": 100,
  "coverage": 80,
@@ -28,7 +28,7 @@
    "operator": "<",
    "actual": "42.9x",
    "threshold": "35.0x",
-   "actual_value": 42.937,
+   "actual_value": 42.922,
    "threshold_value": 35.0,
    "source": "Derived \u00b7 SEC filings to 2026-11-01 via ALPHA pipeline \u00b7 TTM to 2026-11-01",
    "result": "FAIL",
@@ -171,7 +171,7 @@
  ],
  "buy_conditions": [
   "Price falls to $325.89 or below (P/E 35x at current earnings)",
-  "Or TTM EPS grows 22.7%, from $9.31 to $11.42, at today's price"
+  "Or TTM EPS grows 22.6%, from $9.31 to $11.42, at today's price"
  ],
  "next_review": "Next quarterly filing (checked nightly)",
  "allocation": null,

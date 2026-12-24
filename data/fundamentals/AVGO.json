@@ -2,20 +2,20 @@
   "ticker": "AVGO",
   "cik": 1730168,
   "name": "Broadcom Inc.",
-  "updated_at": "2026-12-23T03:59:17Z",
+  "updated_at": "2026-12-24T03:59:21Z",
   "latest_filing": "2026-12-16",
   "latest_quarter_end": "2026-11-01",
   "possibly_behind": false,
   "metrics": {
     "price": {
-      "value": 399.79,
+      "value": 399.65,
       "unit": "USD",
-      "period": "2026-12-21",
+      "period": "2026-12-23",
       "formula": "Latest daily close",
       "source": {
         "type": "market",
         "provider": "Yahoo Finance (yfinance)",
-        "date": "2026-12-21"
+        "date": "2026-12-23"
       },
       "reason": null
     },
@@ -75,7 +75,7 @@
       "reason": null
     },
     "pe_ttm": {
-      "value": 42.93702,
+      "value": 42.921985,
       "unit": "x",
       "period": "TTM to 2026-11-01",
       "formula": "Price / diluted EPS TTM",
@@ -278,9 +278,9 @@
       "reason": null
     },
     "market_cap": {
-      "value": 1912585886176.37,
+      "value": 1911916129493.95,
       "unit": "USD",
-      "period": "2026-12-21",
+      "period": "2026-12-23",
       "formula": "Price x shares outstanding",
       "source": {
         "type": "derived"
@@ -338,8 +338,8 @@
       "close": 324.3
     },
     {
-      "date": "2026-12-21",
-      "close": 399.79
+      "date": "2026-12-23",
+      "close": 399.65
     }
   ],
   "warnings": [
